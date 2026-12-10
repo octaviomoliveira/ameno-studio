@@ -23,6 +23,8 @@ export default function BomJesusHero() {
   const trackRef = useRef<HTMLElement>(null)
   const frameRef = useRef<HTMLIFrameElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const pendingExploreRef = useRef(false)
+  const portraitHandoffRef = useRef(false)
 
   const [overview, setOverview] = useState(true)
   const [reducedMotion, setReducedMotion] = useState(false)
@@ -33,19 +35,38 @@ export default function BomJesusHero() {
   const [atStart, setAtStart] = useState(true)
   const [chapterIdx, setChapterIdx] = useState(0)
 
+  const handleIframeLoad = useCallback(() => {
+    if (pendingExploreRef.current) {
+      pendingExploreRef.current = false
+      frameRef.current?.contentWindow?.postMessage({ type: 'ameno:explore' }, window.location.origin)
+    }
+  }, [])
+
   const jumpToInteractive = useCallback((triggerExplore: boolean) => {
     setIframeActive(true)
     const track = trackRef.current
-    if (track && !reducedMotion) {
+    const isPortrait = typeof window !== 'undefined' && window.matchMedia('(orientation: portrait)').matches
+
+    if (isPortrait) {
+      portraitHandoffRef.current = true
+      setHandoffActive(true)
+      videoRef.current?.pause()
+      track?.style.setProperty('--film-layer-opacity', '0')
+      track?.style.setProperty('--hud-opacity', '0')
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else if (track && !reducedMotion) {
       const rect = track.getBoundingClientRect()
       const trackTop = window.scrollY + rect.top
       const maxScroll = Math.max(0, track.offsetHeight - window.innerHeight)
       const targetY = trackTop + maxScroll * 0.96
       window.scrollTo({ top: targetY, behavior: 'smooth' })
     }
+
     if (triggerExplore) {
+      pendingExploreRef.current = true
       const sendExplore = () => {
-        frameRef.current?.contentWindow?.postMessage({ type: 'ameno:explore' }, window.location.origin)
+        if (!frameRef.current?.contentWindow) return
+        frameRef.current.contentWindow.postMessage({ type: 'ameno:explore' }, window.location.origin)
       }
       if (handoffActive || reducedMotion) {
         sendExplore()
@@ -85,8 +106,11 @@ export default function BomJesusHero() {
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     const mobileQuery = window.matchMedia('(max-width: 768px)')
+    const portraitQuery = window.matchMedia('(orientation: portrait)')
 
     let isReduced = motionQuery.matches
+    let isPortrait = portraitQuery.matches
+    let isTrackVisible = true
     let rafId = 0
     let targetRawP = 0
     let targetFilmP = 0
@@ -113,12 +137,16 @@ export default function BomJesusHero() {
 
     let videoInitialized = false
     const ensureVideoLoaded = () => {
-      if (videoInitialized || isReduced) return
+      if (videoInitialized || isReduced || portraitHandoffRef.current) return
       videoInitialized = true
       const desiredSrc = mobileQuery.matches ? MOBILE_SCRUB_SRC : DESKTOP_SCRUB_SRC
       if (!video.getAttribute('src')) {
         video.src = desiredSrc
+        video.loop = isPortrait
         video.load()
+        if (isPortrait && isTrackVisible) {
+          video.play().catch(() => {})
+        }
       }
     }
 
@@ -154,6 +182,18 @@ export default function BomJesusHero() {
       return 3
     }
 
+    const onTimeUpdate = () => {
+      if (!isPortrait || isReduced || portraitHandoffRef.current) return
+      if (!Number.isFinite(video.duration) || video.duration <= 0) return
+      const progress = Math.max(0, Math.min(1, video.currentTime / video.duration))
+      track.style.setProperty('--film-progress', progress.toFixed(4))
+      const nextChap = computeChapter(progress)
+      if (nextChap !== prevChapter) {
+        prevChapter = nextChap
+        setChapterIdx(nextChap)
+      }
+    }
+
     const measureScroll = () => {
       const rect = track.getBoundingClientRect()
       const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight)
@@ -164,7 +204,7 @@ export default function BomJesusHero() {
 
     const renderTick = () => {
       rafId = 0
-      if (isReduced) return
+      if (isReduced || isPortrait) return
 
       const delta = targetFilmP - smoothFilmP
       if (Math.abs(delta) > 0.0004) {
@@ -224,6 +264,10 @@ export default function BomJesusHero() {
 
     const scheduleUpdate = () => {
       if (isReduced) return
+      if (isPortrait) {
+        if (window.scrollY > 4) ensureVideoLoaded()
+        return
+      }
       measureScroll()
       if (targetRawP > 0.002) {
         ensureVideoLoaded()
@@ -239,6 +283,13 @@ export default function BomJesusHero() {
 
     const onLoadedMetadata = () => {
       setVideoReady(true)
+      if (isPortrait) {
+        video.loop = true
+        if (isTrackVisible && !portraitHandoffRef.current) {
+          video.play().catch(() => {})
+        }
+        return
+      }
       measureScroll()
       smoothFilmP = targetFilmP
       commitSeek(Math.max(0.001, smoothFilmP * video.duration))
@@ -250,17 +301,55 @@ export default function BomJesusHero() {
       if (!e.matches) scheduleUpdate()
     }
 
+    const onPortraitChange = (e: MediaQueryListEvent) => {
+      isPortrait = e.matches
+      if (isPortrait) {
+        video.loop = true
+        if (!portraitHandoffRef.current) {
+          track.style.setProperty('--film-layer-opacity', '1')
+          track.style.setProperty('--hud-opacity', '1')
+          track.style.setProperty('--intro-opacity', '1')
+          track.style.setProperty('--intro-shift', '0px')
+          if (videoInitialized && isTrackVisible) {
+            video.play().catch(() => {})
+          }
+        }
+      } else {
+        portraitHandoffRef.current = false
+        video.loop = false
+        video.pause()
+        scheduleUpdate()
+      }
+    }
+
+    const trackObserver = new IntersectionObserver(
+      ([entry]) => {
+        isTrackVisible = entry.isIntersecting
+        if (!isPortrait || !videoInitialized || portraitHandoffRef.current) return
+        if (isTrackVisible) {
+          video.play().catch(() => {})
+        } else {
+          video.pause()
+        }
+      },
+      { threshold: 0.05 }
+    )
+    trackObserver.observe(track)
+
     video.addEventListener('seeked', onSeeked)
     video.addEventListener('loadedmetadata', onLoadedMetadata)
+    video.addEventListener('timeupdate', onTimeUpdate)
     window.addEventListener('scroll', scheduleUpdate, { passive: true })
     window.addEventListener('wheel', onFirstIntent, { passive: true, once: true })
     window.addEventListener('touchstart', onFirstIntent, { passive: true, once: true })
+    window.addEventListener('pointerdown', onFirstIntent, { passive: true, once: true })
     window.addEventListener('resize', scheduleUpdate, { passive: true })
     motionQuery.addEventListener('change', onMotionChange)
+    portraitQuery.addEventListener('change', onPortraitChange)
 
     const initFrame = window.requestAnimationFrame(() => {
       applyReducedState(motionQuery.matches)
-      if (!motionQuery.matches) {
+      if (!motionQuery.matches && !isPortrait) {
         measureScroll()
         if (targetRawP > 0.002) ensureVideoLoaded()
         smoothFilmP = targetFilmP
@@ -271,13 +360,17 @@ export default function BomJesusHero() {
     return () => {
       window.cancelAnimationFrame(initFrame)
       if (rafId) window.cancelAnimationFrame(rafId)
+      trackObserver.disconnect()
       video.removeEventListener('seeked', onSeeked)
       video.removeEventListener('loadedmetadata', onLoadedMetadata)
+      video.removeEventListener('timeupdate', onTimeUpdate)
       window.removeEventListener('scroll', scheduleUpdate)
       window.removeEventListener('wheel', onFirstIntent)
       window.removeEventListener('touchstart', onFirstIntent)
+      window.removeEventListener('pointerdown', onFirstIntent)
       window.removeEventListener('resize', scheduleUpdate)
       motionQuery.removeEventListener('change', onMotionChange)
+      portraitQuery.removeEventListener('change', onPortraitChange)
     }
   }, [])
 
@@ -298,6 +391,7 @@ export default function BomJesusHero() {
             className={styles.frame}
             data-interactive={handoffActive || reducedMotion}
             src={iframeActive ? CABIN_IFRAME_SRC : undefined}
+            onLoad={handleIframeLoad}
             title="Cabine Bom Jesus — ambientes, materiais e iluminação"
             loading="lazy"
             allow="fullscreen"

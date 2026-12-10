@@ -6605,6 +6605,13 @@ html[data-nav-hidden='true'] .portfolio-hub-nav-wrap {
   }
 }
 
+@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
+  .site-navbar {
+    min-height: 3.75rem;
+    padding: 0.5rem 1.25rem;
+  }
+}
+
 
 
 

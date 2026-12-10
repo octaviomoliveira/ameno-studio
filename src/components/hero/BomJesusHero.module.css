@@ -291,34 +291,52 @@
   50% { opacity: 1; transform: scale(1.2); }
 }
 
-@media (max-width: 700px) {
+@media (orientation: portrait) {
   .scrollTrack {
-    height: 250svh;
+    height: auto;
+    background: #0a0a0a;
   }
 
   .stickyViewport {
-    justify-content: space-between;
+    position: relative;
+    top: auto;
+    height: auto;
+    padding-top: 4.5rem;
+    justify-content: flex-start;
+    overflow: visible;
+    background: #0a0a0a;
   }
 
   .stageContainer {
-    height: 56.25vw;
-    min-height: 220px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
     flex-shrink: 0;
   }
 
-  /* No mobile, o bloco de introdução fica abaixo do vídeo 16:9 e permanece visível durante todo o scroll,
-     eliminando o buraco vazio de ~550px na metade inferior da tela. */
+  .posterImage,
+  .scrollVideo {
+    object-fit: cover;
+  }
+
+  .filmVignette,
+  .scrollHud {
+    width: 100%;
+  }
+
+  /* Em telas verticais, a animação fica no topo e o bloco de introdução + restante do site fluem logo abaixo, sem barras pretas. */
   .introduction,
   .introduction[data-visible='false'] {
     position: relative;
     inset: auto;
     width: 100%;
     height: auto;
-    flex: 1;
+    flex: none;
     margin: 0;
-    padding: 20px 1.25rem 24px;
-    background: #0d0f0e;
-    justify-content: center;
+    padding: 1.5rem 6vw 2rem;
+    background: #0a0a0a;
+    justify-content: flex-start;
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -326,8 +344,9 @@
   }
 
   .introduction h1 {
-    font-size: clamp(26px, 7.6vw, 36px);
-    line-height: 1.05;
+    max-width: 16ch;
+    font-size: clamp(28px, 6.8vw, 48px);
+    line-height: 1.04;
   }
 
   .introduction .kicker {
@@ -336,8 +355,8 @@
   }
 
   .introduction .caption {
-    font-size: 0.92rem;
-    margin: 0.65rem 0 1rem;
+    font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+    margin: 0.65rem 0 1.15rem;
   }
 
   .introduction .actions {
@@ -355,14 +374,41 @@
     padding: 0 1.25rem 10px;
   }
 
+  .chapterStep {
+    font-size: 0.72rem;
+  }
+
+  .chapterTitle {
+    font-size: 0.8rem;
+  }
+
   .scrollPrompt {
     display: none;
   }
 
   .skipInteractiveBtn {
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     padding: 6px 12px;
     min-height: 34px;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 767px),
+  (orientation: portrait) and (hover: none) and (pointer: coarse) and (max-width: 1024px) {
+  .stickyViewport {
+    padding-top: 3.75rem;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 767px) {
+  .introduction,
+  .introduction[data-visible='false'] {
+    padding: 1.25rem 1.25rem 1.75rem;
+  }
+
+  .introduction h1 {
+    font-size: clamp(26px, 7.6vw, 36px);
+    line-height: 1.05;
   }
 }
 
