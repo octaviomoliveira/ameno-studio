@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { WHATSAPP_URL } from '@/lib/contact'
 import styles from './BomJesusHero.module.css'
 
 const DESKTOP_SCRUB_SRC = '/experiences/bom-jesus/media/scroll-v9/bom-jesus-scroll-v9-desktop.mp4'
@@ -10,6 +11,9 @@ const START_POSTER_SRC = '/experiences/bom-jesus/media/scroll-v9/bom-jesus-scrol
 const START_POSTER_AVIF_SRC = '/experiences/bom-jesus/media/scroll-v9/bom-jesus-scroll-v9-start.avif'
 const START_POSTER_MOBILE_SRC = '/experiences/bom-jesus/media/scroll-v9/bom-jesus-scroll-v9-start-mobile.webp'
 const START_POSTER_MOBILE_AVIF_SRC = '/experiences/bom-jesus/media/scroll-v9/bom-jesus-scroll-v9-start-mobile.avif'
+const ROOM_SRC = '/projects/autorais/rafael-dayane/abertura-mobile'
+// Evita baixar a foto da sala em telas horizontais, onde ela fica oculta.
+const EMPTY_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
 const CABIN_IFRAME_SRC = '/experiences/bom-jesus/index.html?v=topaz-r036-20261109'
 
 const CHAPTERS = [
@@ -53,7 +57,7 @@ export default function BomJesusHero() {
       videoRef.current?.pause()
       track?.style.setProperty('--film-layer-opacity', '0')
       track?.style.setProperty('--hud-opacity', '0')
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      frameRef.current?.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'auto' : 'smooth' })
     } else if (track && !reducedMotion) {
       const rect = track.getBoundingClientRect()
       const trackTop = window.scrollY + rect.top
@@ -265,7 +269,7 @@ export default function BomJesusHero() {
     const scheduleUpdate = () => {
       if (isReduced) return
       if (isPortrait) {
-        if (window.scrollY > 4) ensureVideoLoaded()
+        if (window.scrollY > 4 && isTrackVisible) ensureVideoLoaded()
         return
       }
       measureScroll()
@@ -278,6 +282,7 @@ export default function BomJesusHero() {
     }
 
     const onFirstIntent = () => {
+      if (isPortrait) return
       ensureVideoLoaded()
     }
 
@@ -334,7 +339,7 @@ export default function BomJesusHero() {
       },
       { threshold: 0.05 }
     )
-    trackObserver.observe(track)
+    trackObserver.observe(video)
 
     video.addEventListener('seeked', onSeeked)
     video.addEventListener('loadedmetadata', onLoadedMetadata)
@@ -385,6 +390,21 @@ export default function BomJesusHero() {
       aria-label="Explore a cabine Bom Jesus"
     >
       <div className={styles.stickyViewport}>
+        <Link href="/portfolio/sala-rafael-dayane" className={styles.room}>
+          <picture>
+            <source media="(orientation: landscape)" srcSet={EMPTY_IMAGE} />
+            <source type="image/avif" srcSet={`${ROOM_SRC}.avif`} />
+            <img
+              src={`${ROOM_SRC}.webp`}
+              alt="Sala de estar com painel de nogueira, marcenaria verde sálvia e cortinas claras"
+              width={960}
+              height={720}
+              fetchPriority="high"
+            />
+          </picture>
+          <span>Sala integrada · projeto em 3D <i aria-hidden="true">→</i></span>
+        </Link>
+
         <div className={styles.stageContainer}>
           <iframe
             ref={frameRef}
@@ -449,20 +469,21 @@ export default function BomJesusHero() {
               </div>
 
               <div className={styles.hudRight}>
-                {atStart ? (
+                {atStart && (
                   <span className={styles.scrollPrompt}>
                     <i className={styles.scrollDot} aria-hidden="true" />
                     Role para percorrer a cabine ↓
                   </span>
-                ) : (
-                  <button
-                    type="button"
-                    className={styles.skipInteractiveBtn}
-                    onClick={() => jumpToInteractive(false)}
-                  >
-                    Ir para cabine interativa ↓
-                  </button>
                 )}
+                <button
+                  type="button"
+                  className={styles.skipInteractiveBtn}
+                  data-at-start={atStart}
+                  onClick={() => jumpToInteractive(false)}
+                >
+                  <span className={styles.landscapeLabel}>Ir para cabine interativa ↓</span>
+                  <span className={styles.portraitLabel}>Abrir em 3D</span>
+                </button>
               </div>
 
               <div className={styles.progressTrack} aria-hidden="true">
@@ -479,25 +500,24 @@ export default function BomJesusHero() {
         >
           <p className={styles.kicker}>Ameno Studio · Recife, Brasil</p>
           <h1 id="studio-title">
-            Arquitetura, visualização<br />
-            e <em className="font-editorial">ferramentas.</em>
+            Arquitetura e interiores <em className="font-editorial">sob medida.</em>
           </h1>
           <p className={styles.caption}>
-            Projetos executivos em BIM, visualização para incorporadoras e plugins para 3ds Max.
+            Casas, apartamentos e espaços comerciais que você vê em 3D antes da obra. Também criamos imagens para incorporadoras e plugins para 3ds Max.
           </p>
           <div className={styles.actions}>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ameno-button ameno-button--primary">
+              Solicitar projeto <span aria-hidden="true">↗</span>
+            </a>
             <button
               type="button"
-              className="ameno-button ameno-button--primary"
+              className={`ameno-button ameno-button--secondary ${styles.landscapeOnly}`}
               onClick={() => jumpToInteractive(true)}
             >
               Explore a cabine <span aria-hidden="true">↗</span>
             </button>
             <Link href="/portfolio#arquitetura" className="ameno-button ameno-button--secondary">
               Portfólio <span aria-hidden="true">→</span>
-            </Link>
-            <Link href="/portfolio#modelagem-3d" className="ameno-button ameno-button--secondary">
-              Biblioteca 3D <span aria-hidden="true">→</span>
             </Link>
             <Link href="/plugins" className="ameno-button ameno-button--secondary">
               Plugins <span aria-hidden="true">→</span>

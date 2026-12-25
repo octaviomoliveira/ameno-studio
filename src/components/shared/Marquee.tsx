@@ -1,4 +1,4 @@
-const TEXT = 'ARQUITETURA · VISUALIZAÇÃO · PLUGINS · AMENO.STUDIO · RECIFE · BRASIL · '
+const TEXT = 'ARQUITETURA · INTERIORES · VISUALIZAÇÃO 3D · PLUGINS · AMENO.STUDIO · RECIFE · BRASIL · '
 
 export default function Marquee() {
   return (

@@ -1,7 +1,7 @@
 .section { padding: clamp(7.5rem, 12vw, 11rem) 0 clamp(4rem, 8vw, 7rem); }
 .header, .nav, .assetsGrid { padding-inline: clamp(1.25rem, 7vw, 8rem); }
 .header { margin-bottom: clamp(2.5rem, 5vw, 5rem); }
-.topline { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; color: var(--off-white); font-family: var(--font-ibm-plex-mono), monospace; font-size: .625rem; letter-spacing: .14em; }
+.topline { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; color: var(--off-white); font-family: var(--font-ibm-plex-mono), monospace; font-size: 0.6875rem; letter-spacing: .14em; }
 .title { max-width: 17ch; font-size: clamp(2.6rem, 6.4vw, 6.75rem); line-height: .99; font-weight: 700; letter-spacing: -.055em; }
 .title em { letter-spacing: -.04em; }
 .nav { border-bottom: 1px solid var(--border); }
@@ -10,7 +10,7 @@
 .tab { display: flex; align-items: baseline; gap: .8rem; padding: 1.3rem 0; border: 0; background: none; color: var(--off-white); font-size: .85rem; letter-spacing: .05em; white-space: nowrap; cursor: pointer; transition: color .2s; }
 .tab[aria-selected='true'] { color: var(--white); }
 .tab:hover { color: var(--red); }
-.tabNumber { font-family: var(--font-ibm-plex-mono), monospace; color: var(--off-white); font-size: .625rem; }
+.tabNumber { font-family: var(--font-ibm-plex-mono), monospace; color: var(--off-white); font-size: 0.6875rem; }
 .tab[aria-selected='true'] .tabNumber { color: var(--red); }
 .content { min-width: 0; }
 .content > [role='tabpanel']:focus-visible { outline: 1px solid var(--off-white); outline-offset: -1px; }
@@ -19,7 +19,7 @@
 .emptyDrawing::before { content: ''; position: absolute; inset: 16%; border: 1px solid var(--gray); }
 .emptyDrawing span { color: var(--gray-dark); font-size: clamp(6rem, 13vw, 12rem); font-weight: 700; line-height: 1; background: var(--black); letter-spacing: -.09em; padding-right: .08em; }
 .emptyDrawing i { position: absolute; width: 1px; height: 130%; background: var(--red); transform: rotate(53deg); }
-.eyebrow, .assetNumber { display: block; color: var(--off-white); font-family: var(--font-ibm-plex-mono), monospace; font-size: .625rem; letter-spacing: .14em; }
+.eyebrow, .assetNumber { display: block; color: var(--off-white); font-family: var(--font-ibm-plex-mono), monospace; font-size: 0.6875rem; letter-spacing: .14em; }
 .emptyCopy h2 { margin: 1.2rem 0 2.4rem; font-size: clamp(3.5rem, 7vw, 7rem); font-weight: 700; letter-spacing: -.055em; line-height: .95; }
 .emptyLink { display: inline-flex; align-items: center; justify-content: space-between; gap: 2.5rem; padding: .9rem 0; border: 0; border-bottom: 1px solid var(--gray); color: var(--white); background: none; cursor: pointer; font-size: .8rem; }
 .emptyLink span { color: var(--red); transition: transform .2s; }
@@ -31,7 +31,7 @@
 .assetInfo p { max-width: 32ch; color: var(--off-white); font-size: .95rem; line-height: 1.65; }
 .simpleEmpty { padding: 7rem 1.25rem; color: var(--off-white); text-align: center; }
 @media (max-width: 767px) {
-  .topline { font-size: .55rem; }
+  .topline { font-size: 0.6875rem; }
   .navInner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
   .tab { flex-direction: column; gap: .5rem; align-items: flex-start; font-size: .75rem; letter-spacing: .025em; padding-block: 1rem; }
   .empty { grid-template-columns: 1fr; gap: 2rem; }

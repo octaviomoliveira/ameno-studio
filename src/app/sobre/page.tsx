@@ -1,10 +1,11 @@
 import Image from 'next/image'
 import StudioMethod from '@/components/home/StudioMethod'
+import { WHATSAPP_URL } from '@/lib/contact'
 import styles from './page.module.css'
 
 export const metadata = {
   title: 'Sobre — ameno.studio',
-  description: 'Octávio Oliveira — arquitetura, visualização e ferramentas para tornar ideias claras e processos mais inteligentes.',
+  description: 'Octávio Oliveira, arquiteto em Recife. Projetos de casas, interiores e espaços comerciais, com visualização 3D antes da obra.',
 }
 
 export default function SobrePage() {
@@ -19,8 +20,8 @@ export default function SobrePage() {
           <div className={styles.heading}>
             <p className={styles.label}>Estúdio independente · Recife, Brasil</p>
             <h1 id="about-title" className={styles.title}>
-              <span>Arquitetura, visualização</span>
-              <span>e <em className="font-editorial">ferramentas.</em></span>
+              <span>Arquitetura e interiores</span>
+              <span><em className="font-editorial">sob medida.</em></span>
             </h1>
           </div>
           <figure className={styles.portrait}>
@@ -40,16 +41,16 @@ export default function SobrePage() {
             </figcaption>
           </figure>
           <div className={styles.introduction}>
-            <p>Eu sou Octávio Oliveira. O ameno.studio é o ponto de encontro entre meu trabalho com arquitetura, visualização e criação de ferramentas.</p>
-            <p>Nasceu da vontade de transformar ideias complexas em imagens claras — e processos repetitivos em soluções mais inteligentes.</p>
+            <p>Eu sou Octávio Oliveira, arquiteto em Recife. No ameno.studio, projeto casas, interiores e espaços comerciais.</p>
+            <p>Você vê o projeto em 3D antes da obra e decide layout, materiais e iluminação com clareza. O estúdio também cria imagens para empreendimentos e plugins para 3ds Max.</p>
           </div>
         </div>
       </section>
       <section className={styles.story} aria-labelledby="about-approach">
         <div className={styles.storyRail}>
-          <p className={styles.label}>Arquitetura · Visualização · Ferramentas</p>
+          <p className={styles.label}>Arquitetura · Interiores · Visualização 3D</p>
           <div className={styles.disciplines} role="group" aria-label="Áreas de atuação">
-            <span>Arquitetura</span><span>ArchViz</span><span>Interiores</span><span>BIM</span><span>Produtos</span>
+            <span>Arquitetura</span><span>Interiores</span><span>Visualização 3D</span><span>BIM</span><span>Plugins</span>
           </div>
         </div>
         <div className={styles.storyContent}>
@@ -63,14 +64,14 @@ export default function SobrePage() {
             <figure className={styles.storyFigure}>
               <div className={styles.storyFigureMedia}>
                 <Image
-                  src="/projects/autorais/bom-jesus-blindados/ig01.webp"
-                  alt="Cabine técnica PPF e iluminação — Bom Jesus Blindados"
+                  src="/projects/autorais/rafael-dayane/abertura-mobile.webp"
+                  alt="Sala integrada com painel de nogueira e marcenaria verde sálvia"
                   fill
                   sizes="(max-width: 760px) 100vw, 32vw"
                   className={styles.portraitImage}
                 />
               </div>
-              <figcaption>Bom Jesus Blindados · Arquitetura Técnica & Luminotécnica</figcaption>
+              <figcaption>Sala integrada · Interiores residenciais</figcaption>
             </figure>
             <figure className={styles.storyFigure}>
               <div className={styles.storyFigureMedia}>
@@ -82,11 +83,12 @@ export default function SobrePage() {
                   className={styles.portraitImage}
                 />
               </div>
-              <figcaption>Delícias da Ana · Retrofit Comercial & Fluxo Operacional</figcaption>
+              <figcaption>Delícias da Ana · Reforma comercial</figcaption>
             </figure>
           </div>
           <div className={styles.contact}>
-            <p className={styles.label}>Disponível para colaborações</p>
+            <p className={styles.label}>Vamos conversar sobre o seu projeto</p>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Solicitar projeto no WhatsApp <span aria-hidden="true">↗</span></a>
             <a href="mailto:contato@ameno.studio">contato@ameno.studio <span aria-hidden="true">↗</span></a>
           </div>
         </div>

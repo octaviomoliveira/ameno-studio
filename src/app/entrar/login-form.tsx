@@ -137,7 +137,7 @@ export default function LoginForm({
 
       <p className={`auth-message${message ? ' is-visible' : ''}`}>{message}</p>
       <div className="account-rule" />
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#666666]">Login opcional / compra sem cadastro</p>
+      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#666666]">Login opcional / compra sem cadastro</p>
     </div>
   )
 }

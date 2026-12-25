@@ -2,7 +2,7 @@ import PortfolioCatalogHub from '@/components/portfolio/PortfolioCatalogHub'
 
 export const metadata = {
   title: 'Portfólio — ameno.studio',
-  description: 'Projetos autorais de arquitetura, visualização arquitetônica (ArchViz) e biblioteca de assets 3D interativos.',
+  description: 'Projetos de casas, interiores e espaços comerciais, imagens 3D para empreendimentos e biblioteca de modelos interativos.',
 }
 
 export default function PortfolioPage() {
@@ -11,10 +11,10 @@ export default function PortfolioPage() {
       <header className="portfolio-header">
         <div className="portfolio-header-grid">
           <h1 className="portfolio-heading">
-            Arquitetura, visualização<br />e <em className="font-editorial">ativos 3D.</em>
+            Casas, interiores<br />e <em className="font-editorial">espaços comerciais.</em>
           </h1>
           <p className="portfolio-header-lead">
-            Projetos autorais e executivo em BIM, catálogo de empreendimentos ArchViz e biblioteca de 29 modelos 3D interativos prontos para girar no navegador.
+            Projetos assinados pelo estúdio, do primeiro estudo ao detalhamento para a obra. Nas outras abas, imagens para empreendimentos e 29 modelos 3D interativos.
           </p>
         </div>
       </header>

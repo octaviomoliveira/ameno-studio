@@ -25,7 +25,7 @@
   margin-bottom: 1.15rem;
   color: var(--off-white);
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -151,7 +151,7 @@
 
 .tabCode {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--red);
@@ -166,7 +166,7 @@
 
 .tabSub {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.64rem;
+  font-size: 0.6875rem;
   color: var(--gray);
   line-height: 1.35;
 }
@@ -197,7 +197,7 @@
   background: #0c0d11;
   border-bottom: 1px solid #22252d;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   color: var(--off-white);
 }
 
@@ -224,7 +224,7 @@
   background: rgba(62, 207, 142, 0.12);
   border: 1px solid rgba(62, 207, 142, 0.4);
   color: #6ee7b7;
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -321,7 +321,7 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: var(--off-white);
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   pointer-events: none;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
@@ -397,7 +397,7 @@
 
 .thumbLabel {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   line-height: 1.3;
   white-space: nowrap;
   overflow: hidden;
@@ -421,7 +421,7 @@
 
 .guideStepTag {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   color: var(--red);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -448,7 +448,7 @@
 .blockHeading {
   margin: 0 0 0.8rem;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--off-white);
@@ -533,7 +533,7 @@
 .proTipLabel {
   display: block;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--red);
@@ -632,7 +632,7 @@
 
 .boardCode {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   color: var(--red);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -640,7 +640,7 @@
 
 .boardCapturesCount {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   color: #8d929e;
 }
 
@@ -669,7 +669,7 @@
 .boardZoomBtn {
   padding: 0.45rem 0.8rem;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -724,7 +724,7 @@
 
 .shortcutsTag {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   color: var(--off-white);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -802,7 +802,7 @@
   border: 1px solid var(--red);
   color: var(--white);
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
 }
 
 .lightboxTitle {

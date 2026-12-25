@@ -20,7 +20,7 @@
   margin-bottom: clamp(3rem, 6vw, 6rem);
   color: var(--off-white);
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
 }
 
 .heroGrid {
@@ -49,7 +49,7 @@
 .heroActions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
 .heroActions > span {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   line-height: 1.8;
   color: var(--off-white);
 }
@@ -96,7 +96,7 @@
   border: 0;
   color: var(--off-white);
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   line-height: 1.5;
 }
 
@@ -112,7 +112,7 @@
 .page :global(.plugin-req-item dt) {
   color: var(--off-white);
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   line-height: 1.6;
 }
 .page :global(.plugin-section-tag) { margin-bottom: 1.5rem; }

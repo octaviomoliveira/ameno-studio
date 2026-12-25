@@ -5,6 +5,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Cursor from '@/components/layout/Cursor'
 import LenisProvider from '@/components/layout/LenisProvider'
+import WhatsAppFloat from '@/components/shared/WhatsAppFloat'
 import SiteIntro from '@/components/intro/SiteIntro'
 import SiteAnalytics from '@/components/analytics/SiteAnalytics'
 
@@ -34,8 +35,8 @@ const instrumentSerif = Instrument_Serif({
 })
 
 export const metadata: Metadata = {
-  title: 'ameno.studio — Arquitetura, Visualização e Ferramentas',
-  description: 'Portfólio e loja de plugins para 3ds Max. Arquitetura, ArchViz e ferramentas para profissionais.',
+  title: 'ameno.studio — Arquitetura e Interiores Sob Medida em Recife',
+  description: 'Projetos de arquitetura residencial, comercial e interiores sob medida, em Recife e online. Visualização 3D e plugins para 3ds Max.',
   metadataBase: new URL('https://ameno.studio'),
   openGraph: {
     title: 'ameno.studio',
@@ -107,6 +108,8 @@ const structuredData = {
       },
       serviceType: [
         'Projetos Autorais de Arquitetura',
+        'Arquitetura Residencial',
+        'Design de Interiores Sob Medida',
         'Visualização Arquitetônica 3D (ArchViz)',
         'Modelagem 3D de Precisão (.GLB / 3ds Max)',
       ],
@@ -169,6 +172,7 @@ export default function RootLayout({
             <Navbar />
             <main id="main-content" tabIndex={-1}>{children}</main>
             <Footer />
+            <WhatsAppFloat />
           </LenisProvider>
         </div>
       </body>

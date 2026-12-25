@@ -27,6 +27,12 @@
   height: auto;
 }
 
+/* Abertura residencial: só em telas verticais (celular). */
+.room,
+.portraitLabel {
+  display: none;
+}
+
 .stageContainer {
   position: relative;
   width: 100%;
@@ -178,7 +184,6 @@
 
 .actions button {
   cursor: pointer;
-  font: inherit;
 }
 
 /* Scroll Cinema HUD (chapter indicator + hairline progress + quick jump) */
@@ -291,7 +296,52 @@
   50% { opacity: 1; transform: scale(1.2); }
 }
 
+@media (orientation: landscape) {
+  .skipInteractiveBtn[data-at-start='true'] {
+    display: none;
+  }
+}
+
 @media (orientation: portrait) {
+  .room {
+    position: relative;
+    display: block;
+    flex: none;
+    overflow: hidden;
+    color: #e8e8e0;
+  }
+
+  .room img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 46svh;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .room > span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 2.5rem 1.25rem 0.75rem;
+    font-size: 0.8125rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+  }
+
+  .room i {
+    color: #df4836;
+    font-style: normal;
+  }
+
+  .actions .landscapeOnly,
+  .landscapeLabel {
+    display: none;
+  }
+
+  .portraitLabel {
+    display: inline;
+  }
+
   .scrollTrack {
     height: auto;
     background: #0a0a0a;
@@ -308,6 +358,7 @@
   }
 
   .stageContainer {
+    order: 2;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
@@ -448,5 +499,12 @@
 
   .scrollDot {
     animation: none;
+  }
+}
+
+/* Reserva o canto direito para o botão flutuante de WhatsApp. */
+@media (orientation: landscape) {
+  .scrollHud {
+    padding-right: 11rem;
   }
 }

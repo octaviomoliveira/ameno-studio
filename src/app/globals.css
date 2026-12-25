@@ -537,7 +537,7 @@ summary:focus-visible {
   border-top: 1px solid var(--border);
   padding-top: 0.75rem;
   color: var(--gray);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
 }
@@ -576,7 +576,7 @@ summary:focus-visible {
   z-index: 2;
   color: rgba(232, 232, 224, 0.78);
   font-family: monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -637,7 +637,7 @@ summary:focus-visible {
   gap: 0.8rem;
   color: var(--gray);
   font-family: monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   writing-mode: vertical-rl;
 }
@@ -684,7 +684,7 @@ summary:focus-visible {
   justify-content: space-between;
   color: rgba(232, 232, 224, 0.58);
   font-family: monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
 }
 
@@ -745,7 +745,7 @@ summary:focus-visible {
   left: 6vw;
   color: var(--gray);
   font-family: monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -805,7 +805,7 @@ summary:focus-visible {
   justify-content: space-between;
   color: var(--gray);
   font-family: monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
 }
 
@@ -853,7 +853,7 @@ summary:focus-visible {
   padding-top: 0.75rem;
   color: var(--gray);
   font-family: monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
 }
 
@@ -895,7 +895,7 @@ summary:focus-visible {
 
 .project-index-list small {
   font-family: monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -978,7 +978,7 @@ summary:focus-visible {
   justify-content: space-between;
   color: var(--gray);
   font-family: monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
 }
 
@@ -1027,7 +1027,7 @@ summary:focus-visible {
   left: 1rem;
   color: rgba(232, 232, 224, 0.72);
   font-family: monospace;
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
 }
 
@@ -1039,7 +1039,7 @@ summary:focus-visible {
   padding: 0.8rem 0;
   color: var(--gray);
   font-family: monospace;
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1049,7 +1049,7 @@ summary:focus-visible {
   gap: 0.65rem;
   padding-top: 1.25rem;
   font-family: monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1102,7 +1102,7 @@ summary:focus-visible {
   gap: 0.75rem;
   color: var(--off-white);
   font-family: monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
 }
 
@@ -1136,7 +1136,7 @@ summary:focus-visible {
 .account-flow small {
   color: var(--gray);
   font-family: monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.1em;
 }
 
@@ -1193,7 +1193,7 @@ summary:focus-visible {
   border-top: 1px solid var(--border);
   padding-top: 0.75rem;
   color: var(--gray);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
 }
@@ -1285,7 +1285,7 @@ summary:focus-visible {
   justify-content: space-between;
   color: var(--gray);
   font-family: monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
 }
 
@@ -1369,7 +1369,7 @@ summary:focus-visible {
   .plugin-diagram-footer {
     right: 0.75rem;
     left: 0.75rem;
-    font-size: 0.5rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.12em;
   }
 
@@ -1381,7 +1381,7 @@ summary:focus-visible {
   .about-diagram-footer {
     right: 0.75rem;
     left: 0.75rem;
-    font-size: 0.5rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.1em;
   }
 
@@ -1687,7 +1687,7 @@ summary:focus-visible {
   gap: 0.75rem;
   color: rgba(232, 232, 224, 0.58);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.2em;
 }
 
@@ -2166,7 +2166,7 @@ summary:focus-visible {
     display: inline-flex;
     min-height: 2.5rem;
     align-items: center;
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.11em;
     white-space: nowrap;
   }
@@ -2179,7 +2179,7 @@ summary:focus-visible {
     top: 5.8rem;
     right: 1.5rem;
     left: 1.5rem;
-    font-size: 0.58rem;
+    font-size: 0.6875rem;
   }
 
   .narrative-hero-meta span:last-child {
@@ -2193,7 +2193,7 @@ summary:focus-visible {
 
   .narrative-hero-copy > p {
     max-width: 22rem;
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     line-height: 1.5;
   }
 
@@ -2281,7 +2281,7 @@ summary:focus-visible {
 
   .page-topline {
     gap: 1rem;
-    font-size: 0.55rem;
+    font-size: 0.6875rem;
     line-height: 1.35;
   }
 
@@ -2340,7 +2340,7 @@ summary:focus-visible {
   .project-concept-label {
     top: 5.75rem;
     right: 1.5rem;
-    font-size: 0.55rem;
+    font-size: 0.6875rem;
   }
 
   .project-info {
@@ -2409,7 +2409,7 @@ summary:focus-visible {
 .auth-form label {
   color: var(--gray);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -2582,7 +2582,7 @@ summary:focus-visible {
   padding-bottom: 0.85rem;
   color: var(--gray);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
 }
 
@@ -2600,14 +2600,14 @@ summary:focus-visible {
 .account-purchase-heading small {
   color: var(--gray);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
 }
 
 .account-purchase-heading > span {
   color: var(--gray);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
 }
 
@@ -2639,7 +2639,7 @@ summary:focus-visible {
   margin-bottom: 0.6rem;
   color: var(--gray);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -2665,7 +2665,7 @@ summary:focus-visible {
   color: var(--red);
   background: transparent;
   cursor: pointer;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -2884,7 +2884,7 @@ summary:focus-visible {
   overflow: hidden;
   margin-top: 0.2rem;
   color: #888880;
-  font-size: 0.575rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.05em;
   text-overflow: ellipsis;
   text-transform: uppercase;
@@ -2973,7 +2973,7 @@ summary:focus-visible {
     color: var(--off-white);
     background: transparent;
     font-family: var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace;
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }
@@ -3010,7 +3010,7 @@ summary:focus-visible {
     padding-top: 0.65rem;
     color: var(--gray);
     font-family: var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace;
-    font-size: 0.575rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.16em;
   }
 
@@ -3037,7 +3037,7 @@ summary:focus-visible {
   .site-mobile-menu-links span {
     color: var(--red);
     font-family: var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace;
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
   }
 
   .site-mobile-menu-links strong {
@@ -3059,7 +3059,7 @@ summary:focus-visible {
     padding-bottom: 0.3rem;
     color: var(--gray);
     font-family: var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace;
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.08em;
   }
 
@@ -3097,7 +3097,7 @@ summary:focus-visible {
     top: 5.35rem;
     right: 1.25rem;
     left: 1.25rem;
-    font-size: 0.55rem;
+    font-size: 0.6875rem;
   }
 
   .narrative-hero-copy {
@@ -3108,7 +3108,7 @@ summary:focus-visible {
   .narrative-hero-copy > p {
     max-width: 24rem;
     margin-bottom: 1.6rem;
-    font-size: 0.6rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.16em;
     line-height: 1.55;
   }
@@ -3164,7 +3164,7 @@ summary:focus-visible {
   .keyword-mobile-caption > span,
   .keywords-mobile-hint {
     font-family: var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace;
-    font-size: 0.58rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }
@@ -3336,7 +3336,7 @@ summary:focus-visible {
     top: 1rem;
     right: 1rem;
     max-width: 13rem;
-    font-size: 0.5rem;
+    font-size: 0.6875rem;
     text-align: right;
   }
 
@@ -3355,7 +3355,7 @@ summary:focus-visible {
 
   .project-kicker {
     margin-bottom: 0.7rem;
-    font-size: 0.58rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.13em;
     line-height: 1.5;
   }
@@ -3516,7 +3516,7 @@ summary:focus-visible {
 .hero-video-signature,
 .hero-video-scroll {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--off-white);
@@ -3569,8 +3569,8 @@ summary:focus-visible {
   .hero-video-section { height: 230svh; }
   .hero-video-layers { padding: 7rem 1.25rem 5rem; }
   .hero-video-layers h1 { font-size: clamp(2.5rem, 10.6vw, 5rem); }
-  .hero-video-kicker { font-size: 0.5625rem; letter-spacing: 0.12em; }
-  .hero-video-signature { font-size: 0.5625rem; letter-spacing: 0.1em; }
+  .hero-video-kicker { font-size: 0.6875rem; letter-spacing: 0.12em; }
+  .hero-video-signature { font-size: 0.6875rem; letter-spacing: 0.1em; }
   .hero-video-scroll { right: 1.25rem; }
 }
 
@@ -3673,7 +3673,7 @@ summary:focus-visible {
 
 @media (max-width: 768px) {
   .home-portfolio-teaser { padding: 4rem 1.25rem; }
-  .home-portfolio-topline { gap: 1rem; font-size: 0.5625rem; letter-spacing: 0.1em; }
+  .home-portfolio-topline { gap: 1rem; font-size: 0.6875rem; letter-spacing: 0.1em; }
   .home-portfolio-teaser-inner {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -3890,7 +3890,7 @@ summary:focus-visible {
   bottom: 0.75rem;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gray);
@@ -3903,7 +3903,7 @@ summary:focus-visible {
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gray);
@@ -4012,7 +4012,7 @@ summary:focus-visible {
 
 .plugin-section-tag {
   display: block;
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--red);
@@ -4128,7 +4128,7 @@ summary:focus-visible {
 }
 
 .plugin-req-item dt {
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gray);
@@ -4317,7 +4317,7 @@ summary:focus-visible {
   align-items: center;
   gap: 0.75rem;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--off-white);
@@ -4386,7 +4386,7 @@ summary:focus-visible {
   left: 1rem;
   z-index: 2;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.5rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(232, 232, 224, 0.4);
@@ -4468,7 +4468,7 @@ summary:focus-visible {
 .asset-carousel-btn:active { background: var(--red); border-color: var(--red); color: var(--white); }
 .asset-carousel-count {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.15em;
   color: var(--gray);
 }
@@ -4491,7 +4491,7 @@ summary:focus-visible {
   .asset-slide .asset-viewer-wrap { aspect-ratio: 1; height: auto; }
   .asset-render-panel { border-left: none; border-top: 1px solid var(--border); }
   .asset-render-frame { aspect-ratio: 4 / 5; flex: none; }
-  .assets-touch-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1.25rem, 6vw, 6rem) 1.5rem; font-family: var(--font-ibm-plex-mono), monospace; font-size: .625rem; letter-spacing: .12em; text-transform: uppercase; color: var(--off-white); }
+  .assets-touch-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1.25rem, 6vw, 6rem) 1.5rem; font-family: var(--font-ibm-plex-mono), monospace; font-size: 0.6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--off-white); }
   .assets-touch-controls button:disabled { opacity: .35; cursor: default; }
   .asset-carousel-btn { min-width: 2.75rem; min-height: 2.75rem; }
 }
@@ -4528,7 +4528,7 @@ summary:focus-visible {
 
 .assets-catalog-hint {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gray);
@@ -4578,7 +4578,7 @@ summary:focus-visible {
   padding: 0.85rem 1.25rem;
   border-bottom: 1px solid var(--border);
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -4659,7 +4659,7 @@ summary:focus-visible {
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.58rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: rgba(232, 232, 224, 0.6);
@@ -4708,7 +4708,7 @@ summary:focus-visible {
 
 .assets-modal-counter {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
   color: var(--red);
   flex-shrink: 0;
@@ -4739,7 +4739,7 @@ summary:focus-visible {
   background: none;
   color: var(--off-white);
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   cursor: pointer;
@@ -4881,7 +4881,7 @@ summary:focus-visible {
 .project-scroll-num {
   display: block;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(232, 232, 224, 0.55);
@@ -5074,7 +5074,7 @@ summary:focus-visible {
 
 .home-stat-Action {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--gray);
@@ -5148,7 +5148,7 @@ summary:focus-visible {
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgba(232, 232, 224, 0.82);
@@ -5197,7 +5197,7 @@ summary:focus-visible {
 .home-project-card-loc {
   margin-top: 0.35rem;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(232, 232, 224, 0.72);
@@ -5205,7 +5205,7 @@ summary:focus-visible {
 
 .home-project-card-cta {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--off-white);
@@ -5238,7 +5238,7 @@ summary:focus-visible {
 .home-assets-band-kicker {
   display: block;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--red);
@@ -5295,7 +5295,7 @@ summary:focus-visible {
   background: rgba(10, 10, 10, 0.78);
   border: 1px solid rgba(232, 232, 224, 0.15);
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.52rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   color: var(--off-white);
 }
@@ -5319,7 +5319,7 @@ summary:focus-visible {
 
 .home-asset-mini-info span {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gray);
@@ -5352,7 +5352,7 @@ summary:focus-visible {
 
 .plugins-teaser-badge {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--red);
@@ -5372,7 +5372,7 @@ summary:focus-visible {
   border: 1px solid var(--border);
   background: #121212;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--off-white);
@@ -5406,7 +5406,7 @@ summary:focus-visible {
   padding: 0.75rem 1.1rem;
   border-bottom: 1px solid var(--border);
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--gray);
@@ -5470,7 +5470,7 @@ summary:focus-visible {
 
 .portfolio-quicknav-tag {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gray);
@@ -5511,7 +5511,7 @@ summary:focus-visible {
 
 .portfolio-quicknav-num {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   color: var(--red);
 }
@@ -5527,7 +5527,7 @@ summary:focus-visible {
   padding: 0.12rem 0.4rem;
   background: rgba(255, 255, 255, 0.07);
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.58rem;
+  font-size: 0.6875rem;
   color: var(--off-white);
 }
 
@@ -5637,7 +5637,7 @@ summary:focus-visible {
 .site-footer-contact .site-footer-actions .site-footer-action-kicker,
 .site-footer-action-kicker {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(232, 232, 224, 0.72);
@@ -5678,7 +5678,7 @@ summary:focus-visible {
   backdrop-filter: blur(8px);
   color: var(--white);
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
@@ -5738,7 +5738,7 @@ summary:focus-visible {
 
 .project-album-kicker {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--red);
@@ -5767,7 +5767,7 @@ summary:focus-visible {
 
 .project-album-counter {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   color: var(--off-white);
   margin-right: 0.4rem;
@@ -5827,7 +5827,7 @@ summary:focus-visible {
 
 .project-album-thumb span {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -5851,7 +5851,7 @@ summary:focus-visible {
   background: #111111;
   color: var(--off-white);
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
@@ -5872,7 +5872,7 @@ summary:focus-visible {
 .assets-catalog-filter-btn strong {
   padding: 0.1rem 0.4rem;
   background: rgba(0, 0, 0, 0.35);
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   font-weight: 600;
 }
 
@@ -6557,7 +6557,7 @@ html[data-nav-hidden='true'] .portfolio-hub-nav-wrap {
   padding: 0.42rem 0.75rem;
   min-height: 2.25rem;
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -6601,7 +6601,7 @@ html[data-nav-hidden='true'] .portfolio-hub-nav-wrap {
   .cookie-consent-btn {
     padding: 0.35rem 0.6rem;
     min-height: 2rem;
-    font-size: 0.58rem;
+    font-size: 0.6875rem;
   }
 }
 
@@ -6612,6 +6612,73 @@ html[data-nav-hidden='true'] .portfolio-hub-nav-wrap {
   }
 }
 
+/* ── Contato pelo WhatsApp ── */
+.nav-cta {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  border: 1px solid var(--red);
+  border-radius: 999px;
+  padding: 0 1.1rem;
+  color: var(--off-white);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease;
+}
 
+.nav-cta:hover,
+.nav-cta:focus-visible {
+  color: var(--black);
+  background: var(--red);
+}
 
+.site-mobile-menu-footer {
+  display: grid;
+  gap: 1.25rem;
+}
 
+.whatsapp-float {
+  position: fixed;
+  right: 1.25rem;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--red);
+  border-radius: 999px;
+  padding: 0 1.1rem;
+  color: #e8e8e0;
+  background: #0a0a0a;
+  font-size: 0.875rem;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.whatsapp-float i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  color: #0a0a0a;
+  background: var(--red);
+}
+
+.whatsapp-float:hover i,
+.whatsapp-float:focus-visible i {
+  background: #0a0a0a;
+}
+
+/* O aviso de cookies ocupa o mesmo canto: o botão sobe enquanto ele está aberto. */
+body:has(.cookie-consent-banner) .whatsapp-float {
+  bottom: 6.75rem;
+}
+
+/* Espaço para o botão flutuante não cobrir os links do rodapé. */
+.site-footer .site-footer-bottom {
+  padding-bottom: 6rem;
+}

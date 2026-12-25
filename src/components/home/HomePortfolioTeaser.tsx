@@ -10,8 +10,19 @@ gsap.registerPlugin(ScrollTrigger)
 
 const HOME_PROJECTS = [
   {
-    slug: 'delicias-da-ana',
+    slug: 'sala-rafael-dayane',
     num: '01',
+    title: 'Sala Rafael & Dayane',
+    category: 'Interiores Residenciais',
+    location: 'Estar e jantar integrados · Recife, PE',
+    year: '2026',
+    coverUrl: '/projects/autorais/rafael-dayane/mesa-portal.webp',
+    href: '/portfolio/sala-rafael-dayane',
+    featured: true,
+  },
+  {
+    slug: 'delicias-da-ana',
+    num: '02',
     title: 'Delícias da Ana',
     category: 'Arquitetura Comercial · 17 Lâminas',
     location: 'Retrofit, Fluxo & Cozinha Inox (2,65m × 25,00m)',
@@ -22,7 +33,7 @@ const HOME_PROJECTS = [
   },
   {
     slug: 'estudio-bola',
-    num: '02',
+    num: '03',
     title: 'Estúdio Bola',
     category: 'Comercial',
     location: 'São Paulo, SP',
@@ -31,7 +42,7 @@ const HOME_PROJECTS = [
   },
   {
     slug: 'central-parque',
-    num: '03',
+    num: '04',
     title: 'Central Parque',
     category: 'Residencial',
     location: 'Curitiba, PR',
@@ -40,7 +51,7 @@ const HOME_PROJECTS = [
   },
   {
     slug: 'raizes',
-    num: '04',
+    num: '05',
     title: 'Raízes',
     category: 'Residencial',
     location: 'Capão Bonito, SP',
@@ -49,7 +60,7 @@ const HOME_PROJECTS = [
   },
   {
     slug: 'goya',
-    num: '05',
+    num: '06',
     title: 'Goya',
     category: 'Residencial',
     location: 'São Paulo, SP',
@@ -130,7 +141,7 @@ export default function HomePortfolioTeaser() {
     >
       <div className="home-portfolio-topline">
         <span>03 / PORTFÓLIO & ACERVO 3D</span>
-        <span>08 PROJETOS AUTORAIS · 07 EMPREENDIMENTOS ARCHVIZ · 29 MODELOS 3D INTERATIVOS</span>
+        <span>09 PROJETOS AUTORAIS · 07 EMPREENDIMENTOS ARCHVIZ · 29 MODELOS 3D INTERATIVOS</span>
       </div>
 
       <div className="home-showcase-wrap">
@@ -138,17 +149,17 @@ export default function HomePortfolioTeaser() {
         <div className="home-showcase-header">
           <div className="home-portfolio-teaser-copy">
             <h2 id="home-portfolio-title" data-portfolio-teaser-text>
-              Arquitetura, visualização<br />
-              e ativos 3D.
+              Casas, interiores<br />
+              e comércios.
             </h2>
             <p data-portfolio-teaser-text>
-              Do estudo de luz à marcenaria executiva — explore os projetos completos do estúdio, os empreendimentos de ArchViz e a biblioteca de blocos 3D interativos.
+              Do primeiro estudo ao detalhe da marcenaria: veja os projetos do estúdio, as imagens para empreendimentos e a biblioteca de modelos 3D.
             </p>
           </div>
 
           <div className="home-showcase-stats" data-portfolio-teaser-text>
             <Link href="/portfolio#arquitetura" className="home-stat-card">
-              <span className="home-stat-num">08</span>
+              <span className="home-stat-num">09</span>
               <strong className="home-stat-label">Projetos Autorais</strong>
               <span className="home-stat-Action">Ver projetos →</span>
             </Link>
@@ -165,7 +176,7 @@ export default function HomePortfolioTeaser() {
           </div>
         </div>
 
-        {/* Grid com os 5 Projetos Reais */}
+        {/* Grid com os 6 Projetos Reais */}
         <div className="home-projects-grid" data-portfolio-grid>
           {HOME_PROJECTS.map((project) => (
             <Link
@@ -191,7 +202,7 @@ export default function HomePortfolioTeaser() {
                 <div className="home-project-card-wash" aria-hidden="true" />
                 <div className="home-project-card-top">
                   <span className="home-project-card-num">
-                    <strong>{project.num}</strong> / 05
+                    <strong>{project.num}</strong> / 06
                   </span>
                   <span className="home-project-card-badge">
                     {project.category} · {project.year}
@@ -203,7 +214,7 @@ export default function HomePortfolioTeaser() {
                     <p className="home-project-card-loc">{project.location}</p>
                   </div>
                   <span className="home-project-card-cta" aria-hidden="true">
-                    {project.href ? 'Ler dossiê completo ↗' : 'Abrir projeto ↗'}
+                    {project.href ? 'Ver estudo de caso ↗' : 'Abrir projeto ↗'}
                   </span>
                 </div>
               </div>

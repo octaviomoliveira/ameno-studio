@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { WHATSAPP_URL } from '@/lib/contact'
 
 const CONTACT_EMAIL = 'contato@ameno.studio'
 const COMPANY_CNPJ = process.env.NEXT_PUBLIC_COMPANY_CNPJ?.trim() || '54.457.188/0001-20'
@@ -23,12 +24,17 @@ export default function Footer() {
     <footer id="contato" className="site-footer">
       <div className="site-footer-contact">
         <p>05 / CONTATO DIRETO</p>
-        <a href={`mailto:${CONTACT_EMAIL}`}>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
           <span>Tem um projeto, lançamento ou parceria em mente?</span>
           <strong>Vamos conversar <em aria-hidden="true">→</em></strong>
         </a>
 
         <div className="site-footer-actions" role="group" aria-label="Canais diretos de contato">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="site-footer-action-btn">
+            <span className="site-footer-action-kicker">WHATSAPP</span>
+            <strong>Solicitar projeto ↗</strong>
+          </a>
+
           <button
             type="button"
             onClick={handleCopyEmail}
@@ -56,14 +62,6 @@ export default function Footer() {
           >
             <span className="site-footer-action-kicker">REDE PROFISSIONAL</span>
             <strong>LinkedIn Octávio Oliveira ↗</strong>
-          </a>
-
-          <a
-            href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Contato pelo site ameno.studio')}`}
-            className="site-footer-action-btn"
-          >
-            <span className="site-footer-action-kicker">ABRIR CLIENTE DE E-MAIL</span>
-            <strong>Enviar e-mail agora ↗</strong>
           </a>
         </div>
       </div>

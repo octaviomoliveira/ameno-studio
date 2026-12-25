@@ -43,6 +43,34 @@ type ArchvizDevelopment = {
 
 const AUTORAIS_PROJECTS: AutoralProject[] = [
   {
+    slug: 'sala-rafael-dayane',
+    title: 'Sala Rafael & Dayane',
+    subtitle: 'Estar e Jantar Integrados · Interiores',
+    category: 'Residencial',
+    location: 'Recife, PE',
+    year: 2026,
+    scope: ['Interiores Sob Medida', 'Projeto de Iluminação', 'Visualização 3D', 'Tour 360°'],
+    description:
+      'Sala de estar e jantar de 24,94 m² com painel em nogueira, espelho bronze, marcenaria verde sálvia, sofá verde oliva e cervejeira embutida no rack.',
+    cover: '/projects/autorais/rafael-dayane/mesa-portal.webp',
+    caseStudyUrl: '/portfolio/sala-rafael-dayane',
+    slides: [
+      { src: '/projects/autorais/rafael-dayane/mesa-portal.webp', label: 'Estar e Jantar Integrados' },
+      { src: '/projects/autorais/rafael-dayane/painel-nogueira.webp', label: 'Painel em Nogueira & Rack Verde Sálvia' },
+      { src: '/projects/autorais/rafael-dayane/sofa.webp', label: 'Sofá Verde Oliva & Couro Caramelo' },
+      { src: '/projects/autorais/rafael-dayane/jantar.webp', label: 'Jantar, Lustre & Espelho Bronze' },
+      { src: '/projects/autorais/rafael-dayane/contraluz-cortina.webp', label: 'Luz Natural & Cortina' },
+      { src: '/projects/autorais/rafael-dayane/corredor.webp', label: 'Circulação & Spots' },
+      { src: '/projects/autorais/rafael-dayane/cervejeira.webp', label: 'Cervejeira Sob Apoio em Vidro Verde' },
+      { src: '/projects/autorais/rafael-dayane/rack.webp', label: 'Mesa de Centro & Marcenaria' },
+      { src: '/projects/autorais/rafael-dayane/detalhe-jantar.webp', label: 'Centro de Mesa & Luz Quente' },
+      { src: '/projects/autorais/rafael-dayane/detalhe-porta.webp', label: 'Porta Mimetizada no Painel' },
+      { src: '/projects/autorais/rafael-dayane/antes-01.webp', label: 'Antes — Apartamento Vazio' },
+      { src: '/projects/autorais/rafael-dayane/antes-02.webp', label: 'Antes — Área de Jantar' },
+      { src: '/projects/autorais/rafael-dayane/antes-03.webp', label: 'Antes — Vista Geral' },
+    ],
+  },
+  {
     slug: 'gustavo-lira',
     title: 'Residência Gustavo Lira',
     subtitle: 'Casa MCMV I · Arquitetura & Interiores',
@@ -355,14 +383,14 @@ const TABS: { id: TabId; num: string; label: string; badge: string; summary: str
     num: '01',
     label: 'Projetos de Arquitetura',
     badge: `${String(AUTORAIS_PROJECTS.length).padStart(2, '0')} PROJETOS`,
-    summary: 'Projetos autorais completos de arquitetura residencial, comercial, reformas e executivo BIM.',
+    summary: 'Casas, interiores, reformas e espaços comerciais, com projeto executivo em BIM.',
   },
   {
     id: 'archviz',
     num: '02',
     label: 'ArchViz',
     badge: `${String(ARCHVIZ_DEVELOPMENTS.length).padStart(2, '0')} EMPREENDIMENTOS`,
-    summary: 'Catálogo de visualização arquitetônica organizado por empreendimento e cliente.',
+    summary: 'Imagens 3D de empreendimentos, organizadas por projeto e cliente.',
   },
   {
     id: 'modelagem-3d',
@@ -665,7 +693,7 @@ export default function PortfolioCatalogHub() {
                             href={project.caseStudyUrl}
                             className="portfolio-arch-open-btn portfolio-arch-open-btn--primary"
                           >
-                            <span>Ler dossiê técnico completo ({project.slides.length} lâminas)</span>
+                            <span>Ver estudo de caso completo ({project.slides.length} imagens)</span>
                             <em aria-hidden="true">↗</em>
                           </Link>
                           <button

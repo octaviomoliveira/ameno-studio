@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
+import { WHATSAPP_URL } from '@/lib/contact'
 
 const NAV_ITEMS = [
   { href: '/portfolio', label: 'portfólio' },
@@ -156,6 +157,9 @@ export default function Navbar() {
               </Link>
             )
           })}
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="nav-cta">
+            Solicitar projeto
+          </a>
         </div>
 
         <button
@@ -191,9 +195,14 @@ export default function Navbar() {
               </Link>
             ))}
           </div>
-          <a className="site-mobile-menu-contact" href="mailto:contato@ameno.studio">
-            contato@ameno.studio
-          </a>
+          <div className="site-mobile-menu-footer">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ameno-button ameno-button--primary">
+              Solicitar projeto <span aria-hidden="true">↗</span>
+            </a>
+            <a className="site-mobile-menu-contact" href="mailto:contato@ameno.studio">
+              contato@ameno.studio
+            </a>
+          </div>
         </div>
       ) : null}
     </div>

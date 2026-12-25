@@ -221,7 +221,7 @@ function PurchaseFlow({ active = false }: { active?: boolean }) {
         <div><span>03</span><strong>CONTA</strong><small>Licença recuperável</small></div>
       </div>
       <div className="account-rule" />
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#666666]">Ameno Cotas / versão 0.1 / 2026</p>
+      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#666666]">Ameno Cotas / versão 0.1 / 2026</p>
     </div>
   )
 }
