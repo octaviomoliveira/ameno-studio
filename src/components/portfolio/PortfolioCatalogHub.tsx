@@ -14,7 +14,7 @@ type RenderSlide = {
   label: string
 }
 
-type AutoralCategory = 'Residencial' | 'Comercial & Gastronomia'
+type AutoralCategory = 'Automotivo' | 'Comercial' | 'Residencial'
 
 type AutoralProject = {
   slug: string
@@ -42,6 +42,86 @@ type ArchvizDevelopment = {
 }
 
 const AUTORAIS_PROJECTS: AutoralProject[] = [
+  {
+    slug: 'bom-jesus-blindados',
+    title: 'Bom Jesus Blindados',
+    subtitle: 'Box Técnico PPF & Painel Multimídia',
+    category: 'Automotivo',
+    location: 'Brasil',
+    year: 2025,
+    scope: ['Arquitetura Técnica', 'Forro Tensionado Iluminado', 'Painel Multimídia F1', 'Detalhamento'],
+    description:
+      'Ambiente técnico de precisão para aplicação de PPF e estética automotiva. Projeto executivo com forro tensionado iluminado, matriz luminotécnica para inspeção de pintura, bancada técnica em mármore e painel multimídia em cimento queimado.',
+    cover: '/projects/autorais/bom-jesus-blindados/ig01.webp',
+    slides: [
+      { src: '/projects/autorais/bom-jesus-blindados/ig01.webp', label: 'Vista Geral IG01 — Box de Aplicação PPF & Forro Tensionado Iluminado' },
+      { src: '/projects/autorais/bom-jesus-blindados/ig03.webp', label: 'Vista IG03 — Bancada Técnica em Mármore, Apoio Hídrico & Quadros F1' },
+      { src: '/projects/autorais/bom-jesus-blindados/ig04.webp', label: 'Vista IG04 — Painel Multimídia F1 em Cimento Queimado & Moldura Metálica' },
+      { src: '/projects/autorais/bom-jesus-blindados/ig05.webp', label: 'Vista IG05 — Enquadramento Frontal, Divisória em Vidro & Showroom' },
+      { src: '/projects/autorais/bom-jesus-blindados/ig06.webp', label: 'Vista IG06 — Perspectiva Superior Box 1 & Matriz Luminotécnica Completa' },
+    ],
+  },
+  {
+    slug: 'barbearia-pais-e-filhos',
+    title: 'Barbearia Pais & Filhos',
+    subtitle: 'Arquitetura Comercial, Estação Kids & Interiores',
+    category: 'Comercial',
+    location: 'Brasil',
+    year: 2025,
+    scope: ['Levantamento BIM', 'Reforma Comercial', 'Estação Kids', 'Luminotécnica & Marcenaria'],
+    description:
+      'Reforma comercial com identidade contemporânea: bancadas de corte com espelhos em arco retroiluminados, luminárias anelares suspensas, estação kids temática com cadeira Porsche e videogame, setor de lavatório, copa com lounge de café e sanitário.',
+    cover: '/projects/autorais/barbearia-pais-e-filhos/salao-01.webp',
+    slides: [
+      { src: '/projects/autorais/barbearia-pais-e-filhos/salao-01.webp', label: 'Salão Principal & Espera — Vista Geral a partir da Entrada (CAM01)' },
+      { src: '/projects/autorais/barbearia-pais-e-filhos/salao-02.webp', label: 'Estações de Corte, Espelhos em Arco & Nicho Ripado ao Fundo (CAM02)' },
+      { src: '/projects/autorais/barbearia-pais-e-filhos/bancadas.webp', label: 'Simetria Frontal — Bancadas de Corte & Espelhos Retroiluminados (CAM03)' },
+      { src: '/projects/autorais/barbearia-pais-e-filhos/salao-03.webp', label: 'Perspectiva Diagonal — Letreiro Iluminado, Banco de Espera & Luminárias Anelares (CAM04)' },
+      { src: '/projects/autorais/barbearia-pais-e-filhos/estacao-kids.webp', label: 'Estação Kids — Poltrona Infantil Porsche Boxster, Console PS4 & TV Gamer (CAM05)' },
+      { src: '/projects/autorais/barbearia-pais-e-filhos/lavatorio.webp', label: 'Setor de Lavatório & Contra-Plano para a Entrada do Salão (CAM06)' },
+      { src: '/projects/autorais/barbearia-pais-e-filhos/copa.webp', label: 'Copa & Lounge de Café — Marcenaria, Nespresso, Purificador & Cervejeira (CAM07)' },
+      { src: '/projects/autorais/barbearia-pais-e-filhos/banheiro.webp', label: 'Sanitário — Espelho em Arco Retroiluminado, Luz Indireta & Marcenaria Piso-Teto (CAM08)' },
+      { src: '/projects/autorais/barbearia-pais-e-filhos/antes-local.webp', label: 'Antes da Reforma — Salão Original com Vão Entre Pilares à Esquerda & Arco Semi-Fechado ao Fundo' },
+    ],
+  },
+  {
+    slug: 'delicias-da-ana',
+    title: 'Delícias da Ana',
+    subtitle: 'Retrofit Comercial, Fluxo Operacional & Cozinha Industrial (2,65m × 25,00m)',
+    category: 'Comercial',
+    location: 'Brasil',
+    year: 2025,
+    scope: [
+      'Levantamento In Loco',
+      'Retrofit de Fachada (9,00m)',
+      'Planta Cotada (Ameno Cotas)',
+      'Salão & Vitrine Aquecida',
+      'Cozinha Industrial em Inox',
+    ],
+    description:
+      'Dossiê completo de reforma comercial em lote estreito de 2,65m × 25,00m: diagnóstico de campo com cotas in loco, retrofit do edifício de 3 pavimentos, planta humanizada cotada via plugin Ameno Cotas, salão de atendimento (7,45m), cozinha em inox (5,65m) e antecâmara sanitária (2,75m).',
+    cover: '/projects/autorais/delicias-da-ana/atendimento-01.webp',
+    caseStudyUrl: '/portfolio/delicias-da-ana',
+    slides: [
+      { src: '/projects/autorais/delicias-da-ana/atendimento-01.webp', label: 'Salão de Atendimento & Eixo Central (CAM01)' },
+      { src: '/projects/autorais/delicias-da-ana/atendimento-02.webp', label: 'Balcão Ripado, PDV & Vitrine Aquecida (CAM02)' },
+      { src: '/projects/autorais/delicias-da-ana/atendimento-03.webp', label: 'Contra-Plano do Balcão para a Esquadria de Entrada (CAM03)' },
+      { src: '/projects/autorais/delicias-da-ana/planta-humanizada.webp', label: 'Planta Humanizada Cotada (2,65m × 25,00m) — Plugin Ameno Cotas' },
+      { src: '/projects/autorais/delicias-da-ana/fachada-limpa.webp', label: 'Retrofit Integral do Edifício de 3 Pavimentos (Vista Limpa · R01)' },
+      { src: '/projects/autorais/delicias-da-ana/fachada.webp', label: 'Elevação Perspectivada com Cotas Executivas — Ameno Cotas (R02)' },
+      { src: '/projects/autorais/delicias-da-ana/fachada-terreo-zoom.webp', label: 'Close-Up Térreo Comercial — Delícias da Ana & Barbearia Pais & Filhos' },
+      { src: '/projects/autorais/delicias-da-ana/cozinha-01.webp', label: 'Cozinha Industrial em Inox — Coifa, Fogão & Linha Fria (CAM02)' },
+      { src: '/projects/autorais/delicias-da-ana/cozinha-02.webp', label: 'Estação de Fritura, Exaustão & Bancada em L (CAM03)' },
+      { src: '/projects/autorais/delicias-da-ana/cozinha-03.webp', label: 'Linha Fria (Freezer Duplo + Refrigerador Inox) & Acesso à Antecâmara (CAM04)' },
+      { src: '/projects/autorais/delicias-da-ana/cozinha-04-eixo.webp', label: 'Eixo Operacional — Visada da Cozinha para a Vitrine & Salão (CAM05)' },
+      { src: '/projects/autorais/delicias-da-ana/antecamara.webp', label: 'Antecâmara Sanitária & Armário Piso-Teto de Insumos (CAM01)' },
+      { src: '/projects/autorais/delicias-da-ana/banheiro.webp', label: 'Sanitário com Bancada Esculpida em Pedra & Luz Indireta (CAM01)' },
+      { src: '/projects/autorais/delicias-da-ana/antes-fachada-geral.webp', label: 'Antes da Reforma — Fachada Original ("Recanto do Sabor")' },
+      { src: '/projects/autorais/delicias-da-ana/antes-fachada-levantamento.webp', label: 'Levantamento Métrico de Fachada In Loco (2,67m | 2,86m | 2,81m)' },
+      { src: '/projects/autorais/delicias-da-ana/antes-salao-interno.webp', label: 'Antes da Reforma — Corredor Interno Estreito (2,65m) com Arco' },
+      { src: '/projects/autorais/delicias-da-ana/antes-fundos-levantamento.webp', label: 'Antes da Reforma — Levantamento Métrico da Área Úmida de Fundos' },
+    ],
+  },
   {
     slug: 'sala-rafael-dayane',
     title: 'Sala Rafael & Dayane',
@@ -119,86 +199,6 @@ const AUTORAIS_PROJECTS: AutoralProject[] = [
     ],
   },
   {
-    slug: 'bom-jesus-blindados',
-    title: 'Bom Jesus Blindados',
-    subtitle: 'Box Técnico PPF & Painel Multimídia',
-    category: 'Comercial & Gastronomia',
-    location: 'Brasil',
-    year: 2025,
-    scope: ['Arquitetura Técnica', 'Forro Tensionado Iluminado', 'Painel Multimídia F1', 'Detalhamento'],
-    description:
-      'Ambiente técnico de precisão para aplicação de PPF e estética automotiva. Projeto executivo com forro tensionado iluminado, matriz luminotécnica para inspeção de pintura, bancada técnica em mármore e painel multimídia em cimento queimado.',
-    cover: '/projects/autorais/bom-jesus-blindados/ig01.webp',
-    slides: [
-      { src: '/projects/autorais/bom-jesus-blindados/ig01.webp', label: 'Vista Geral IG01 — Box de Aplicação PPF & Forro Tensionado Iluminado' },
-      { src: '/projects/autorais/bom-jesus-blindados/ig03.webp', label: 'Vista IG03 — Bancada Técnica em Mármore, Apoio Hídrico & Quadros F1' },
-      { src: '/projects/autorais/bom-jesus-blindados/ig04.webp', label: 'Vista IG04 — Painel Multimídia F1 em Cimento Queimado & Moldura Metálica' },
-      { src: '/projects/autorais/bom-jesus-blindados/ig05.webp', label: 'Vista IG05 — Enquadramento Frontal, Divisória em Vidro & Showroom' },
-      { src: '/projects/autorais/bom-jesus-blindados/ig06.webp', label: 'Vista IG06 — Perspectiva Superior Box 1 & Matriz Luminotécnica Completa' },
-    ],
-  },
-  {
-    slug: 'delicias-da-ana',
-    title: 'Delícias da Ana',
-    subtitle: 'Retrofit Comercial, Fluxo Operacional & Cozinha Industrial (2,65m × 25,00m)',
-    category: 'Comercial & Gastronomia',
-    location: 'Brasil',
-    year: 2025,
-    scope: [
-      'Levantamento In Loco',
-      'Retrofit de Fachada (9,00m)',
-      'Planta Cotada (Ameno Cotas)',
-      'Salão & Vitrine Aquecida',
-      'Cozinha Industrial em Inox',
-    ],
-    description:
-      'Dossiê completo de reforma comercial em lote estreito de 2,65m × 25,00m: diagnóstico de campo com cotas in loco, retrofit do edifício de 3 pavimentos, planta humanizada cotada via plugin Ameno Cotas, salão de atendimento (7,45m), cozinha em inox (5,65m) e antecâmara sanitária (2,75m).',
-    cover: '/projects/autorais/delicias-da-ana/atendimento-01.webp',
-    caseStudyUrl: '/portfolio/delicias-da-ana',
-    slides: [
-      { src: '/projects/autorais/delicias-da-ana/atendimento-01.webp', label: 'Salão de Atendimento & Eixo Central (CAM01)' },
-      { src: '/projects/autorais/delicias-da-ana/atendimento-02.webp', label: 'Balcão Ripado, PDV & Vitrine Aquecida (CAM02)' },
-      { src: '/projects/autorais/delicias-da-ana/atendimento-03.webp', label: 'Contra-Plano do Balcão para a Esquadria de Entrada (CAM03)' },
-      { src: '/projects/autorais/delicias-da-ana/planta-humanizada.webp', label: 'Planta Humanizada Cotada (2,65m × 25,00m) — Plugin Ameno Cotas' },
-      { src: '/projects/autorais/delicias-da-ana/fachada-limpa.webp', label: 'Retrofit Integral do Edifício de 3 Pavimentos (Vista Limpa · R01)' },
-      { src: '/projects/autorais/delicias-da-ana/fachada.webp', label: 'Elevação Perspectivada com Cotas Executivas — Ameno Cotas (R02)' },
-      { src: '/projects/autorais/delicias-da-ana/fachada-terreo-zoom.webp', label: 'Close-Up Térreo Comercial — Delícias da Ana & Barbearia Pais & Filhos' },
-      { src: '/projects/autorais/delicias-da-ana/cozinha-01.webp', label: 'Cozinha Industrial em Inox — Coifa, Fogão & Linha Fria (CAM02)' },
-      { src: '/projects/autorais/delicias-da-ana/cozinha-02.webp', label: 'Estação de Fritura, Exaustão & Bancada em L (CAM03)' },
-      { src: '/projects/autorais/delicias-da-ana/cozinha-03.webp', label: 'Linha Fria (Freezer Duplo + Refrigerador Inox) & Acesso à Antecâmara (CAM04)' },
-      { src: '/projects/autorais/delicias-da-ana/cozinha-04-eixo.webp', label: 'Eixo Operacional — Visada da Cozinha para a Vitrine & Salão (CAM05)' },
-      { src: '/projects/autorais/delicias-da-ana/antecamara.webp', label: 'Antecâmara Sanitária & Armário Piso-Teto de Insumos (CAM01)' },
-      { src: '/projects/autorais/delicias-da-ana/banheiro.webp', label: 'Sanitário com Bancada Esculpida em Pedra & Luz Indireta (CAM01)' },
-      { src: '/projects/autorais/delicias-da-ana/antes-fachada-geral.webp', label: 'Antes da Reforma — Fachada Original ("Recanto do Sabor")' },
-      { src: '/projects/autorais/delicias-da-ana/antes-fachada-levantamento.webp', label: 'Levantamento Métrico de Fachada In Loco (2,67m | 2,86m | 2,81m)' },
-      { src: '/projects/autorais/delicias-da-ana/antes-salao-interno.webp', label: 'Antes da Reforma — Corredor Interno Estreito (2,65m) com Arco' },
-      { src: '/projects/autorais/delicias-da-ana/antes-fundos-levantamento.webp', label: 'Antes da Reforma — Levantamento Métrico da Área Úmida de Fundos' },
-    ],
-  },
-  {
-    slug: 'barbearia-pais-e-filhos',
-    title: 'Barbearia Pais & Filhos',
-    subtitle: 'Arquitetura Comercial, Estação Kids & Interiores',
-    category: 'Comercial & Gastronomia',
-    location: 'Brasil',
-    year: 2025,
-    scope: ['Levantamento BIM', 'Reforma Comercial', 'Estação Kids', 'Luminotécnica & Marcenaria'],
-    description:
-      'Reforma comercial com identidade contemporânea: bancadas de corte com espelhos em arco retroiluminados, luminárias anelares suspensas, estação kids temática com cadeira Porsche e videogame, setor de lavatório, copa com lounge de café e sanitário.',
-    cover: '/projects/autorais/barbearia-pais-e-filhos/salao-01.webp',
-    slides: [
-      { src: '/projects/autorais/barbearia-pais-e-filhos/salao-01.webp', label: 'Salão Principal & Espera — Vista Geral a partir da Entrada (CAM01)' },
-      { src: '/projects/autorais/barbearia-pais-e-filhos/salao-02.webp', label: 'Estações de Corte, Espelhos em Arco & Nicho Ripado ao Fundo (CAM02)' },
-      { src: '/projects/autorais/barbearia-pais-e-filhos/bancadas.webp', label: 'Simetria Frontal — Bancadas de Corte & Espelhos Retroiluminados (CAM03)' },
-      { src: '/projects/autorais/barbearia-pais-e-filhos/salao-03.webp', label: 'Perspectiva Diagonal — Letreiro Iluminado, Banco de Espera & Luminárias Anelares (CAM04)' },
-      { src: '/projects/autorais/barbearia-pais-e-filhos/estacao-kids.webp', label: 'Estação Kids — Poltrona Infantil Porsche Boxster, Console PS4 & TV Gamer (CAM05)' },
-      { src: '/projects/autorais/barbearia-pais-e-filhos/lavatorio.webp', label: 'Setor de Lavatório & Contra-Plano para a Entrada do Salão (CAM06)' },
-      { src: '/projects/autorais/barbearia-pais-e-filhos/copa.webp', label: 'Copa & Lounge de Café — Marcenaria, Nespresso, Purificador & Cervejeira (CAM07)' },
-      { src: '/projects/autorais/barbearia-pais-e-filhos/banheiro.webp', label: 'Sanitário — Espelho em Arco Retroiluminado, Luz Indireta & Marcenaria Piso-Teto (CAM08)' },
-      { src: '/projects/autorais/barbearia-pais-e-filhos/antes-local.webp', label: 'Antes da Reforma — Salão Original com Vão Entre Pilares à Esquerda & Arco Semi-Fechado ao Fundo' },
-    ],
-  },
-  {
     slug: 'fachada-rodrigo',
     title: 'Fachada Residencial Rodrigo',
     subtitle: 'Retrofit Volumétrico & Iluminação Noturna',
@@ -239,7 +239,7 @@ const AUTORAIS_PROJECTS: AutoralProject[] = [
     slug: 'comedoria-banheiros',
     title: 'Comedoria — Lavabo, Hall & Adega',
     subtitle: 'Arquitetura Comercial, Sanitários & Adega Sob Escada',
-    category: 'Comercial & Gastronomia',
+    category: 'Comercial',
     location: 'Brasil',
     year: 2024,
     scope: ['Lavabo & Bancada Esculpida', 'Hall Neon & Iluminação', 'Adega Climatizada Sob Escada'],
@@ -377,34 +377,17 @@ const ARCHVIZ_DEVELOPMENTS: ArchvizDevelopment[] = [
 
 type TabId = 'arquitetura' | 'archviz' | 'modelagem-3d'
 
-const TABS: { id: TabId; num: string; label: string; badge: string; summary: string }[] = [
-  {
-    id: 'arquitetura',
-    num: '01',
-    label: 'Projetos de Arquitetura',
-    badge: `${String(AUTORAIS_PROJECTS.length).padStart(2, '0')} PROJETOS`,
-    summary: 'Casas, interiores, reformas e espaços comerciais, com projeto executivo em BIM.',
-  },
-  {
-    id: 'archviz',
-    num: '02',
-    label: 'ArchViz',
-    badge: `${String(ARCHVIZ_DEVELOPMENTS.length).padStart(2, '0')} EMPREENDIMENTOS`,
-    summary: 'Imagens 3D de empreendimentos, organizadas por projeto e cliente.',
-  },
-  {
-    id: 'modelagem-3d',
-    num: '03',
-    label: 'Modelagem 3D',
-    badge: '29 MODELOS .GLB',
-    summary: 'Blocos e ativos 3D de alta precisão prontos para girar no navegador.',
-  },
+const TABS: { id: TabId; label: string }[] = [
+  { id: 'arquitetura', label: 'Arquitetura' },
+  { id: 'archviz', label: 'Imagens 3D' },
+  { id: 'modelagem-3d', label: 'Modelos 3D' },
 ]
 
 const AUTORAL_FILTERS: ('Todos' | AutoralCategory)[] = [
   'Todos',
+  'Automotivo',
+  'Comercial',
   'Residencial',
-  'Comercial & Gastronomia',
 ]
 
 type LightboxState = {
@@ -558,12 +541,7 @@ export default function PortfolioCatalogHub() {
                 onClick={() => switchTab(tab.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, tab.id)}
               >
-                <div className="portfolio-hub-tab-top">
-                  <span className="portfolio-hub-tab-num">{tab.num}</span>
-                  <span className="portfolio-hub-tab-badge">{tab.badge}</span>
-                </div>
                 <strong className="portfolio-hub-tab-label">{tab.label}</strong>
-                <span className="portfolio-hub-tab-summary">{tab.summary}</span>
               </button>
             )
           })}
@@ -582,7 +560,7 @@ export default function PortfolioCatalogHub() {
           <section className="portfolio-arch-section" aria-label="Projetos Autorais de Arquitetura">
             <div className="portfolio-section-bar">
               <h2 className="portfolio-section-heading">
-                Projetos assinados do estudo preliminar à obra.
+                Projetos de arquitetura
               </h2>
 
               <div className="portfolio-filter-group" role="group" aria-label="Filtrar projetos de arquitetura por tipologia">
@@ -681,10 +659,6 @@ export default function PortfolioCatalogHub() {
                     </div>
 
                     <p className="portfolio-arch-card-desc">{project.description}</p>
-
-                    <p className="portfolio-arch-scope-line">
-                      {project.scope.join(' · ')}
-                    </p>
 
                     <div className="portfolio-arch-card-footer">
                       {project.caseStudyUrl ? (

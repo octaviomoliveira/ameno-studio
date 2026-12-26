@@ -40,21 +40,21 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://ameno.studio'),
   openGraph: {
     title: 'ameno.studio',
-    description: 'Arquitetura. Visualização. Ferramentas.',
+    description: 'Arquitetura comercial, automotiva e residencial.',
     url: 'https://ameno.studio',
     siteName: 'ameno.studio',
     locale: 'pt_BR',
     type: 'website',
     images: [{
-      url: '/projects/central-parque.webp',
-      alt: 'ameno.studio — arquitetura, visualização e ferramentas',
+      url: '/home/cabine-ppf.webp',
+      alt: 'Projeto 3D de cabine de PPF — ameno.studio',
     }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'ameno.studio',
-    description: 'Arquitetura. Visualização. Ferramentas.',
-    images: ['/projects/central-parque.webp'],
+    description: 'Arquitetura comercial, automotiva e residencial.',
+    images: ['/home/cabine-ppf.webp'],
   },
   verification: {
     google: '3L2dpjFAo1732HJ8msVci27vBDk2noUtTMOOB0B22Lk',

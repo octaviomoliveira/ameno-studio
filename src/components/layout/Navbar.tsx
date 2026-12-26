@@ -6,10 +6,9 @@ import { usePathname } from 'next/navigation'
 import { WHATSAPP_URL } from '@/lib/contact'
 
 const NAV_ITEMS = [
-  { href: '/portfolio', label: 'portfólio' },
-  { href: '/plugins', label: 'plugins' },
+  { href: '/portfolio', label: 'projetos' },
+  { href: '/#servicos-3d', label: '3D e vídeo' },
   { href: '/sobre', label: 'sobre' },
-  { href: '/conta', label: 'conta' },
 ]
 
 const MOBILE_MENU_QUERY = '(max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px)'

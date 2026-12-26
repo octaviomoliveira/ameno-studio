@@ -5,7 +5,7 @@ import styles from './page.module.css'
 
 export const metadata = {
   title: 'Sobre — ameno.studio',
-  description: 'Octávio Oliveira, arquiteto em Recife. Projetos de casas, interiores e espaços comerciais, com visualização 3D antes da obra.',
+  description: 'Octávio Oliveira, arquiteto em Recife. Projetos comerciais, automotivos, casas e interiores, com visualização 3D antes da obra.',
 }
 
 export default function SobrePage() {
@@ -41,8 +41,8 @@ export default function SobrePage() {
             </figcaption>
           </figure>
           <div className={styles.introduction}>
-            <p>Eu sou Octávio Oliveira, arquiteto em Recife. No ameno.studio, projeto casas, interiores e espaços comerciais.</p>
-            <p>Você vê o projeto em 3D antes da obra e decide layout, materiais e iluminação com clareza. O estúdio também cria imagens para empreendimentos e plugins para 3ds Max.</p>
+            <p>Eu sou Octávio Oliveira, arquiteto em Recife. No ameno.studio, projeto espaços comerciais, estúdios automotivos, casas e interiores.</p>
+            <p>Você vê o projeto em 3D antes da obra e decide layout, materiais e iluminação com clareza. O estúdio também faz vídeos automotivos, imagens para empreendimentos e modelos 3D.</p>
           </div>
         </div>
       </section>
