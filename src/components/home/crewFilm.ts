@@ -10,6 +10,10 @@ const PACE = 24 / 1000
 const EARLY = 8000
 /* Se um quadro não vem por este tempo, em ms, a cena desiste. */
 const PATIENCE = 4000
+/* Quantas vezes mais rápido a cena anda, no máximo, quando a pessoa rola. */
+const RUSH = 3
+/* Nos últimos quadros a cena volta ao ritmo normal, para o voo assumir sem tranco. */
+const CALM = 36
 
 type Listener = { frame(frame: number): void; fail(): void }
 
@@ -34,6 +38,9 @@ export function createCrew(canvas: HTMLCanvasElement, format: Format) {
   let clock = 0
   let waited = 0
   let ticking = 0
+  /** Pressa de quem rola, de 0 a 1. Some sozinha em meio segundo. */
+  let push = 0
+  let speed = 1
 
   const halt = () => {
     cancelAnimationFrame(ticking)
@@ -84,11 +91,15 @@ export function createCrew(canvas: HTMLCanvasElement, format: Format) {
     } catch {
       return fail()
     }
-    const due = Math.min(last, Math.floor(time + elapsed * PACE))
+    push *= Math.exp(-elapsed / 500)
+    const wanted = shown > last - CALM ? 1 : 1 + (RUSH - 1) * push
+    speed += (wanted - speed) * (1 - Math.exp(-elapsed / 150))
+    const step = elapsed * PACE * speed
+    const due = Math.min(last, Math.floor(time + step))
     let frame = due
     while (frame > shown && !opened.has(frame)) frame--
     // Quadro atrasado: a cena espera por ele em vez de pular.
-    time = frame < due ? Math.max(time, frame + 0.99) : time + elapsed * PACE
+    time = frame < due ? Math.max(time, frame + 0.99) : time + step
     waited = frame < due ? waited + elapsed : 0
     if (!stage || waited > PATIENCE) return fail()
     if (frame > shown) {
@@ -126,11 +137,14 @@ export function createCrew(canvas: HTMLCanvasElement, format: Format) {
     play(to: Listener) {
       halt()
       listener = to
-      sent = time = clock = waited = 0
+      sent = time = clock = waited = push = 0
+      speed = 1
       shown = -1
       stage ??= createStage(canvas, video.tamanho, [1, 1, 0])
       ticking = requestAnimationFrame(tick)
     },
+    /** Quem rola apressa a cena. */
+    hurry(amount: number) { push = Math.min(1, push + amount) },
     stop: halt,
     resize(width: number, height: number) {
       if (!width || !height) return

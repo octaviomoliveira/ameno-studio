@@ -63,10 +63,16 @@ export default function HomeHero() {
       let touching = false
       const crew = createCrewScene(crewCanvas, format, {
         fly: () => fly(),
-        resting: () => !touching && !ScrollTrigger.isScrolling() && !document.documentElement.classList.contains('lenis-scrolling'),
+        resting: () => rushing || (!touching && !ScrollTrigger.isScrolling() && !document.documentElement.classList.contains('lenis-scrolling')),
         jump: (to) => jump(to),
       })
-      const onTouch = ({ touches }: TouchEvent) => { touching = touches.length > 0 }
+      /** A última rolagem, com o mouse ou o dedo, foi para baixo: só ela é segurada pela cena. */
+      let rushing = false
+      let finger = 0
+      const onTouch = ({ touches }: TouchEvent) => {
+        touching = touches.length > 0
+        if (touching) finger = touches[0].clientY
+      }
       const touchEvents = ['touchstart', 'touchend', 'touchcancel'] as const
       touchEvents.forEach((name) => window.addEventListener(name, onTouch, { passive: true }))
       const resize = new ResizeObserver(() => [film, crew].forEach((each) => each.resize(canvas.clientWidth, canvas.clientHeight)))
@@ -82,6 +88,7 @@ export default function HomeHero() {
       const fly = () => {
         const now = crew.at(FIRST_STOP + pilot.scroll)
         film.show(pilot.arrival - FIRST_STOP + now.view)
+        flight.toggleAttribute('data-crew', crew.showing())
         landing.time(gsap.utils.clamp(0, 22, now.landing))
       }
 
@@ -106,6 +113,42 @@ export default function HomeHero() {
         ScrollTrigger.update()
         trigger.getTween()?.progress(1)
       }
+      // Com a cena na tela, rolar para baixo apressa a cena e a página espera.
+      const place = () => FIRST_STOP + ((window.scrollY - trigger.start) / (trigger.end - trigger.start)) * length
+      const roll = (event: Event, down: number, reach: number) => {
+        if (!down) return
+        rushing = down > 0
+        const limit = rushing && crew.limit()
+        if (!limit || place() < limit.from || place() > FIRST_STOP + length) return
+        crew.hurry(down / reach)
+        if (!event.cancelable) return
+        event.preventDefault()
+        event.stopImmediatePropagation()
+      }
+      const onWheel = (event: WheelEvent) => { if (!event.ctrlKey) roll(event, event.deltaY * (event.deltaMode ? 30 : 1), 300) }
+      const onDrag = (event: TouchEvent) => {
+        if (event.touches.length > 1) return
+        const { clientY } = event.touches[0]
+        roll(event, finger - clientY, 160)
+        finger = clientY
+      }
+      // O embalo que já vinha passa do ponto: a página volta, sem ninguém ver.
+      const onScroll = () => {
+        const limit = rushing && crew.limit()
+        if (!limit || place() <= Math.max(limit.from, limit.to) + 5 || place() > FIRST_STOP + length) return
+        window.dispatchEvent(new Event('ameno:parar'))
+        window.scrollTo({ top: trigger.start + ((trigger.end - trigger.start) * at(limit.to)) / length, behavior: 'instant' })
+      }
+      // Teclado e links passam direto.
+      const letGo = () => { rushing = false }
+      const skip = flight.querySelector('[data-skip]')
+      window.addEventListener('wheel', onWheel, { passive: false, capture: true })
+      flight.addEventListener('touchmove', onDrag, { passive: false })
+      window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('keydown', letGo)
+      window.addEventListener('click', letGo, true)
+      skip?.addEventListener('click', crew.skip)
+
       const resume = () => {
         ScrollTrigger.removeEventListener('refresh', resume)
         jump(back)
@@ -141,6 +184,13 @@ export default function HomeHero() {
         window.removeEventListener('load', begin)
         ScrollTrigger.removeEventListener('refresh', resume)
         touchEvents.forEach((name) => window.removeEventListener(name, onTouch))
+        window.removeEventListener('wheel', onWheel, { capture: true })
+        flight.removeEventListener('touchmove', onDrag)
+        window.removeEventListener('scroll', onScroll)
+        window.removeEventListener('keydown', letGo)
+        window.removeEventListener('click', letGo, true)
+        skip?.removeEventListener('click', crew.skip)
+        flight.removeAttribute('data-crew')
         resize.disconnect()
         gsap.killTweensOf(pilot)
         crew.destroy()
@@ -185,6 +235,8 @@ export default function HomeHero() {
         <ul className={styles.sights} aria-label="O que aparece no voo">
           {SIGHTS.map(({ label }, index) => <li key={label} data-sight={index}>{label}</li>)}
         </ul>
+
+        <button type="button" className={styles.skip} data-skip>Pular</button>
 
         <div className={styles.landing} data-landing>
           <h2>Agora quem pilota <em className="font-editorial">é você.</em></h2>

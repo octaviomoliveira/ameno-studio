@@ -8,6 +8,8 @@ import { INVITE, LEAVING, PARKED, placeAt, RUNWAY, WATCH } from './flightRoute'
 const FETCH = 180
 /* Quadros do voo por segundo quando o drone voa sozinho: o ritmo do render. */
 const PACE = 12
+/* E quando a pessoa pula a cena. */
+const QUICK = 32
 /* O voo mostra a posição pedida com este atraso, em quadros. Pedir adiantado põe os dois filmes juntos. */
 const LEAD = 1.08
 /* Últimos quadros da cena, já iguais aos do voo: nela a cena some e o voo assume. */
@@ -24,9 +26,9 @@ type Page = {
 
 /*
  * Os técnicos aplicando o PPF, entre a chegada e a volta do drone. A Porsche estaciona e a cena entra
- * sozinha, no tempo dela. A rolagem nunca prende: quem segue rolando passa para a volta do drone e a cena
- * se dissolve. Para quem assiste, o drone recua, voa até a última câmera e a página vai junto. Ninguém vê
- * a página pular, porque a tela está parada no lugar (sticky).
+ * sozinha. A página espera por ela: rolar para baixo apressa a cena em vez de cortar, e só rolar para cima,
+ * o teclado ou o botão de pular saem dela. No fim o drone recua, voa até a última câmera e a página vai
+ * junto. Ninguém vê a página pular, porque a tela está parada no lugar (sticky).
  */
 export function createCrewScene(canvas: HTMLCanvasElement, format: Format, page: Page) {
   const crew = createCrew(canvas, format)
@@ -42,6 +44,8 @@ export function createCrewScene(canvas: HTMLCanvasElement, format: Format, page:
   let ready = false
   let fading = false
   let handed = false
+  let risen = false
+  let pace = PACE
   let loading: Promise<void> | null = null
 
   const place = () => placeAt(at, { last: LAST_FRAME, watch, held, ahead })
@@ -58,6 +62,8 @@ export function createCrewScene(canvas: HTMLCanvasElement, format: Format, page:
     held = true
     ahead = false
     handed = false
+    risen = false
+    pace = PACE
     crew.play({
       frame: onFrame,
       fail() {
@@ -102,7 +108,7 @@ export function createCrewScene(canvas: HTMLCanvasElement, format: Format, page:
   const cruise = () => {
     const goal = ahead ? 0 : LAST_FRAME - place()
     gsap.to(solo, {
-      lag: goal, duration: Math.abs(goal - solo.lag) / PACE, ease: 'none', overwrite: true,
+      lag: goal, duration: Math.abs(goal - solo.lag) / pace, ease: pace === QUICK ? 'sine.inOut' : 'none', overwrite: true,
       onUpdate() {
         if (catchUp()) cruise()
         page.fly()
@@ -118,7 +124,9 @@ export function createCrewScene(canvas: HTMLCanvasElement, format: Format, page:
   }
 
   const onFrame = (frame: number) => {
-    if (frame === 0) gsap.to(canvas, { autoAlpha: 1, duration: 0.35, ease: 'none', overwrite: true })
+    // O primeiro quadro mostrado nem sempre é o zero: se ele atrasa, a cena já abre no seguinte.
+    if (!risen) gsap.to(canvas, { autoAlpha: 1, duration: 0.35, ease: 'none', overwrite: true })
+    risen = true
     if (frame < crew.pullBack || handed) return
     // Por baixo da cena, o voo acompanha quadro a quadro.
     scene = 'back'
@@ -131,8 +139,35 @@ export function createCrewScene(canvas: HTMLCanvasElement, format: Format, page:
     cruise()
   }
 
+  const showing = () => scene === 'on' || (scene === 'back' && !handed)
+
   return {
     load,
+    showing,
+    /** Até onde a página pode descer agora, e para onde ela volta se passar. Sem limite, `null`. */
+    limit() {
+      if (scene === 'back' && ahead && !handed) return { from: LAST_FRAME - RUNWAY + watch, to: LAST_FRAME - RUNWAY + watch }
+      const coming = scene === 'away' && ready && !fading && at <= PARKED
+      return coming || showing() ? { from: PARKED + 10, to: PARKED + watch / 2 } : null
+    },
+    /** Quem rola apressa a cena e, se ainda rola na volta, o drone também. */
+    hurry(amount: number) {
+      crew.hurry(amount)
+      if (scene === 'back') pace = QUICK
+    },
+    /** Sai da cena e voa direto para a última câmera. */
+    skip() {
+      if (!showing()) return
+      const view = scene === 'back' ? place() + solo.lag : LEAVING
+      scene = 'back'
+      handed = true
+      pace = QUICK
+      solo.lag = view - place()
+      catchUp()
+      gsap.to(canvas, { autoAlpha: 0, duration: 0.45, ease: 'none', overwrite: true, onComplete: crew.stop })
+      cruise()
+      page.fly()
+    },
     /** A rolagem chegou em `next`: devolve onde o drone deve estar e quanto do convite final já aparece, em quadros. */
     at(next: number) {
       at = next
