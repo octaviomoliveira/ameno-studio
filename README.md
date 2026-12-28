@@ -45,6 +45,7 @@ Cada versão ganha outro nome de arquivo. Depois de trocar, apague os `.bin` ant
 - `/cabine` abre `public/experiences/bom-jesus`, a cabine interativa. Filme novo da cabine: rode `node scripts/cabine-leve.mjs` para criar a cópia leve do celular.
 - `/sala-360` abre `public/experiences/sala-360`, o tour da sala.
 - `/whatsapp` é o link da bio do Instagram. Não mude nem remova.
+- `/planta` entrega a planta humanizada da casa de 65 m² e o PDF no direct de quem comenta `PLANTA` no Instagram (fora do Google, do menu, do rodapé e do mapa do site). Não mude nem remova.
 
 ## Qualidade
 

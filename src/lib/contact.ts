@@ -35,3 +35,5 @@ export const projectMessage = ({ type = '', work = '', city = '', seen }: Projec
 ].filter(Boolean).join(' ')
 
 export const projectWhatsappUrl = (brief: ProjectBrief) => whatsappUrl(projectMessage(brief))
+
+export const PLANTA_BRIEF: ProjectBrief = { type: 'Casa', seen: 'Casa de 65 m²' }

@@ -30,7 +30,8 @@ const nextConfig: NextConfig = {
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
       ],
     };
-    return [safety, ...cached];
+    const noindex = { source: '/planta/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] };
+    return [safety, noindex, ...cached];
   },
   images: {
     formats: ['image/avif', 'image/webp'],

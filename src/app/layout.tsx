@@ -9,6 +9,7 @@ import { PageBriefs } from '@/components/shared/PageBriefs'
 import WhatsAppFloat from '@/components/shared/WhatsAppFloat'
 import SiteIntro from '@/components/intro/SiteIntro'
 import SiteAnalytics from '@/components/analytics/SiteAnalytics'
+import { PLANTA_BRIEF } from '@/lib/contact'
 import { FRONTS, frontById, frontHref } from '@/lib/fronts'
 import { PROJECTS, projectHref } from '@/lib/projects'
 import { HOME, pageMetadata } from '@/lib/seo'
@@ -83,6 +84,7 @@ const structuredData = {
 const pageBriefs = Object.fromEntries([
   ...FRONTS.map(({ id, brief }) => [frontHref(id), { type: brief }]),
   ...PROJECTS.map((project) => [projectHref(project), { type: frontById(project.fronts[0]).brief, seen: project.title }]),
+  ['/planta', PLANTA_BRIEF],
 ])
 
 export default function RootLayout({
