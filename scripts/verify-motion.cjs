@@ -103,7 +103,7 @@ async function main() {
         await swipe(page, box.x + box.width / 2, Math.min(profile.height - 50, box.y + box.height * .8), Math.max(50, box.y + box.height * .2))
         assert.ok((await page.evaluate(() => scrollY)) > before + 20, 'swiping over 3D must scroll the page')
       }
-      for (const route of ['/portfolio', '/sobre', '/plugins', '/entrar', '/conta']) {
+      for (const route of ['/portfolio', '/sobre']) {
         await page.goto(`${base}${route}`, { waitUntil: 'load' })
         await page.waitForTimeout(400)
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${route} horizontal overflow`)
@@ -112,7 +112,7 @@ async function main() {
           await page.waitForTimeout(1600)
           assert.ok(await page.locator('[data-method-copy], [data-method-card]').evaluateAll(elements => elements.every(el => Number(getComputedStyle(el).opacity) > .95)), 'about content must reveal when scrolling')
         }
-        if (route === '/sobre' || route === '/plugins') {
+        if (route === '/sobre') {
           await page.screenshot({ path: path.join(os.tmpdir(), `ameno-audit-${profile.name}-${route.slice(1)}.png`), fullPage: true })
         }
       }

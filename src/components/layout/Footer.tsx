@@ -1,6 +1,7 @@
 import Link from 'next/link'
+import { CookieButton } from '@/components/analytics/SiteAnalytics'
+import ContactBrief from '@/components/layout/ContactBrief'
 import HalftoneWordmark from '@/components/layout/HalftoneWordmark'
-import { WHATSAPP_URL } from '@/lib/contact'
 
 const CONTACT_EMAIL = 'contato@ameno.studio'
 const COMPANY_CNPJ = process.env.NEXT_PUBLIC_COMPANY_CNPJ?.trim() || '54.457.188/0001-20'
@@ -9,19 +10,16 @@ export default function Footer() {
   return (
     <footer id="contato" className="site-footer">
       <div className="site-footer-contact">
-        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-          <span>Tem um projeto em mente?</span>
-          <strong>Vamos conversar <em aria-hidden="true">→</em></strong>
-        </a>
+        <ContactBrief />
       </div>
 
       <div className="site-footer-bottom">
         <div className="site-footer-identity">
-          <span>AMENO.STUDIO · OCTÁVIO OLIVEIRA</span>
+          <span>ameno.studio · Octávio Oliveira</span>
           <small>
-            © {new Date().getFullYear()} Octávio Oliveira · Recife, PE — Brasil
-            {COMPANY_CNPJ ? ` · CNPJ ${COMPANY_CNPJ}` : ''}
+            © {new Date().getFullYear()} Octávio Oliveira · Recife, PE
           </small>
+          {COMPANY_CNPJ && <small className="site-footer-cnpj">CNPJ {COMPANY_CNPJ}</small>}
         </div>
 
         <a href={`mailto:${CONTACT_EMAIL}`} className="site-footer-email">
@@ -29,10 +27,10 @@ export default function Footer() {
         </a>
 
         <nav className="site-footer-legal" aria-label="Links institucionais e legais">
-          <Link href="/plugins">Plugin para 3ds Max</Link>
-          <Link href="/conta">Minha conta</Link>
+          <Link href="/portfolio">Todos os projetos</Link>
           <Link href="/privacidade">Privacidade</Link>
           <Link href="/termos">Termos</Link>
+          <CookieButton />
         </nav>
 
         <div className="site-footer-social" role="group" aria-label="Redes sociais">

@@ -1,0 +1,91 @@
+.models { --line: rgba(232, 232, 224, 0.2); }
+.models h2 { margin: 0; color: var(--white); font-size: clamp(2.25rem, 4vw, 4.25rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+
+/* Cinco modelos lado a lado: no computador a rolagem anda para o lado, no celular é só deslizar. */
+.stage { background: var(--black); }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; padding: clamp(2rem, 5vh, 4rem) var(--gutter) clamp(1.25rem, 3vh, 2rem); }
+.head p { margin: 0.75rem 0 0; font-size: 1.125rem; line-height: 1.5; }
+.count { flex: none; font-size: 1.125rem; }
+.clip { overflow: hidden; }
+.strip { display: flex; will-change: transform; }
+.slide { flex: none; width: 75vw; height: min(50vw, calc(100dvh - 16.25rem)); border-top: 1px solid var(--line); border-right: 1px solid var(--line); }
+.touch { display: none; }
+
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.viewer { position: relative; min-height: 0; background: var(--off-white); }
+.viewer > div { height: 100%; }
+
+.renders { display: flex; min-width: 0; min-height: 0; flex-direction: column; border-left: 1px solid var(--line); }
+.frame { position: relative; min-height: 0; flex: 1; overflow: hidden; background: #141414; }
+.frame img { object-fit: cover; opacity: 0; transition: opacity 350ms ease; }
+.frame img[data-current='true'] { opacity: 1; }
+.about { position: absolute; inset: auto 0 0; padding: 7rem clamp(1.25rem, 2.4vw, 2.25rem) clamp(1.25rem, 2vw, 2rem); background: linear-gradient(to top, rgba(10, 10, 10, 0.94), rgba(10, 10, 10, 0.78) 45%, transparent); pointer-events: none; }
+.about h3 { margin: 0; color: var(--white); font-size: clamp(1.375rem, 2vw, 2rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
+.about p { max-width: 46ch; margin: 0.6rem 0 0; color: var(--off-white); font-size: 1rem; line-height: 1.5; }
+.bar { display: flex; height: 3.5rem; flex: none; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding: 0 clamp(1rem, 2vw, 1.75rem); font-size: 1rem; }
+.step { display: grid; width: 2.75rem; height: 2.75rem; flex: none; border: 1px solid var(--line); background: none; color: var(--off-white); cursor: pointer; font-size: 1.125rem; place-items: center; transition: background-color 160ms ease, color 160ms ease; }
+.step:disabled { cursor: default; opacity: 0.35; }
+
+/* Todos os modelos */
+.catalog { padding: clamp(4.5rem, 8vw, 8.5rem) var(--gutter); scroll-margin-top: 2rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+.filters button { min-height: 2.75rem; border: 1px solid rgba(232, 232, 224, 0.4); padding: 0 1rem; background: none; color: var(--off-white); cursor: pointer; font-size: 1rem; transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
+.filters button[aria-pressed='true'] { border-color: var(--off-white); background: var(--off-white); color: var(--black); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem clamp(0.75rem, 1.4vw, 1.5rem); margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.grid button { display: block; width: 100%; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; text-align: left; }
+.photo { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--off-white); }
+.photo img { object-fit: cover; mix-blend-mode: multiply; transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+.grid strong { display: block; margin-top: 0.8rem; color: var(--white); font-size: clamp(1rem, 1.3vw, 1.1875rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.more { display: flex; width: fit-content; margin: 3.5rem auto 0; }
+
+/* Modelo aberto */
+.dialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; padding: clamp(0.75rem, 3vw, 2.5rem); background: rgba(10, 10, 10, 0.9); color: var(--off-white); overscroll-behavior: contain; }
+.dialog[open] { display: grid; place-items: center; }
+.dialog::backdrop { background: transparent; }
+.panel { display: flex; width: min(1280px, 100%); max-height: 100%; flex-direction: column; overflow: hidden; border: 1px solid rgba(232, 232, 224, 0.2); background: var(--black); --line: rgba(232, 232, 224, 0.2); }
+.panelHead { display: flex; flex: none; align-items: center; gap: 0.75rem; padding: 0.75rem clamp(1rem, 2vw, 1.5rem); border-bottom: 1px solid var(--line); font-size: 1rem; }
+.panelHead strong { min-width: 0; flex: 1; color: var(--white); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+.close { min-height: 2.75rem; margin-left: 0.5rem; border: 1px solid var(--off-white); padding: 0 1.1rem; background: var(--off-white); color: var(--black); cursor: pointer; font-size: 1rem; font-weight: 600; }
+.panel .pair { height: min(40rem, calc(100dvh - 10rem)); min-height: 0; }
+
+@media (hover: hover) {
+  .step:not(:disabled):hover { background: var(--off-white); color: var(--black); }
+  .filters button:hover { border-color: var(--off-white); }
+  .grid button:hover .photo img { transform: scale(1.05); }
+  .close:hover { border-color: var(--red); background: var(--red); }
+}
+
+@media (max-width: 1199px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1024px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .count { display: none; }
+  .clip { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .clip::-webkit-scrollbar { display: none; }
+  .strip { transform: none !important; }
+  .slide { width: 100%; height: min(50vw, 46rem); scroll-snap-align: start; }
+  .touch { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter) 1.25rem; font-size: 1rem; }
+}
+@media (max-width: 900px) {
+  .head { flex-direction: column; align-items: flex-start; padding-top: 3.5rem; }
+  .slide { height: min(62vw, max(17rem, calc(100svh - 7.5rem))); }
+}
+@media (max-width: 640px) {
+  .slide { height: auto; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .viewer { aspect-ratio: 1; }
+  .renders { border-top: 1px solid var(--line); border-left: 0; }
+  .frame { aspect-ratio: 4 / 5; flex: none; }
+  /* No celular a página já tem as setas do modelo; as outras imagens ficam na janela do modelo. */
+  .slide .bar { display: none; }
+  .panelHead { flex-wrap: wrap; }
+  .panelHead strong { flex: 1 0 100%; }
+  .close { margin-left: auto; }
+  .panel .pair { height: auto; overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 767px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame img, .photo img { transition: none; }
+}

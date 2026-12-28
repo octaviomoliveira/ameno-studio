@@ -6,7 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/minha-conta', '/plugins/sucesso'],
       },
     ],
     sitemap: 'https://ameno.studio/sitemap.xml',

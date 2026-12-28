@@ -9,10 +9,11 @@ const experience = path.join(__dirname, '..', 'public', 'experiences', 'bom-jesu
 const root = 'media/r035/';
 const video = key => root + key + '_4k60.mp4';
 const poster = key => root + key + '_4k.jpg';
+const general = root + 'General_4k.webp';
 
 // Execute the shipped scripts against browser boundary doubles. Navigation is
 // exercised only through actual DOM handlers, video events and host messages.
-function browser() {
+function browser({ phone = false } = {}) {
   const elements = new Map();
   const windowListeners = new Map();
   const documentListeners = new Map();
@@ -71,7 +72,7 @@ function browser() {
     pause() { this.paused = true; },
     load() {},
   });
-  element('still').src = root + 'General_4k.jpg';
+  element('still').src = general;
   element('retry').hidden = true;
   const parent = { postMessage(message, origin) { messages.push({ ...message, origin }); } };
   const document = {
@@ -84,7 +85,8 @@ function browser() {
     },
   };
   const window = {
-    matchMedia: () => ({ matches: true }),
+    // Computador com movimento reduzido; no celular, a cabine também pergunta pelo toque.
+    matchMedia: query => ({ matches: phone || query.includes('reduced-motion') }),
     addEventListener(name, callback) {
       if (!windowListeners.has(name)) windowListeners.set(name, []);
       windowListeners.get(name).push(callback);
@@ -191,7 +193,7 @@ for (const destination of ['home', 'env', 'light']) {
       assert.equal(ui.film.src, video('LIGHT_DEMO_welcome'));
       await ui.end();
     } else {
-      assert.equal(ui.element('still').src, root + 'General_4k.jpg');
+      assert.equal(ui.element('still').src, general);
     }
     assert.equal(ui.history.filter(src => src === 'media/r036-topaz/video_DIRECT_Glass_O_TO_G_P.mp4').length, 1);
     assert.equal(ui.element(destination).getAttribute('aria-pressed'), 'true');
@@ -207,7 +209,6 @@ test('a failed overview decode can retry the same home destination after the ret
   await ui.click('env');
   await ui.click('enter');
   await ui.end();
-  const general = root + 'General_4k.jpg';
   ui.stillBehavior.set(general, ['reject', 'reject']);
   await ui.click('home');
   await ui.end();
@@ -300,6 +301,50 @@ test('reselecting Materials never replays the Porsche return', async () => {
   await ui.click('mat');
   assert.equal(ui.history.length, count);
   assert.equal(ui.element('counter').textContent, '01 / 15');
+});
+
+test('phones receive the light copy of every clip and still', async () => {
+  const ui = browser({ phone: true });
+  await ui.click('env');
+  assert.equal(ui.element('still').src, general, 'the overview keeps its responsive sizes');
+  await ui.click('box1');
+  assert.equal(ui.film.src, 'media/leve/DIRECT_G_P_TO_Box2_P.mp4');
+  await ui.end();
+  assert.equal(ui.element('still').src, 'media/leve/ARROW_A01_P_Box1_Box2.webp');
+  await ui.click('home');
+  await ui.end();
+  assert.equal(ui.element('still').src, general);
+});
+
+test('a 4K clip that takes four seconds to start continues in the light copy', async () => {
+  const ui = browser();
+  await ui.click('env');
+  const play = ui.film.play;
+  ui.film.play = function () { this.paused = false; ui.history.push(this.src); return Promise.resolve(); };
+  await ui.click('box0');
+  assert.equal(ui.film.src, video('HOME_P_Box1'));
+  await ui.advance(3900);
+  assert.equal(ui.film.src, video('HOME_P_Box1'));
+  ui.film.play = play;
+  await ui.advance(200);
+  assert.equal(ui.film.src, 'media/leve/HOME_P_Box1.mp4');
+  await ui.advance(60000);
+  assert.equal(ui.element('retry').hidden, true, 'the network timeout ends with the first frame');
+  await ui.end();
+  assert.equal(ui.element('counter').textContent, '01 / 5');
+  await ui.click('next');
+  assert.equal(ui.film.src, 'media/leve/ARROW_A01_P_Box1_Box2.mp4', 'the visit stays light from there on');
+});
+
+test('every light copy exists and stays small enough for a phone', () => {
+  const sandbox = vm.createContext({});
+  for (const name of ['data.js', 'lights.js', 'navigation.js']) vm.runInContext(fs.readFileSync(path.join(experience, name), 'utf8'), sandbox);
+  const files = JSON.parse(vm.runInContext('JSON.stringify([...new Set(Object.values(clips).flatMap(clip => [clip.src, clip.poster]).map(lighten))])', sandbox));
+  assert.ok(files.length > 100);
+  for (const file of files) {
+    const megabytes = fs.statSync(path.join(experience, file)).size / 1e6;
+    assert.ok(megabytes > 0.01 && megabytes < 6, `${file}: ${megabytes.toFixed(1)} MB`);
+  }
 });
 
 // Every published complementary route must have its actual 4K60 delivery.

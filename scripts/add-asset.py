@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-add-asset.py — Adiciona novos modelos 3D ao ameno-studio automaticamente.
+add-asset.py: adiciona modelos 3D novos ao site (src/lib/models.ts), com as imagens e o .glb já leves.
 
 USO:
   1. Crie public/assets/3d/<slug>/
@@ -13,7 +13,7 @@ meta.json:
 Se meta.json não existir, o script vai pedir nome e descrição.
 
 FLAGS:
-  --push      faz git add + commit + push apos processar
+  --push      publica só os modelos novos: build, commit e push do ramo atual
   --dry-run   mostra o que seria feito sem executar
   --slug=xyz  processa apenas o slug especificado
 """
@@ -24,7 +24,8 @@ from PIL import Image
 # ── Configurações ────────────────────────────────────────────────────────────
 ROOT        = Path(__file__).parent.parent
 ASSETS_DIR  = ROOT / "public" / "assets" / "3d"
-SECTION_TSX = ROOT / "src" / "components" / "portfolio" / "AssetsSection.tsx"
+MODELS_TS   = ROOT / "src" / "lib" / "models.ts"
+FIRST_LINE  = "export const MODELS: Model[] = [\n"
 TARGET_H    = 1800       # altura final dos renders em px
 PAD_RATIO   = 0.06       # 6% de padding ao redor do objeto
 WHITE_THRESH = 248       # limiar para detecção de fundo branco
@@ -80,14 +81,14 @@ def find_source_renders(folder: Path, slug: str) -> list[Path]:
             sources.append(f)
     return sources
 
-def asset_already_in_tsx(slug: str) -> bool:
-    content = SECTION_TSX.read_text(encoding="utf-8")
+def already_listed(slug: str) -> bool:
+    content = MODELS_TS.read_text(encoding="utf-8")
     return f"slug: '{slug}'" in content or f'slug: "{slug}"' in content
 
-def build_tsx_entry(slug: str, name: str, desc: str, renders: list[Path]) -> str:
+def build_entry(slug: str, name: str, desc: str, renders: list[Path]) -> str:
     base = f"/assets/3d/{slug}"
     render_lines = "\n".join(
-        f"      {{ src: '{base}/{r.name}', alt: '{name} — render {i:02d}' }},"
+        f"      {{ src: '{base}/{r.name}', alt: '{name}, imagem {i}' }},"
         for i, r in enumerate(renders, 1)
     )
     return f"""  {{
@@ -101,17 +102,16 @@ def build_tsx_entry(slug: str, name: str, desc: str, renders: list[Path]) -> str
     ],
   }},"""
 
-def inject_into_tsx(entry: str):
-    content = SECTION_TSX.read_text(encoding="utf-8")
-    marker = "  // Para adicionar novo asset:"
-    if marker not in content:
-        log("AVISO: marcador nao encontrado no TSX — adicione manualmente.", "red")
+def add_to_list(entry: str):
+    """O modelo novo entra no topo da lista, como os projetos."""
+    content = MODELS_TS.read_text(encoding="utf-8")
+    if FIRST_LINE not in content:
+        log("AVISO: a lista mudou de lugar em models.ts. Adicione manualmente:", "red")
         print(entry)
         return
-    new_content = content.replace(marker, entry + "\n" + marker)
     if not DRY_RUN:
-        SECTION_TSX.write_text(new_content, encoding="utf-8")
-    log(f"  AssetsSection.tsx atualizado.", "green")
+        MODELS_TS.write_text(content.replace(FIRST_LINE, FIRST_LINE + entry + "\n"), encoding="utf-8", newline="\n")
+    log("  src/lib/models.ts atualizado.", "green")
 
 def process_folder(folder: Path):
     slug = folder.name
@@ -135,13 +135,13 @@ def process_folder(folder: Path):
     if meta_path.exists():
         meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
         name = meta.get("name", slug.replace("-", " ").title())
-        desc = meta.get("description", "Modelagem 3D de alta fidelidade.")
+        desc = meta.get("description", f"{slug.replace('-', ' ').capitalize()} modelada no 3ds Max.")
     else:
         log("  meta.json nao encontrado. Informe os dados:", "yellow")
         name = input(f"  Nome do modelo [{slug.replace('-',' ').title()}]: ").strip()
         if not name: name = slug.replace("-", " ").title()
         desc = input(f"  Descricao: ").strip()
-        if not desc: desc = "Modelagem 3D de alta fidelidade."
+        if not desc: desc = f"{name}, feito no 3ds Max."
         # Salva para proximas execucoes
         if not DRY_RUN:
             meta_path.write_text(json.dumps({"name": name, "description": desc}, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -166,16 +166,17 @@ def process_folder(folder: Path):
         log("  ERRO: sem renders para adicionar.", "red")
         return
 
-    # 4. TSX
-    if asset_already_in_tsx(slug):
-        log(f"  AVISO: '{slug}' ja existe no AssetsSection.tsx — pulando.", "yellow")
+    # 4. Modelo leve para o site
+    if not DRY_RUN:
+        subprocess.run(["node", "scripts/modelos-leves.mjs", slug], cwd=str(ROOT), check=True)
+
+    # 5. Lista de modelos
+    entry = build_entry(slug, name, desc, renders)
+    if DRY_RUN:
+        log("\n  [DRY-RUN] Entrada que seria inserida:", "yellow")
+        print(entry)
     else:
-        entry = build_tsx_entry(slug, name, desc, renders)
-        if DRY_RUN:
-            log("\n  [DRY-RUN] Entry que seria inserida:", "yellow")
-            print(entry)
-        else:
-            inject_into_tsx(entry)
+        add_to_list(entry)
 
     log(f"  Concluido: {slug}", "green")
 
@@ -192,7 +193,7 @@ def main():
 
     new_folders = [
         f for f in folders
-        if not asset_already_in_tsx(f.name)
+        if not already_listed(f.name)
     ]
 
     if not new_folders:
@@ -206,13 +207,14 @@ def main():
         log("\nFazendo build + commit + push...", "bold")
         repo = str(ROOT)
         subprocess.run(["npm", "run", "build"], cwd=repo, shell=True, check=True)
-        subprocess.run(["git", "-C", repo, "add", "-A"], check=True)
+        paths = [str(MODELS_TS), *(str(f) for f in new_folders)]
         slugs = ", ".join(f.name for f in new_folders)
-        subprocess.run(["git", "-C", repo, "commit", "-m", f"feat: {slugs} — renders WebP + AssetsSection"], check=True)
+        subprocess.run(["git", "-C", repo, "add", "--", *paths], check=True)
+        subprocess.run(["git", "-C", repo, "commit", "-m", f"feat: modelos 3D {slugs}", "--", *paths], check=True)
         subprocess.run(["git", "-C", repo, "push"], check=True)
         log("Push concluido!", "green")
     elif not PUSH:
-        log("\nDica: use --push para fazer build + commit + push automaticamente.", "yellow")
+        log("\nConfira com npm test. Para publicar, use --push.", "yellow")
 
 if __name__ == "__main__":
     main()

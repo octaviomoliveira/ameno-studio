@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars -- Shared browser navigation data. */
 // Only completed, encoded R036 takes are listed. R035 endpoints remain native 4K.
 const cameraNodes = {"ambientes": ["Box1_P", "Box2_P", "Box3_P", "Car_P", "Mirror_P"], "materiais": ["Mirror_O", "Glass_O", "Floor_O", "Grille_O", "Rail_O", "Skirting_O", "Ceiling_O", "Linear_O", "Joinery_O", "Counter_O", "Artwork_O", "DarkFinish_O", "Totem_O", "Mineral_O", "Cabinet_O"]};
-const nodeClips = {G_P: {poster: generalPoster, label: 'Visão geral'}};
+const nodeClips = {G_P: {poster: generalPoster, label: 'Visão geral', focus: overviewFocus}};
 const cameraEdges = [];
 for (const category of ['ambientes', 'materiais']) {
   cameraNodes[category].forEach((node, i) => {

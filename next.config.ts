@@ -1,29 +1,41 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   allowedDevOrigins: ['192.168.1.125'],
   experimental: {
     cpus: 4,
     inlineCss: true,
   },
-  async headers() {
+  // Páginas avulsas, fora do Next, com endereço curto.
+  async rewrites() {
     return [
-      {
-        source: '/experiences/bom-jesus/media/r035/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
-      },
-      {
-        source: '/experiences/bom-jesus/media/scroll-v9/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
-      },
+      { source: '/cabine', destination: '/experiences/bom-jesus/index.html' },
+      { source: '/sala-360', destination: '/experiences/sala-360/index.html' },
     ];
+  },
+  // Filmes e imagens da home, da cabine e do tour não mudam depois de publicados: uma revisão nova ganha outro nome.
+  async headers() {
+    const media = ['r035', 'r036-topaz', 'leve', 'scroll-v9'].map((folder) => `/experiences/bom-jesus/media/${folder}/:path*`);
+    const cached = [...media, '/experiences/sala-360/:image(.*\\.webp)', '/home/:film(voo|equipe)/:pack(.*\\.bin)'].map((source) => ({
+      source,
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+    }));
+    const safety = {
+      source: '/:path*',
+      headers: [
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+      ],
+    };
+    return [safety, ...cached];
   },
   images: {
     formats: ['image/avif', 'image/webp'],
-    remotePatterns: [
-      { protocol: 'https', hostname: 'images.unsplash.com' },
-      { protocol: 'https', hostname: '**.supabase.co' },
-    ],
+    // As imagens são o produto do estúdio: tudo sai em 90, e não nos 75 padrão do Next.
+    qualities: [90],
   },
 };
 

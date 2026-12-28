@@ -1,36 +1,204 @@
-*{box-sizing:border-box} :root{color-scheme:dark;--coral:#df4836;--white:#e8e8e0}body{margin:0;background:#111312;color:var(--white);font-family:"Space Grotesk",sans-serif}main{min-height:100svh;min-height:100dvh;display:grid;place-items:center}#stage{position:relative;width:min(100vw,177.7778svh);width:min(100vw,177.7778dvh);aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:#111;container-type:inline-size}#still,#film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#film{visibility:hidden}#shade{position:absolute;inset:0;background:linear-gradient(#0009,transparent 24%,transparent 66%,#000a);pointer-events:none}.brand{position:absolute;top:4%;left:3%;pointer-events:none}.brand img{display:block;width:clamp(70px,9cqw,140px);height:auto;filter:invert(1)}.brand p{font:400 clamp(8px,.85cqw,12px)/1.5 "IBM Plex Mono",monospace;letter-spacing:.13em;margin:10px 0 0}button,select{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer;border:1px solid #e8e8e055;background:#171918a8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}button:hover{border-color:var(--white);background:#303230ca}button:focus-visible,select:focus-visible{outline:2px solid var(--coral);outline-offset:3px}button:disabled{opacity:.25;cursor:default}button svg{width:22px;height:22px;flex-shrink:0}.circle{width:44px;height:44px;border-radius:50%;padding:10px;display:grid;place-items:center}.tools{position:absolute;right:3%;top:4%;display:flex;gap:8px}#travel{position:absolute;inset:0;pointer-events:none}#travel button{position:absolute;top:46%;pointer-events:auto}#back{left:2%}#next{right:2%}.hotspot{position:absolute;left:30%;top:46%;display:flex;align-items:center;gap:8px;border:0;background:transparent!important;backdrop-filter:none;padding:0 8px 0 0;min-height:44px;transform:translate(-12px,-50%)}.dot{display:block;width:13px;height:13px;border:2px solid white;border-radius:50%;background:var(--coral);margin:0 15px;box-shadow:0 0 0 5px #17191825}.hotspot-label{padding:6px 12px;background:#171918bd;border:1px solid #ffffff70;border-radius:30px;font:400 clamp(9px,.85cqw,12px) "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em}.bottom-ui{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);width:min(66%,740px);display:flex;flex-direction:column;align-items:center;gap:10px}nav{display:flex;width:100%;background:#171918bd;border:1px solid #e8e8e080;border-radius:40px;overflow:hidden;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}nav button{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;border:0;border-radius:0;min-width:0;min-height:58px;background:transparent;backdrop-filter:none;font-size:clamp(11px,1.15cqw,16px);padding:10px 8px}nav button+button{border-left:1px solid #ffffff25}nav button[aria-pressed=true]{background:var(--coral);color:#171918}#hint{margin:0;text-align:center;font:400 clamp(8px,.8cqw,11px)/1.5 "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;text-shadow:0 1px 8px #000}.location{position:absolute;bottom:5%;left:3%;max-width:16%;text-shadow:0 1px 8px #000}.location small{font:400 9px "IBM Plex Mono",monospace;letter-spacing:.1em;opacity:.65}.location h1{font:400 clamp(10px,1cqw,14px)/1.25 "IBM Plex Mono",monospace;margin:6px 0 0}.view-tools{position:absolute;bottom:4%;right:3%;display:flex;align-items:center;gap:10px}#counter{font:400 10px "IBM Plex Mono",monospace;letter-spacing:.1em}#counter:empty{display:none}#replay{width:36px;height:36px;padding:8px}#replay svg{width:18px;height:18px}#lightPicker select{max-width:100%;border:1px solid #ffffff55;border-radius:24px;background:#171918dd;padding:8px 30px 8px 14px;min-height:40px;font-size:12px}#status{position:absolute;top:20%;left:50%;transform:translateX(-50%);background:#171918e8;padding:8px 14px;border-radius:30px;font-size:11px;max-width:70%;text-align:center}#status:empty{display:none}#retry{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:25px;padding:12px 18px}#progress{position:absolute;bottom:0;height:2px;background:var(--coral);width:0;transition:width .1s linear}#help{position:absolute;z-index:10;right:3%;top:16%;max-width:360px;width:80%;max-height:78%;overflow:auto;padding:20px;background:#171918f5;border:1px solid #ffffff35;border-radius:18px;box-shadow:0 12px 60px #0008}#help h2{font-size:20px;font-weight:500;margin:0 30px 16px 0}#help p{font-size:13px;line-height:1.5;opacity:.85}#closeHelp{float:right;border-radius:50%;width:36px;height:36px;font-size:22px}.moving #enter,.moving .location,.moving #hint{opacity:0;pointer-events:none}.moving nav{opacity:.7}[hidden]{display:none!important}
-@container(max-width:700px){.brand{top:3%;left:3%}.brand p{margin-top:4px;font-size:7px}.tools{top:2%;right:2%;gap:0}.tools .circle{border:0;background:transparent;width:40px;height:40px}.tools svg{width:18px;height:18px}.bottom-ui{width:94%;bottom:4%;gap:5px}nav button{min-height:44px;padding:5px 3px;font-size:10px;gap:4px}nav button svg{width:16px;height:16px}#hint{display:none}.location{bottom:29%;left:4%;max-width:65%}.location small{display:none}.location h1{font-size:9px}.view-tools{bottom:27%;right:3%}#counter{font-size:8px}#replay{width:32px;height:32px;padding:7px}.hotspot-label{font-size:8px;padding:5px 8px}.dot{margin:0 8px;width:11px;height:11px}.hotspot{top:45%}#travel button{top:39%;width:40px;height:44px;border-color:transparent;background:#17191870}#back{left:1%}#next{right:1%}#lightPicker{position:absolute;bottom:52px}#lightPicker select{min-height:34px;font-size:10px;padding:5px 20px 5px 10px}#help{top:4%;right:4%;max-height:92%;padding:12px}#help h2{font-size:16px;margin-bottom:8px}#help p{font-size:11px}#status{font-size:9px;top:22%;padding:5px 10px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+* { box-sizing: border-box }
+:root { color-scheme: dark; --red: #e63b2e; --white: #e8e8e0; --black: #0a0a0a; --mono: "IBM Plex Mono", monospace }
+html, body { height: 100%; overflow: hidden }
+body { margin: 0; background: var(--black); color: var(--white); font-family: "Space Grotesk", sans-serif }
+main { display: grid; height: 100%; place-items: center }
+#stage { position: relative; width: min(100vw, 177.7778dvh); aspect-ratio: 16/9; overflow: hidden; isolation: isolate; background: #111; container-type: inline-size }
+#view, #scene, #shade { position: absolute; inset: 0 }
+#still, #film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .18s ease }
+#film { visibility: hidden; opacity: 0 }
+#shade { background: linear-gradient(#0009, transparent 24%, transparent 66%, #000a); pointer-events: none }
+#panel { display: contents }
+[hidden] { display: none !important }
 
-/* Same-origin home hero: the host owns page scrolling. */
-html,body{height:100%;overflow:hidden}main{height:100%;min-height:0}#stage{width:min(100vw,177.7778dvh)}
-.brand img{display:none}.brand p{font-size:clamp(9px,1cqw,13px);margin:0}
-@container(max-width:700px){.tools .circle,#replay,#closeHelp{width:44px;height:44px}#lightPicker select{min-height:44px}#lightPicker{bottom:50px}.location{bottom:30%}.view-tools{bottom:26%}#travel button{width:44px}.brand p{font-size:9px}.hotspot-label{font-size:9px}}
+button, select { font: inherit; color: inherit; touch-action: manipulation }
+button { cursor: pointer; border: 1px solid #e8e8e055; background: #171918a8; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px) }
+button:hover { border-color: var(--white); background: #303230ca }
+:is(a, button, select):focus-visible { outline: 2px solid var(--red); outline-offset: 3px }
+button:disabled { opacity: .25; cursor: default }
+:is(button, a) svg { width: 22px; height: 22px; flex-shrink: 0 }
+.circle { display: grid; width: 44px; height: 44px; border-radius: 50%; padding: 10px; place-items: center }
 
-/* R035: decoded video-to-4K-still handoff. */
-#still,#film{transition:opacity .18s ease}#film{opacity:0}.moving nav button:disabled{opacity:.65}.moving #lightPicker{pointer-events:none}
+/* Voltar, marca e conversa: sempre na tela. */
+#top { position: absolute; z-index: 4; inset: 3.5% 2.5% auto; display: flex; align-items: center; gap: 10px; pointer-events: none }
+#top > :is(a, button) { pointer-events: auto }
+.pill { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; border: 1px solid #e8e8e055; border-radius: 40px; padding: 0 18px; background: #0a0a0acc; color: inherit; font-size: 15px; text-decoration: none; white-space: nowrap }
+.pill:hover { border-color: var(--white); background: var(--black) }
+#leave { gap: .3em }
+#leave i { margin-right: .4em; color: var(--red); font-style: normal }
+#talk { border-color: var(--red) }
+#talk:hover { background: var(--red); color: var(--black) }
+#brand { display: flex; align-items: center; gap: 16px; margin: 0 auto 0 10px; font: 400 13px var(--mono); text-shadow: 0 1px 8px #000 }
+#brand img { display: block; width: clamp(80px, 8cqw, 118px); height: auto; filter: invert(1) }
 
-/* R036 exploration: scene anchors, clear destinations and a quiet visual hierarchy. */
-.explore-cta{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);border:0;border-radius:40px;background:var(--coral);color:#fff;padding:16px 25px;display:flex;align-items:center;gap:36px;font-size:clamp(14px,1.2cqw,18px);box-shadow:0 8px 32px #0004}
-.explore-cta:hover{background:#c93a2c}.explore-cta span{font-size:24px}
-#targets{position:absolute;inset:0;pointer-events:none}.scene-target{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;min-height:44px;padding:0;transform:translate(-22px,-50%);background:none!important;border:0;backdrop-filter:none;pointer-events:auto;white-space:nowrap}
-.target-dot{display:grid;place-items:center;width:36px;height:36px;border:1px solid #fff9;border-radius:50%;background:#12161499;color:white;font:300 24px/1 "Space Grotesk",sans-serif;box-shadow:0 0 0 5px #ffffff0a;flex-shrink:0;animation:invite 3.5s ease-in-out infinite}
-.target-label{font:400 clamp(11px,1cqw,14px)/1.3 "IBM Plex Mono",monospace;padding:8px 12px;background:#111714c9;border:1px solid #ffffff30;border-radius:4px;backdrop-filter:blur(8px)}
-.target-line{width:30px;height:1px;background:#ffffffa0}.box-target{gap:9px}.box-target .target-label{border-radius:22px}.scene-target:hover .target-dot,.scene-target:focus-visible .target-dot{background:var(--coral);animation:none}.scene-target:hover .target-label{border-color:#fff9}
-#material1{flex-direction:row-reverse;transform:translate(calc(-100% + 22px),-50%)}
-#allMaterials{position:absolute;right:3%;top:17%;display:flex;align-items:center;gap:12px}#allMaterials label{font:10px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em;opacity:.7}#materialSelect{max-width:240px;min-height:44px;border:1px solid #ffffff40;border-radius:24px;background:#141816db;padding:8px 14px;font-size:12px}
-#returnOverview{position:absolute;left:3%;top:15%;min-height:44px;border-radius:30px;padding:10px 16px;font:11px "IBM Plex Mono",monospace}
-#travel button{width:auto;height:auto;min-height:68px;max-width:24%;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg,#1117148c,#11171420);border:1px solid #ffffff20;display:flex;gap:12px;opacity:.8}#travel button:hover{opacity:1;background:#111714bf}#travel button:disabled{visibility:hidden}#travel button svg{width:30px;height:30px}.direction-label{display:flex;flex-direction:column;text-align:left;gap:5px;font-size:13px}.direction-label small{font:9px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.12em;opacity:.65}#next{flex-direction:row-reverse}#next .direction-label{text-align:right}
-@keyframes invite{0%,100%{transform:translateY(0);box-shadow:0 0 0 4px #ffffff08}50%{transform:translateY(-4px);box-shadow:0 0 0 8px #ffffff08}}
-@container(max-width:700px){
-.brand p{font-size:8px}.brand{top:5%}.tools{top:0}.tools .circle{width:44px;height:44px}
-.bottom-ui{bottom:3%;width:94%;gap:0}nav button{min-height:44px;font-size:9px;flex-direction:column;gap:2px;padding:3px}nav button svg{width:15px;height:15px}
-.scene-target{min-height:44px;transform:translate(-22px,-50%)}.target-dot{width:24px;height:24px;font-size:18px;margin:10px}.target-label{font-size:9px;padding:5px 7px}.target-line{width:10px}.box-target{gap:0}
-#box0{--y:66%!important;--x:19%!important}#box1{--y:53%!important;--x:47%!important}#box2{--y:42%!important;--x:70%!important}
-#material9,#material10,#material1{display:none}#material0{--x:10%!important;--y:40%!important}#material5{--x:22%!important;--y:61%!important}#material6{--x:50%!important;--y:29%!important}
-#allMaterials{right:3%;top:47%;max-width:43%}#allMaterials label{display:none}#materialSelect{min-height:44px;font-size:9px;padding:5px 8px;width:100%}
-#travel button{top:34%;min-height:55px;padding:6px;gap:0;max-width:32%;border:0}#travel button svg{width:24px;height:24px}.direction-label{font-size:9px}.direction-label small{font-size:7px}
-#returnOverview{top:17%;left:3%;font-size:9px;padding:4px 8px;min-height:36px}.location{bottom:27%}.view-tools{bottom:26%}#counter{font-size:9px}#status{top:21%;max-width:60%}
-.explore-cta{padding:10px 16px;font-size:13px;min-height:44px;gap:20px;top:49%}
+/* Pontos sobre a cena. */
+#targets { position: absolute; inset: 0; pointer-events: none }
+.scene-target { position: absolute; left: var(--x); top: var(--y); display: flex; min-height: 44px; align-items: center; border: 0; padding: 0; background: none !important; transform: translate(-22px, -50%); backdrop-filter: none; -webkit-backdrop-filter: none; pointer-events: auto; white-space: nowrap }
+.target-dot { display: grid; width: 36px; height: 36px; flex-shrink: 0; place-items: center; border: 1px solid #fff9; border-radius: 50%; background: #12161499; box-shadow: 0 0 0 5px #ffffff0a; color: #fff; font: 300 24px/1 "Space Grotesk", sans-serif; animation: invite 3.5s ease-in-out infinite }
+.target-label { border: 1px solid #ffffff30; border-radius: 4px; padding: 8px 12px; background: #111714c9; font: 400 clamp(12px, 1cqw, 15px)/1.3 var(--mono); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px) }
+.target-line { width: 30px; height: 1px; background: #ffffffa0 }
+.box-target { gap: 9px }
+.box-target .target-label { border-radius: 22px }
+.scene-target:hover .target-dot, .scene-target:focus-visible .target-dot { background: var(--red); animation: none }
+.scene-target:hover .target-label { border-color: #fff9 }
+#material1 { flex-direction: row-reverse; transform: translate(calc(-100% + 22px), -50%) }
+@keyframes invite { 0%, 100% { transform: translateY(0); box-shadow: 0 0 0 4px #ffffff08 } 50% { transform: translateY(-4px); box-shadow: 0 0 0 8px #ffffff08 } }
+
+.explore-cta { position: absolute; left: 50%; top: 57%; display: flex; align-items: center; gap: 36px; border: 0; border-radius: 40px; padding: 16px 25px; background: var(--red); box-shadow: 0 8px 32px #0004; color: var(--black); font-size: clamp(16px, 1.2cqw, 19px); font-weight: 600; transform: translate(-50%, -50%) }
+.explore-cta:hover { background: #f0594d }
+.explore-cta span { font-size: 24px; line-height: 1 }
+
+#allMaterials { position: absolute; right: 3%; top: 17%; display: flex; align-items: center; gap: 12px }
+#allMaterials label { font: 400 12px var(--mono) }
+select { max-width: 260px; min-height: 44px; border: 1px solid #ffffff55; border-radius: 24px; padding: 8px 14px; background: #141816e6; font-size: 14px }
+#returnOverview { position: absolute; left: 3%; top: 15%; min-height: 44px; border-radius: 30px; padding: 10px 16px; font: 400 13px var(--mono) }
+
+/* Anterior e próximo. */
+#travel { position: absolute; inset: 0; pointer-events: none }
+#travel button { position: absolute; top: 46%; display: flex; width: auto; max-width: 24%; height: auto; min-height: 68px; gap: 12px; border: 1px solid #ffffff20; border-radius: 12px; padding: 12px 16px; background: #111714a6; pointer-events: auto }
+#travel button:hover { background: #111714e6 }
+#travel button:disabled { visibility: hidden }
+#travel svg { width: 30px; height: 30px }
+#back { left: 2% }
+#next { right: 2%; flex-direction: row-reverse }
+.direction-label { display: flex; flex-direction: column; gap: 3px; font-size: 15px; text-align: left }
+.direction-label small { font: 400 12px var(--mono); opacity: .8 }
+#next .direction-label { text-align: right }
+
+.location { position: absolute; bottom: 5%; left: 3%; max-width: 16%; text-shadow: 0 1px 8px #000 }
+.location small { font: 400 12px var(--mono); opacity: .8 }
+.location h1 { margin: 4px 0 0; font: 500 clamp(14px, 1.3cqw, 19px)/1.25 "Space Grotesk", sans-serif }
+.view-tools { position: absolute; bottom: 4%; right: 3%; display: flex; align-items: center; gap: 10px }
+#counter { font: 400 13px var(--mono) }
+#counter:empty { display: none }
+
+.bottom-ui { position: absolute; bottom: 4%; left: 50%; display: flex; width: min(66%, 740px); flex-direction: column; align-items: center; gap: 10px; transform: translateX(-50%) }
+#hint { margin: 0; font: 400 13px/1.5 var(--mono); text-align: center; text-shadow: 0 1px 8px #000 }
+nav { display: flex; width: 100%; overflow: hidden; border: 1px solid #e8e8e080; border-radius: 40px; background: #171918bd; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px) }
+nav button { display: flex; min-width: 0; min-height: 58px; flex: 1; align-items: center; justify-content: center; gap: 10px; border: 0; padding: 10px 8px; background: transparent; font-size: clamp(13px, 1.15cqw, 16px); backdrop-filter: none; -webkit-backdrop-filter: none }
+nav button + button { border-left: 1px solid #ffffff25 }
+nav button[aria-pressed=true] { background: var(--red); color: var(--black) }
+
+#status { position: absolute; z-index: 3; top: 20%; left: 50%; max-width: 70%; border-radius: 30px; padding: 8px 16px; background: #171918e8; font-size: 14px; text-align: center; transform: translateX(-50%) }
+#status:empty { display: none }
+#retry { position: absolute; z-index: 3; left: 50%; top: 50%; min-height: 44px; border-radius: 25px; padding: 12px 20px; transform: translate(-50%, -50%) }
+#progress { position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--red); transition: width .1s linear }
+#help { position: absolute; z-index: 10; right: 2.5%; top: 14%; width: 80%; max-width: 380px; max-height: 78%; overflow: auto; border: 1px solid #ffffff35; border-radius: 18px; padding: 20px; background: #171918f5; box-shadow: 0 12px 60px #0008 }
+#help h2 { margin: 0 40px 14px 0; font-size: 22px; font-weight: 500 }
+#help p { margin: 0 0 12px; font-size: 16px; line-height: 1.5 }
+#help p:last-child { margin: 0 }
+#closeHelp { float: right; width: 44px; height: 44px; margin: -8px -8px 0 0; border-radius: 50%; font-size: 22px }
+#drag { display: none }
+
+.moving .location, .moving #hint { opacity: 0; pointer-events: none }
+.moving nav { opacity: .7 }
+.moving nav button:disabled { opacity: .65 }
+.moving #lightPicker { pointer-events: none }
+
+/* Celular deitado e janelas pequenas. */
+@media (min-aspect-ratio: 4/5) {
+  @container (max-width: 700px) {
+    #top { top: 2%; gap: 6px }
+    .pill { padding: 0 14px }
+    :is(#leave, #brand, #talk) > span { display: none }
+    #talk { width: 44px; justify-content: center; padding: 0 }
+    #brand img { width: 76px }
+    .bottom-ui { bottom: 3%; width: 94%; gap: 0 }
+    nav button { min-height: 44px; flex-direction: column; gap: 1px; padding: 3px; font-size: 12px }
+    nav svg { width: 15px; height: 15px }
+    #hint, .location small { display: none }
+    .location { bottom: 24%; left: 4%; max-width: 65% }
+    .view-tools { bottom: 23% }
+    #lightPicker { position: absolute; bottom: 54px }
+    select { font-size: 16px }
+    #allMaterials { top: 17%; max-width: 46% }
+    #allMaterials label { display: none }
+    #allMaterials select { width: 100% }
+    #returnOverview { top: 17% }
+    #travel button { top: 36%; max-width: 32%; min-height: 55px; gap: 2px; border: 0; padding: 6px 8px }
+    #travel svg { width: 24px; height: 24px }
+    .direction-label { font-size: 13px }
+    .target-dot { width: 26px; height: 26px; margin: 9px; font-size: 18px }
+    .target-label { padding: 5px 8px }
+    .target-line { width: 10px }
+    .box-target { gap: 0 }
+    #material9, #material10, #material1 { display: none }
+    #material0 { --x: 10% !important; --y: 40% !important }
+    #material5 { --x: 22% !important; --y: 61% !important }
+    #material6 { --x: 50% !important; --y: 36% !important }
+    .explore-cta { top: 52%; min-height: 48px; gap: 20px; padding: 10px 20px }
+    #status { top: 21% }
+    #help { top: 3%; right: 2%; max-height: 94%; padding: 16px }
+  }
 }
-@media(prefers-reduced-motion:reduce){.target-dot{animation:none}}
+
+/* Celular em pé: a cena enche a tela e corre para os lados; os comandos ficam embaixo, fora dela.
+   As três faixas do painel têm altura fixa, para a imagem nunca mudar de tamanho no meio do passeio. */
+@media (max-aspect-ratio: 4/5) {
+  #stage { display: grid; width: 100%; height: 100dvh; aspect-ratio: auto; grid-template-rows: minmax(0, 1fr) auto }
+  #view { position: relative; inset: auto; display: flex; overflow: auto hidden; overscroll-behavior: none; scrollbar-width: none; touch-action: pan-x }
+  #view::-webkit-scrollbar { display: none }
+  #scene { position: relative; inset: auto; height: 100%; aspect-ratio: 16/9; flex: none }
+  #shade { bottom: auto; height: 9rem; background: linear-gradient(#000b, transparent) }
+
+  #top { inset: max(12px, env(safe-area-inset-top)) 12px auto; gap: 8px }
+  .pill { padding: 0 16px 0 14px; font-size: 16px }
+  :is(#leave, #brand, #talk) > span, #full { display: none }
+  #talk { width: 44px; justify-content: center; padding: 0 }
+  #brand { margin: 0 auto }
+  #brand img { width: 84px }
+
+  #panel { position: relative; z-index: 2; display: grid; grid-template: 'place tools' 48px 'action action' 56px 'menu menu' 64px / minmax(0, 1fr) auto; gap: 12px; border-top: 1px solid #e8e8e047; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); background: var(--black) }
+  #panel > :is(.location, .view-tools, #explore, #allMaterials, #travel), #lightPicker { position: static; inset: auto; transform: none }
+  .location { grid-area: place; align-self: center; max-width: none }
+  .location small { display: block; font-size: 13px }
+  .location h1 { margin: 0; overflow: hidden; font-size: 21px; text-overflow: ellipsis; white-space: nowrap }
+  .view-tools { grid-area: tools }
+  #counter { font-size: 15px }
+  [data-mode=iluminacao] #counter { display: none }
+  .bottom-ui { display: contents }
+  #explore, #allMaterials, #travel, #lightPicker, #hint { grid-area: action }
+  #explore { width: 100%; justify-content: space-between; border-radius: 56px; font-size: 18px }
+  #allMaterials label { display: none }
+  #panel select { width: 100%; max-width: none; height: 56px; border-radius: 56px; padding: 0 20px; font-size: 17px; text-overflow: ellipsis }
+  #travel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; pointer-events: auto }
+  #travel button { position: static; width: 100%; max-width: none; height: 56px; min-height: 0; gap: 6px; border-color: #e8e8e055; border-radius: 56px; padding: 0 16px; background: none }
+  #travel svg { width: 22px; height: 22px }
+  .direction-label { min-width: 0; flex: 1; gap: 0; font-size: 16px; line-height: 1.2 }
+  .direction-label > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  #returnOverview { display: none }
+  #hint { align-self: center; font: 400 17px/1.35 "Space Grotesk", sans-serif; text-align: left }
+  #panel:has(> :is(#explore, #allMaterials, #travel):not([hidden]), #lightPicker:not([hidden])) #hint { display: none }
+  nav { grid-area: menu; border-color: #e8e8e055; border-radius: 16px }
+  nav button { flex-direction: column; gap: 3px; padding: 6px 2px; font-size: 13px }
+  nav svg { width: 20px; height: 20px }
+  #progress { top: -1px; bottom: auto }
+  .moving .location { opacity: 1 }
+
+  /* Iluminação: seta, efeito, seta na mesma linha. */
+  [data-mode=iluminacao] #travel { grid-template-columns: 56px 56px; justify-content: space-between }
+  [data-mode=iluminacao] #travel button { justify-content: center; padding: 0 }
+  [data-mode=iluminacao] #travel button:disabled { visibility: visible }
+  [data-mode=iluminacao] .direction-label { display: none }
+  [data-mode=iluminacao] #lightPicker { z-index: 1; margin: 0 64px }
+
+  #box0 { --x: 46% !important; --y: 81% !important }
+  #box1 { --x: 58% !important; --y: 67% !important }
+  #box2 { --x: 67% !important; --y: 55% !important }
+  #material5 { --x: 47% !important; --y: 57% !important }
+  #material9 { --x: 60% !important; --y: 47% !important }
+  #material10 { --x: 61% !important; --y: 33% !important }
+  .target-label { font-size: 14px }
+  .target-line { width: 14px }
+
+  #status { top: 76px; width: max-content; max-width: calc(100% - 32px); font-size: 15px }
+  #help { inset: 68px 12px auto; width: auto; max-width: none; max-height: calc(100% - 90px) }
+  #drag { position: absolute; z-index: 1; top: calc(100dvh - 280px - env(safe-area-inset-bottom)); left: 50%; display: block; margin: 0; border-radius: 30px; padding: 8px 16px; background: #0a0a0acc; font-size: 15px; pointer-events: none; transform: translateX(-50%); transition: opacity .5s ease; white-space: nowrap }
+  #drag i { color: var(--red); font-style: normal }
+  #drag.done { opacity: 0 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+  .target-dot { animation: none }
+}

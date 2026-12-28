@@ -6,6 +6,6 @@ const lightingLabels = {
   LIGHT_DEMO_cascade: 'Acender box por box',
 };
 Object.assign(clips, Object.fromEntries(Object.entries(lightingLabels).map(([key, label]) => [key, {
-  src: mediaRoot + key + '_4k60.mp4', poster: mediaRoot + key + '_4k.jpg', label,
+  src: mediaRoot + key + '_4k60.mp4', poster: mediaRoot + key + '_4k.jpg', label, focus: overviewFocus,
 }])));
 routes.iluminacao = Object.keys(lightingLabels);

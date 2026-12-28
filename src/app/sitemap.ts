@@ -1,64 +1,25 @@
 import type { MetadataRoute } from 'next'
+import { FRONTS, frontHref } from '@/lib/fronts'
+import { PROJECTS, projectHref } from '@/lib/projects'
 
 const BASE_URL = 'https://ameno.studio'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date()
+/* Sem data de alteração: o Google desconfia do mapa inteiro quando ela muda sem a página mudar. */
+const page = (path = '', images: string[] = []) => ({
+  url: `${BASE_URL}${path}`,
+  images: images.map((src) => `${BASE_URL}${src}`),
+})
 
+export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: BASE_URL,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${BASE_URL}/portfolio`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/portfolio/delicias-da-ana`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/portfolio/sala-rafael-dayane`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/plugins`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/sobre`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/entrar`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${BASE_URL}/privacidade`,
-      lastModified,
-      changeFrequency: 'yearly',
-      priority: 0.4,
-    },
-    {
-      url: `${BASE_URL}/termos`,
-      lastModified,
-      changeFrequency: 'yearly',
-      priority: 0.4,
-    },
+    page(),
+    page('/portfolio'),
+    ...FRONTS.map(({ id, shots }) => page(frontHref(id), [shots[1].src])),
+    ...PROJECTS.map((project) => page(projectHref(project), [...new Set([project.cover, ...project.images.map(({ src }) => src)])])),
+    page('/cabine'),
+    page('/sala-360'),
+    page('/sobre', ['/about/octavio-oliveira.webp']),
+    page('/privacidade'),
+    page('/termos'),
   ]
 }

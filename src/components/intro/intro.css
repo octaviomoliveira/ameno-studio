@@ -1,0 +1,237 @@
+/* A entrada transforma a visita em um pequeno ritual, sem repetir a home. */
+.site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(42, 42, 42, 0.22), transparent 54%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.008) 0 1px, transparent 1px 4px),
+    #070707;
+  opacity: 1;
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.graffiti-wall {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.graffiti-wall-canvas,
+.graffiti-wall-cotas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.graffiti-wall-canvas {
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+
+.graffiti-wall-ghost {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: min(78vw, 90svh);
+  aspect-ratio: 1;
+  background: url('/brand/symbol.svg') center / contain no-repeat;
+  filter: invert(34%) sepia(85%) saturate(1943%) hue-rotate(345deg) brightness(96%) contrast(89%);
+  opacity: 0.06;
+  transform: translate(-50%, -50%);
+}
+
+.graffiti-wall-cotas {
+  z-index: 0;
+  overflow: visible;
+  color: rgba(232, 232, 224, 0.22);
+}
+
+.graffiti-wall-cotas line {
+  stroke: currentColor;
+  stroke-width: 0.72;
+  vector-effect: non-scaling-stroke;
+}
+
+.graffiti-wall-cotas text {
+  fill: currentColor;
+  font-family: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.site-intro.is-leaving {
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.025);
+}
+
+.site-intro-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 18%, rgba(7, 7, 7, 0.12) 46%, #070707 84%),
+    linear-gradient(180deg, rgba(7, 7, 7, 0.45), transparent 28%, transparent 72%, rgba(7, 7, 7, 0.62));
+}
+
+.site-intro-action {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: min(92vw, 76rem);
+  min-height: 70svh;
+  cursor: pointer;
+  place-content: center;
+  place-items: center;
+  border: 0;
+  padding: 3rem 1rem;
+  color: inherit;
+  background: transparent;
+  text-align: center;
+}
+
+.site-intro-action:focus-visible {
+  outline: none;
+}
+
+.site-intro-action:focus-visible .site-intro-hint {
+  outline: 1px solid rgba(230, 59, 46, 0.86);
+  outline-offset: 0.7rem;
+}
+
+.site-intro-kicker,
+.site-intro-hint {
+  color: #74746f;
+  font-family: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  font-size: clamp(0.55rem, 0.7vw, 0.7rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.site-intro-kicker {
+  margin-bottom: clamp(1.25rem, 3vw, 2.5rem);
+  animation: introReveal 900ms 120ms both cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-intro-title {
+  display: grid;
+  color: var(--off-white);
+  font-size: clamp(2.8rem, 7.5vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  line-height: 0.82;
+  text-transform: uppercase;
+  text-shadow: 0 0 2.5rem rgba(7, 7, 7, 0.92), 0 0 0.7rem rgba(7, 7, 7, 0.86);
+}
+
+.site-intro-hint-mobile {
+  display: none;
+}
+
+.site-intro-title > span {
+  display: block;
+  animation: introReveal 1000ms both cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-intro-title > span:first-child {
+  animation-delay: 180ms;
+}
+
+.site-intro-title > span:last-child {
+  animation-delay: 260ms;
+}
+
+.site-intro-title em {
+  color: var(--off-white);
+  opacity: 0.7;
+  font-style: normal;
+  text-shadow: 0 0 1.15rem rgba(7, 7, 7, 0.98), 0 0 0.25rem rgba(7, 7, 7, 0.92);
+}
+
+.site-intro-hint {
+  display: flex;
+  opacity: 0.5;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: clamp(2rem, 5vw, 4rem);
+  animation: introHintReveal 900ms 520ms both cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-intro-hint i {
+  display: block;
+  width: 1.75rem;
+  height: 1px;
+  background: rgba(232, 232, 224, 0.35);
+  transition: width 220ms ease;
+}
+
+.site-intro-action:hover .site-intro-hint i {
+  width: 2.5rem;
+}
+
+.site-intro-symbol {
+  position: absolute;
+  bottom: clamp(1.5rem, 4vh, 3rem);
+  left: 50%;
+  z-index: 2;
+  width: clamp(2rem, 3vw, 2.75rem);
+  height: auto;
+  filter: invert(34%) sepia(85%) saturate(1943%) hue-rotate(345deg) brightness(96%) contrast(89%);
+  opacity: 0.82;
+  transform: translateX(-50%);
+  animation: introReveal 900ms 680ms both cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes introReveal {
+  from { opacity: 0; transform: translateY(1.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes introHintReveal {
+  from { opacity: 0; transform: translateY(1.25rem); }
+  to { opacity: 0.5; transform: translateY(0); }
+}
+
+@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
+  .graffiti-wall-ghost {
+    width: min(110vw, 78svh);
+  }
+
+  .graffiti-wall-cotas {
+    opacity: 0.72;
+  }
+
+  .site-intro-action {
+    width: 100%;
+    min-height: 72svh;
+  }
+
+  .site-intro-title {
+    font-size: clamp(3.25rem, 17vw, 5.5rem);
+    line-height: 0.86;
+  }
+
+  .site-intro-kicker,
+  .site-intro-hint {
+    letter-spacing: 0.2em;
+  }
+
+  .site-intro-hint-desktop {
+    display: none;
+  }
+
+  .site-intro-hint-mobile {
+    display: inline;
+  }
+}

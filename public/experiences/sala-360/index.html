@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<base href="/experiences/sala-360/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Sala Rafael &amp; Dayane em 360° · ameno.studio</title>
+<meta name="description" content="Fique no meio da sala e olhe em volta: jantar, sofá, painel em nogueira e corredor, em 360°. Projeto e imagens do ameno.studio.">
+<link rel="canonical" href="https://ameno.studio/sala-360">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ameno.studio">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Sala Rafael &amp; Dayane em 360° · ameno.studio">
+<meta property="og:description" content="Fique no meio da sala e olhe em volta.">
+<meta property="og:url" content="https://ameno.studio/sala-360">
+<meta property="og:image" content="https://ameno.studio/og/sala-360.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../bom-jesus/fonts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" integrity="sha384-02yn80EH0cF+s23taAmuhEZ04p3CTbQvV0QZMr2reUxajpfvcLNKlzsPkZwx14mf" crossorigin="anonymous">
+<style>
+* { box-sizing: border-box }
+:root { color-scheme: dark; --red: #e63b2e; --white: #e8e8e0; --black: #0a0a0a }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none }
+body { margin: 0; background: var(--black); color: var(--white); font-family: "Space Grotesk", sans-serif }
+[hidden] { display: none !important }
+
+#room, #cover, #shade { position: fixed; inset: 0 }
+#room { width: 100%; height: 100%; background: var(--black); touch-action: none }
+/* Só a sala: sem os avisos e botões do visualizador. */
+#room :is(.pnlm-load-box, .pnlm-about-msg, .pnlm-controls-container, .pnlm-error-msg) { display: none !important }
+#cover { pointer-events: none; transition: opacity .7s ease }
+#cover img { display: block; width: 100%; height: 100%; object-fit: cover }
+.open #cover { opacity: 0 }
+#shade { background: linear-gradient(#0009, transparent 24%, transparent 70%, #0009); pointer-events: none }
+
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation }
+:is(a, button, #room):focus-visible { outline: 2px solid var(--red); outline-offset: 3px }
+#room:focus-visible { outline-offset: -3px }
+:is(a, button) svg { width: 22px; height: 22px; flex-shrink: 0 }
+
+/* Voltar, marca e conversa, como na cabine. */
+#top { position: fixed; z-index: 4; inset: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) auto max(24px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 10px; pointer-events: none }
+#top > :is(a, button) { pointer-events: auto }
+.pill, .circle { min-height: 44px; border: 1px solid #e8e8e055; background: #0a0a0acc }
+.pill { display: inline-flex; align-items: center; gap: 10px; border-radius: 40px; padding: 0 18px; color: inherit; font-size: 15px; text-decoration: none; white-space: nowrap }
+.circle { display: grid; width: 44px; height: 44px; border-radius: 50%; padding: 10px; place-items: center }
+:is(.pill, .circle):hover { border-color: var(--white); background: var(--black) }
+.circle[aria-pressed=true] { border-color: var(--red); background: var(--red); color: var(--black) }
+#leave { gap: .3em }
+#leave i { margin-right: .4em; color: var(--red); font-style: normal }
+#talk { border-color: var(--red) }
+#talk:hover { background: var(--red); color: var(--black) }
+#brand { display: flex; align-items: center; gap: 16px; margin: 0 auto 0 10px; text-shadow: 0 1px 8px #000 }
+#brand img { display: block; width: 111px; height: auto; filter: invert(1) }
+#brand h1 { margin: 0; font: 400 13px "IBM Plex Mono", monospace }
+
+#bottom { position: fixed; z-index: 3; right: 0; bottom: max(24px, env(safe-area-inset-bottom)); left: 0; display: grid; justify-items: center; gap: 14px; padding: 0 24px; pointer-events: none }
+#hint { margin: 0; border-radius: 30px; padding: 8px 16px; background: #0a0a0acc; font-size: 15px; transition: opacity .5s ease }
+#hint i { color: var(--red); font-style: normal }
+.used #hint { opacity: 0 }
+nav { display: flex; width: min(100%, 740px); overflow: hidden; border: 1px solid #e8e8e080; border-radius: 40px; background: #171918bd; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); pointer-events: auto }
+nav button { flex: 1; min-width: 0; min-height: 58px; border: 0; padding: 8px; background: none; font-size: 16px; line-height: 1.15 }
+nav button + button { border-left: 1px solid #ffffff25 }
+nav button:hover { background: #303230ca }
+nav button[aria-pressed=true] { background: var(--red); color: var(--black) }
+
+#message { position: fixed; z-index: 3; top: 50%; left: 50%; display: grid; justify-items: center; gap: 14px; width: max-content; max-width: calc(100% - 48px); transform: translate(-50%, -50%) }
+#status { border-radius: 30px; padding: 8px 16px; background: #0a0a0ae0; font-size: 16px; text-align: center }
+#status:empty { display: none }
+#retry { min-height: 48px; border: 0; border-radius: 40px; padding: 0 24px; background: var(--red); color: var(--black); font-weight: 600 }
+#progress { position: fixed; z-index: 5; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .2s linear, opacity .6s ease .3s }
+.open #progress { opacity: 0 }
+
+@media (max-width: 760px), (max-height: 480px) {
+  #top { inset: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) auto max(12px, env(safe-area-inset-left)); gap: 8px }
+  .pill { padding: 0 16px 0 14px }
+  #leave span, #talk span, #brand h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #talk { width: 44px; justify-content: center; padding: 0 }
+  #brand { margin: 0 auto }
+  #brand img { width: 84px }
+  #bottom { bottom: max(16px, env(safe-area-inset-bottom)); gap: 12px; padding: 0 12px }
+  nav { border-radius: 16px }
+  nav button { min-height: 56px; padding: 4px 2px; font-size: 15px }
+}
+@media (max-height: 480px) { nav button { min-height: 44px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+</head>
+<body>
+<main>
+<div id="room" role="application" aria-label="Sala em 360 graus. Arraste ou use as setas do teclado para olhar em volta."></div>
+<picture id="cover"><source media="(max-aspect-ratio: 4/5)" srcset="abertura-em-pe.webp"><img src="abertura.webp" alt="Sala com painel em nogueira e parede verde, com o jantar ao fundo" fetchpriority="high"></picture>
+<div id="shade"></div>
+
+<header id="top">
+<a id="leave" class="pill" href="/portfolio/sala-rafael-dayane"><i aria-hidden="true">←</i>Voltar<span>ao projeto</span></a>
+<div id="brand"><img src="/brand/logo.svg" alt="ameno" width="111" height="36"><h1>Sala Rafael &amp; Dayane em 360°</h1></div>
+<a id="talk" class="pill" target="_blank" rel="noopener noreferrer" aria-label="Quero um projeto assim: conversar no WhatsApp (abre em nova aba)" href="https://wa.me/5582988867697?text=Ol%C3%A1%20Oct%C3%A1vio!%20Vi%20a%20sala%20em%20360%C2%B0%20no%20site%20ameno.studio%20e%20quero%20conversar%20sobre%20um%20projeto%20assim."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8.2 8.2 0 1 1 8.3 19z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1-1.6-2-1.1-.9.8a5 5 0 0 1-2-2l.8-.9-1.1-2z"/></svg><span>Quero um projeto assim</span></a>
+<button id="tilt" class="circle" aria-label="Olhar em volta movendo o celular" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="1.5"/><path d="M4.5 8.5 2 12l2.5 3.5M19.5 8.5 22 12l-2.5 3.5"/></svg></button>
+<button id="full" class="circle" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></button>
+</header>
+
+<div id="message"><div id="status" role="status" aria-live="polite"></div><button id="retry" hidden>Tentar novamente</button></div>
+
+<div id="bottom">
+<p id="hint"><i aria-hidden="true">←</i> Arraste para olhar em volta <i aria-hidden="true">→</i></p>
+<nav aria-label="Pontos da sala">
+<button aria-pressed="true" data-look="-8,0,94">Jantar</button>
+<button aria-pressed="false" data-look="-15,100,92">Sofá</button>
+<button aria-pressed="false" data-look="-9,-98,92">TV</button>
+<button aria-pressed="false" data-look="-4,-42,88">Corredor</button>
+<button aria-pressed="false" data-look="-34,0,88">Centro</button>
+</nav>
+</div>
+<div id="progress"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js" integrity="sha384-S5+w/JlcNAOymqXGNrvzn2F++XsaHTJdex6KE5VbKryfFgqJiRUJOgOkUqaiOZTf" crossorigin="anonymous"></script>
+<script src="tour.js?v=20261227"></script>
+<script src="../medicao.js" defer></script>
+</body>
+</html>

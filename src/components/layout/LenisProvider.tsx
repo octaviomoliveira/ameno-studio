@@ -1,5 +1,6 @@
 'use client'
-import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -7,6 +8,17 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 export default function LenisProvider({ children }: { children: React.ReactNode }) {
+  const lenisRef = useRef<Lenis | null>(null)
+  const pathname = usePathname()
+
+  // Página nova começa parada: o impulso da rolagem anterior não a empurra para baixo.
+  useLayoutEffect(() => {
+    const lenis = lenisRef.current
+    if (!lenis || lenis.isStopped) return
+    lenis.stop()
+    lenis.start()
+  }, [pathname])
+
   useEffect(() => {
     // Mobile browser chrome resizes the viewport while scrolling. Avoid
     // recalculating all pinned scenes on every address-bar movement.
@@ -20,6 +32,7 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
         smoothWheel: true,
         anchors: true,
       })
+      lenisRef.current = lenis
       const syncLock = () => {
         if (document.body.style.overflow === 'hidden') lenis.stop()
         else lenis.start()
@@ -40,6 +53,7 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
 
       return () => {
         observer.disconnect()
+        lenisRef.current = null
         lenis.destroy()
         gsap.ticker.remove(onFrame)
       }

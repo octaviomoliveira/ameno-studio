@@ -1,0 +1,87 @@
+.page { --line: rgba(232, 232, 224, 0.28); background: var(--black); color: var(--off-white); }
+
+.header { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
+.copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 6rem clamp(1.5rem, 3vw, 3rem) 3rem var(--gutter); }
+.copy h1 { margin: 0; color: var(--white); font-size: clamp(2.5rem, 4.8vw, 5.25rem); font-weight: 600; letter-spacing: -0.055em; line-height: 0.98; text-wrap: balance; }
+.copy p { max-width: 27rem; margin: 0; font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.55; }
+.copy .work { max-width: none; margin: 0.6rem 0 1.5rem; color: var(--red); font-size: clamp(1.625rem, 2.3vw, 2.375rem); font-style: italic; letter-spacing: -0.015em; line-height: 1.1; }
+.copy dl { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 2rem 0 0; }
+.copy dt { color: #a5a59d; font-size: 0.9375rem; }
+.copy dd { margin: 0.2rem 0 0; font-size: 1.0625rem; }
+.copy :global(.ameno-button) { margin-top: 2rem; }
+.cover { position: relative; overflow: hidden; background: #141414; }
+.cover img { object-fit: cover; }
+
+/* Capa deitada: texto em cima, imagem inteira embaixo. */
+.header[data-wide='true'] { min-height: 0; grid-template-columns: minmax(0, 1fr); }
+.header[data-wide='true'] .copy { padding: 7.5rem var(--gutter) 3rem; }
+.header[data-wide='true'] .cover { aspect-ratio: 16 / 9; max-height: 92svh; margin: 0 var(--gutter); }
+
+/* A linha vermelha desce por dentro dos capítulos do projeto. */
+.chapter { position: relative; margin: 0 var(--gutter); padding: clamp(4rem, 7vw, 7rem) 0 0 clamp(1.1rem, 2.4vw, 2.5rem); }
+.chapter::before, .chapter::after { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--line); content: ''; }
+.chapter::after { background: var(--red); transform-origin: top; }
+.chapter h2 { margin: 0; color: var(--white); font-size: clamp(2rem, 3.8vw, 3.75rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+.gallery { display: grid; gap: clamp(1.75rem, 2.6vw, 2.75rem); margin-top: clamp(1.75rem, 3vw, 3rem); }
+.row { display: flex; gap: clamp(0.75rem, 1.4vw, 1.5rem); }
+.row figure { flex: 1 1 0; min-width: 0; margin: 0; }
+.row img { display: block; width: 100%; height: auto; background: #141414; }
+.row figcaption { padding-top: 0.7rem; font-size: 1rem; line-height: 1.4; }
+.plan { display: grid; margin-top: clamp(1.75rem, 3vw, 3rem); padding: clamp(1.25rem, 3vw, 3rem); background: var(--off-white); place-items: center; }
+/* A largura vem da página, pela proporção da planta: o espaço já fica reservado antes de a imagem carregar. */
+.plan img { height: auto; mix-blend-mode: multiply; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem clamp(1.5rem, 4vw, 4rem); max-width: 68rem; margin-top: clamp(1.25rem, 2vw, 2rem); }
+.notes p { max-width: 32rem; margin: 0; font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); line-height: 1.6; }
+/* Vídeo ou foto em pé, sem par: título de um lado, imagem do outro. */
+.film { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.film :global(.ameno-button) { margin-top: 2rem; }
+.video { display: block; width: auto; max-width: 100%; height: min(86svh, 56rem); background: #141414; }
+.alone { margin: 0; }
+.alone img { display: block; width: auto; max-width: 100%; height: min(82svh, 52rem); background: #141414; }
+.alone figcaption { padding-top: 0.7rem; font-size: 1rem; line-height: 1.4; }
+
+.end { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2.5rem; margin: 0 var(--gutter); padding: clamp(4rem, 7vw, 7rem) 0; }
+.end a:not(:global(.ameno-button)) { margin-left: auto; text-align: right; }
+.end a > span { font-size: 1.0625rem; }
+.end :global(.ameno-button) > span { font-size: inherit; }
+.end strong { display: block; margin-top: 0.4rem; color: var(--white); font-size: clamp(1.75rem, 3.2vw, 3.25rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; }
+.end i { display: inline-block; color: var(--red); font-style: normal; transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chapter::after { animation: descend linear both; animation-timeline: view(); animation-range: entry 40% exit 0%; }
+  }
+}
+@keyframes descend { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+@media (hover: hover) {
+  .end a:hover i { transform: translateX(0.4rem); }
+}
+@media (max-width: 900px) {
+  /* A primeira tela mostra a capa e a ficha inteira; embaixo sobra o lugar do botão de voltar. */
+  .header { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(16rem, 1fr) auto; }
+  .header[data-wide='true'] { grid-template-rows: auto auto; }
+  .cover, .header[data-wide='true'] .cover { order: -1; aspect-ratio: auto; max-height: none; margin: 0; }
+  .header[data-wide='true'] .cover { aspect-ratio: 4 / 3; margin-top: 3.75rem; }
+  .copy, .header[data-wide='true'] .copy { padding: 1.25rem var(--gutter) calc(5.25rem + env(safe-area-inset-bottom)); }
+  .copy dl { margin-top: 1.25rem; }
+  .copy :global(.ameno-button) { margin-top: 1.25rem; }
+}
+@media (max-width: 767px) {
+  .row { max-width: none !important; flex-direction: column; gap: 1.75rem; }
+  .row figure { flex: none; }
+  .film { grid-template-columns: minmax(0, 1fr); }
+  .video, .alone img { width: 100%; height: auto; }
+  .end { flex-direction: column; align-items: flex-start; }
+  .end a:not(:global(.ameno-button)) { margin-left: 0; text-align: left; }
+}
+/* Celular deitado: texto e imagem lado a lado, com espaço para o menu em cima e a barra embaixo. */
+@media (max-height: 30rem) and (min-width: 560px) and (max-width: 1024px) {
+  .header, .header[data-wide='true'] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(100svh, auto); }
+  .cover, .header[data-wide='true'] .cover { order: 0; aspect-ratio: auto; margin: 0; }
+  .copy, .header[data-wide='true'] .copy { padding: 4.25rem 1.5rem 4.25rem var(--gutter); }
+  .copy h1 { font-size: 2.125rem; }
+  .copy .work { margin: 0.3rem 0 0.7rem; font-size: 1.375rem; }
+  .copy p { font-size: 1rem; line-height: 1.4; }
+  .copy dl { margin-top: 0.9rem; }
+}

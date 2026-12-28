@@ -3,12 +3,15 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { WHATSAPP_URL } from '@/lib/contact'
+import { usePageBrief } from '@/components/shared/PageBriefs'
+import { projectWhatsappUrl } from '@/lib/contact'
+import { FRONTS, frontHref } from '@/lib/fronts'
 
+// Em janelas estreitas as frentes dão lugar a um link só, "Projetos" (ver .nav-link em globals.css).
 const NAV_ITEMS = [
-  { href: '/portfolio', label: 'projetos' },
-  { href: '/#servicos-3d', label: '3D e vídeo' },
-  { href: '/sobre', label: 'sobre' },
+  ...FRONTS.map((front) => ({ href: frontHref(front.id), label: front.name, kind: 'front' })),
+  { href: '/portfolio', label: 'Projetos', kind: 'all' },
+  { href: '/sobre', label: 'Sobre', kind: 'page' },
 ]
 
 const MOBILE_MENU_QUERY = '(max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px)'
@@ -16,12 +19,14 @@ const FOCUSABLE_ELEMENTS = 'a[href], button:not([disabled]), [tabindex]:not([tab
 
 export default function Navbar() {
   const [hidden, setHidden] = useState(false)
+  const [atTop, setAtTop] = useState(true)
   const [openPathname, setOpenPathname] = useState<string | null>(null)
   const navigationRef = useRef<HTMLDivElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const lastY = useRef(0)
   const pathname = usePathname()
+  const whatsapp = projectWhatsappUrl(usePageBrief())
   const menuOpen = openPathname === pathname
 
   // Layouts persist between routes; a menu belongs only to the route that opened it.
@@ -33,6 +38,7 @@ export default function Navbar() {
     const onScroll = () => {
       const currentY = window.scrollY
       const diff = currentY - lastY.current
+      setAtTop(currentY <= 80)
 
       if (currentY <= 80) {
         setHidden(false)
@@ -127,7 +133,8 @@ export default function Navbar() {
       <nav
         aria-label="Navegação principal"
         onFocusCapture={() => setHidden(false)}
-        className={`site-navbar transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+        data-clear={pathname === '/' && atTop && !menuOpen}
+        className={`site-navbar will-change-transform ${
           hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'
         }`}
       >
@@ -143,12 +150,13 @@ export default function Navbar() {
         </Link>
 
         <div className="site-nav-links">
-          {NAV_ITEMS.map(({ href, label }) => {
+          {NAV_ITEMS.map(({ href, label, kind }) => {
             const active = pathname === href || pathname.startsWith(`${href}/`)
             return (
               <Link
                 key={href}
                 href={href}
+                data-kind={kind}
                 aria-current={active ? 'page' : undefined}
                 className={`nav-link${active ? ' is-active' : ''}`}
               >
@@ -156,7 +164,7 @@ export default function Navbar() {
               </Link>
             )
           })}
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="nav-cta">
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="nav-cta">
             Solicitar projeto
           </a>
         </div>
@@ -176,26 +184,21 @@ export default function Navbar() {
 
       {menuOpen ? (
         <div ref={menuRef} id="site-mobile-menu" className="site-mobile-menu">
-          <div className="site-mobile-menu-topline">
-            <span>NAVEGAÇÃO</span>
-            <span>AMENO / 2026</span>
-          </div>
           <div className="site-mobile-menu-links">
-            {NAV_ITEMS.map(({ href, label }, index) => (
+            {NAV_ITEMS.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
                 aria-current={pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined}
                 onClick={() => setOpenPathname(null)}
               >
-                <span>{String(index + 1).padStart(2, '0')}</span>
                 <strong>{label}</strong>
                 <em aria-hidden="true">→</em>
               </Link>
             ))}
           </div>
           <div className="site-mobile-menu-footer">
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ameno-button ameno-button--primary">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="ameno-button ameno-button--primary">
               Solicitar projeto <span aria-hidden="true">↗</span>
             </a>
             <a className="site-mobile-menu-contact" href="mailto:contato@ameno.studio">

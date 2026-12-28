@@ -1,23 +1,21 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
+import { CookieButton } from '@/components/analytics/SiteAnalytics'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Política de Privacidade — ameno.studio',
-  description:
-    'Como o ameno.studio coleta, utiliza e protege os seus dados pessoais, de acordo com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).',
-  alternates: {
-    canonical: '/privacidade',
-  },
-}
+export const metadata = pageMetadata({
+  title: 'Política de Privacidade · ameno.studio',
+  description: 'Como o ameno.studio coleta, utiliza e protege os seus dados pessoais, de acordo com a LGPD (Lei nº 13.709/2018).',
+  path: '/privacidade',
+  cover: 'home',
+})
 
 const COMPANY_CNPJ = process.env.NEXT_PUBLIC_COMPANY_CNPJ?.trim() || '54.457.188/0001-20'
 
 export default function PrivacidadePage() {
   return (
-    <div className="legal-page bg-ameno-black text-ameno-white min-h-screen pt-32 pb-28 px-6 md:px-12">
+    <div className="legal-page">
       <div className="legal-container">
         <header className="legal-header">
-          <p className="legal-kicker">LGPD · LEI Nº 13.709/2018</p>
           <h1 className="legal-title">Política de Privacidade</h1>
           <p className="legal-lead">
             Esta página explica, em português claro e sem juridiquês, quais dados o{' '}
@@ -25,8 +23,8 @@ export default function PrivacidadePage() {
             você pode pedir acesso, correção ou exclusão a qualquer momento.
           </p>
           <div className="legal-meta-bar">
-            <span>Última atualização: 2026</span>
-            <span>Controlador: Octávio Oliveira — ameno.studio</span>
+            <span>Última atualização: dezembro de 2026</span>
+            <span>Controlador: Octávio Oliveira, ameno.studio</span>
             <span>Contato: contato@ameno.studio</span>
           </div>
         </header>
@@ -39,7 +37,7 @@ export default function PrivacidadePage() {
             </p>
             <ul className="legal-list">
               <li>
-                <strong>Responsável / Estúdio:</strong> Octávio Oliveira — ameno.studio
+                <strong>Responsável / Estúdio:</strong> Octávio Oliveira, ameno.studio
               </li>
               {COMPANY_CNPJ ? (
                 <li>
@@ -47,7 +45,7 @@ export default function PrivacidadePage() {
                 </li>
               ) : null}
               <li>
-                <strong>Localização:</strong> Recife, PE — Brasil
+                <strong>Localização:</strong> Recife, PE, Brasil
               </li>
               <li>
                 <strong>E-mail direto do encarregado (DPO):</strong>{' '}
@@ -59,40 +57,38 @@ export default function PrivacidadePage() {
           <section className="legal-section">
             <h2>2. Quais dados coletamos</h2>
             <p>
-              Coletamos apenas o mínimo necessário para responder aos seus pedidos, liberar o acesso
-              aos nossos plugins e melhorar o funcionamento do site:
+              Coletamos apenas o mínimo necessário para responder aos seus pedidos
+              e melhorar o funcionamento do site:
             </p>
             <ul className="legal-list">
               <li>
-                <strong>Cadastro e acesso à conta (/entrar):</strong> endereço de e-mail e senha
-                criptografada quando você cria uma conta para gerenciar suas licenças e downloads.
-              </li>
-              <li>
-                <strong>Compra e ativação de plugins (/plugins):</strong> e-mail, status do
-                pagamento e identificador do computador (Hardware ID) vinculado à licença do plugin
-                para 3ds Max (como o Ameno Cotas). Dados completos de cartão ou Pix são processados
-                diretamente pelo Stripe e não ficam salvos em nossos servidores.
-              </li>
-              <li>
                 <strong>Contato direto (e-mail e redes):</strong> nome, e-mail, telefone (se você
                 informar) e a mensagem enviada quando você entra em contato para orçamentos de
-                arquitetura, visualização 3D (ArchViz) ou suporte técnico.
+                arquitetura, interiores ou imagens 3D.
               </li>
               <li>
-                <strong>Dados de navegação e anúncios:</strong> páginas visitadas, tipo de aparelho,
-                origem do acesso e cliques em botões de contato ou compra, coletados por cookies de
-                medição (Google Analytics e Pixel da Meta).
+                <strong>Dados de navegação e anúncios, só se você aceitar os cookies:</strong>{' '}
+                páginas visitadas, tipo de aparelho, origem do acesso e cliques em botões de
+                contato (Google Analytics e Pixel da Meta).
               </li>
             </ul>
           </section>
 
+          <section className="legal-section" id="cookies">
+            <h2>3. Cookies</h2>
+            <p>
+              O site funciona sem cookies de medição. Os do Google Analytics e do Pixel da Meta só
+              entram depois que você toca em &ldquo;Aceitar&rdquo;. Se recusar, nada é medido e os
+              que já existirem são apagados.
+            </p>
+            <p>
+              <CookieButton>Mudar minha escolha</CookieButton>
+            </p>
+          </section>
+
           <section className="legal-section">
-            <h2>3. Para que usamos esses dados</h2>
+            <h2>4. Para que usamos esses dados</h2>
             <ul className="legal-list">
-              <li>
-                <strong>Entregar o que você contratou:</strong> liberar o download do instalador,
-                gerar e validar sua chave de licença do plugin e prestar suporte técnico.
-              </li>
               <li>
                 <strong>Responder ao seu contato:</strong> enviar propostas comerciais, tirar
                 dúvidas técnicas e acompanhar projetos de arquitetura e visualização 3D.
@@ -102,34 +98,26 @@ export default function PrivacidadePage() {
                 visitantes e medir o resultado de anúncios no Instagram, Facebook e Google.
               </li>
               <li>
-                <strong>Segurança e obrigações legais:</strong> prevenir fraudes em compras online e
-                cumprir obrigações fiscais e legais brasileiras.
+                <strong>Obrigações legais:</strong> cumprir obrigações fiscais e legais brasileiras.
               </li>
             </ul>
           </section>
 
           <section className="legal-section">
-            <h2>4. Com quem compartilhamos os dados</h2>
+            <h2>5. Com quem compartilhamos os dados</h2>
             <p>
               Não vendemos nem alugamos seus dados. Compartilhamos apenas as informações estritamente
-              necessárias com as ferramentas que fazem o site funcionar:
+              necessárias com as ferramentas abaixo. Google e Meta só recebem dados se você aceitar
+              os cookies:
             </p>
             <ul className="legal-list">
-              <li>
-                <strong>Stripe:</strong> processa o pagamento com cartão ou Pix de forma segura e
-                certificada (PCI-DSS).
-              </li>
-              <li>
-                <strong>Supabase:</strong> armazena de forma segura o login da sua conta e o
-                registro das suas licenças de plugin.
-              </li>
               <li>
                 <strong>Google (Google Analytics 4):</strong> recebe dados estatísticos de visitação
                 e cliques para sabermos como o site está sendo usado.
               </li>
               <li>
-                <strong>Meta (Pixel da Meta — Facebook e Instagram):</strong> identifica visitas e
-                ações de contato ou compra para medir e otimizar anúncios do estúdio.
+                <strong>Meta (Pixel da Meta, usado no Facebook e no Instagram):</strong> identifica visitas e
+                ações de contato para medir e otimizar anúncios do estúdio.
               </li>
               <li>
                 <strong>Vercel:</strong> infraestrutura de hospedagem que entrega as páginas do site
@@ -139,14 +127,10 @@ export default function PrivacidadePage() {
           </section>
 
           <section className="legal-section">
-            <h2>5. Por quanto tempo guardamos seus dados</h2>
+            <h2>6. Por quanto tempo guardamos seus dados</h2>
             <ul className="legal-list">
               <li>
-                <strong>Conta e licenças de plugins:</strong> enquanto a sua conta estiver ativa,
-                para que você possa baixar novamente o instalador e usar sua licença no 3ds Max.
-              </li>
-              <li>
-                <strong>Registros de compra e pagamento:</strong> pelo prazo exigido pela legislação
+                <strong>Registros de projetos contratados:</strong> pelo prazo exigido pela legislação
                 fiscal e pelo Código de Defesa do Consumidor (em regra, 5 anos).
               </li>
               <li>
@@ -158,7 +142,7 @@ export default function PrivacidadePage() {
           </section>
 
           <section className="legal-section">
-            <h2>6. Seus direitos pela LGPD (acesso, correção e exclusão)</h2>
+            <h2>7. Seus direitos pela LGPD (acesso, correção e exclusão)</h2>
             <p>
               Pela Lei Geral de Proteção de Dados (Art. 18 da LGPD), você pode a qualquer momento:
             </p>
@@ -166,7 +150,7 @@ export default function PrivacidadePage() {
               <li>Confirmar se temos algum dado seu e pedir uma cópia;</li>
               <li>Corrigir dados incompletos, inexatos ou desatualizados;</li>
               <li>
-                Pedir a exclusão da sua conta e dos seus dados pessoais (respeitados os prazos
+                Pedir a exclusão dos seus dados pessoais (respeitados os prazos
                 legais de guarda de notas e transações financeiras);
               </li>
               <li>Revogar o consentimento ou tirar dúvidas sobre o uso das suas informações.</li>

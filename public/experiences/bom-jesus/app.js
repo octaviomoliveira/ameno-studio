@@ -3,8 +3,14 @@
   const $ = id => document.getElementById(id);
   const film = $('film');
   const still = $('still');
+  const view = $('view');
   const fadeMs = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180;
   const posterCache = new Map();
+  const overviewSizes = still.getAttribute('srcset');
+  // Celular, economia de dados e internet lenta já começam na versão leve.
+  const net = globalThis.navigator?.connection;
+  let light = window.matchMedia('(pointer: coarse), (max-width: 820px)').matches || Boolean(net?.saveData) || /[23]g/.test(net?.effectiveType);
+  const pick = src => light ? lighten(src) : src;
   let mode = 'home', index = -1, busy = false;
   let suspended = false, retryAction = null, resumeAction = null, suspendAction = null;
   const keepOverviewPoster = generalPoster;
@@ -20,6 +26,7 @@
   function controls() {
     const route = routes[mode] || [];
     $('stage').classList.toggle('moving', busy);
+    $('stage').setAttribute('data-mode', mode);
     $('stage').setAttribute('aria-busy', String(busy));
     for (const [id, category] of [['home', 'home'], ['env', 'ambientes'], ['mat', 'materiais'], ['light', 'iluminacao']]) {
       $(id).setAttribute('aria-pressed', String(mode === category));
@@ -48,9 +55,33 @@
     parent.postMessage({ type: 'ameno:view-state', overview: mode === 'home' && !busy }, location.origin);
   }
 
+  // Celular em pé: a cena passa da largura da tela e acompanha o ponto principal de cada vista.
+  let focus = overviewFocus, gliding = 0;
+  function look(at, ms = 0) {
+    focus = at;
+    const room = view.scrollWidth - view.clientWidth;
+    if (!(room > 0)) return;
+    const from = view.scrollLeft, start = performance.now(), turn = ++gliding;
+    const to = Math.min(room, Math.max(0, view.scrollWidth * at / 100 - view.clientWidth / 2));
+    const step = now => {
+      if (turn !== gliding) return;
+      const t = fadeMs && ms ? Math.min(1, Math.max(0, now - start) / ms) : 1;
+      view.scrollLeft = from + (to - from) * t * t * (3 - 2 * t);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    step(start);
+  }
+
+  // A vista geral tem vários tamanhos e o navegador escolhe. As outras têm um arquivo só.
+  function dress(image, src) {
+    image.sizes = still.sizes;
+    image.srcset = src === generalPoster ? overviewSizes : '';
+    image.src = src;
+  }
+
   function preparePoster(src) {
     if (!posterCache.has(src)) {
-      const image = new Image(); image.src = src;
+      const image = new Image(); dress(image, src);
       const ready = bounded(image.decode()).then(() => image).catch(error => { posterCache.delete(src); image.src = ''; throw error; });
       posterCache.set(src, ready);
       if (posterCache.size > 2) posterCache.delete(posterCache.keys().next().value);
@@ -58,23 +89,19 @@
     return posterCache.get(src);
   }
 
-  async function showPoster(src, label) {
+  async function showPoster(poster, label) {
+    const src = pick(poster);
     await preparePoster(src);
     const previous = still.getAttribute('src');
     try {
       if (previous !== src) {
         still.style.opacity = '0'; await sleep(fadeMs);
-        if (src === generalPoster) {
-          still.setAttribute('srcset', 'media/r035/General_800w.webp 800w, media/r035/General_1920w.webp 1920w, media/r035/General_4k.webp 3840w');
-        } else {
-          still.removeAttribute('srcset');
-        }
-        still.src = src;
+        dress(still, src);
       }
       await bounded(still.decode());
       if (film.getAttribute('src')) releaseVideo();
     } catch (error) {
-      if (previous && previous !== src) still.src = previous;
+      if (previous && previous !== src) dress(still, previous);
       throw error;
     } finally {
       still.style.opacity = '1';
@@ -96,32 +123,43 @@
     const clip = clips[key];
     $('title').textContent = clip.label;
     $('status').textContent = 'Carregando percurso…'; $('retry').hidden = true;
-    preparePoster(clip.poster).catch(() => {});
+    $('drag').classList.toggle('done', true);
+    preparePoster(pick(clip.poster)).catch(() => {});
     return new Promise(resolve => {
-      let finished = false, timeout;
+      let finished = false, gone = false, timeout, slow;
+      const rest = () => { clearTimeout(timeout); clearTimeout(slow); };
       const fail = message => {
         if (finished) return;
-        finished = true; clearTimeout(timeout); releaseVideo();
+        finished = true; rest(); releaseVideo();
         $('status').textContent = message; resolve(false);
       };
+      // Trocar o arquivo interrompe o play anterior de propósito: isso não é falha.
+      const play = message => film.play().catch(error => { if (error?.name !== 'AbortError') fail(message); });
       const armTimeout = () => {
-        clearTimeout(timeout);
+        rest();
         timeout = setTimeout(() => fail('A conexão está lenta. Toque para tentar novamente.'), 60000);
+        // Quatro segundos sem imagem: o percurso segue do mesmo ponto na versão leve.
+        if (!light) slow = setTimeout(() => {
+          const at = film.currentTime;
+          light = true; film.src = pick(clip.src); film.currentTime = at;
+          play('Não foi possível iniciar o vídeo. Toque para tentar novamente.');
+        }, 4000);
       };
       film.onplaying = () => {
-        clearTimeout(timeout); film.style.visibility = 'visible'; film.style.opacity = '1';
+        rest(); film.style.visibility = 'visible'; film.style.opacity = '1';
+        if (!gone) { gone = true; look(clip.focus, film.duration * 1000); }
         suspended = false; $('retry').hidden = true; $('status').textContent = '';
       };
       film.onwaiting = () => { if (!suspended) { $('status').textContent = 'Carregando percurso…'; armTimeout(); } };
       film.onerror = () => fail('Não foi possível carregar o vídeo. Tente novamente.');
       film.onended = async () => {
         if (finished) return;
-        finished = true;
-        clearTimeout(timeout);
+        finished = true; rest();
         // Keep the decoded final frame until the native 4K image is ready.
         try {
-          await preparePoster(clip.poster);
-          still.src = clip.poster; still.alt = clip.label + ' — cabine Bom Jesus';
+          const poster = pick(clip.poster);
+          await preparePoster(poster);
+          dress(still, poster); still.alt = clip.label + ' — cabine Bom Jesus';
           await bounded(still.decode());
           await new Promise(resolveFrame => requestAnimationFrame(() => requestAnimationFrame(resolveFrame)));
           film.style.opacity = '0'; await sleep(fadeMs); releaseVideo();
@@ -131,11 +169,11 @@
       };
       resumeAction = async () => {
         $('retry').hidden = true; armTimeout();
-        try { await film.play(); } catch { fail('Toque para tentar reproduzir o percurso.'); }
+        await play('Toque para tentar reproduzir o percurso.');
       };
-      suspendAction = () => clearTimeout(timeout);
-      film.src = clip.src; film.muted = true; armTimeout();
-      film.play().catch(() => fail('Não foi possível iniciar o vídeo. Toque para tentar novamente.'));
+      suspendAction = rest;
+      film.src = pick(clip.src); film.muted = true; armTimeout();
+      play('Não foi possível iniciar o vídeo. Toque para tentar novamente.');
     });
   }
 
@@ -146,6 +184,7 @@
 
   async function run(action, retry) {
     if (busy) return;
+    const trigger = document.activeElement;
     busy = true; retryAction = retry; $('retry').hidden = true; controls();
     let success = false;
     try { success = await action(); }
@@ -154,6 +193,8 @@
       busy = false;
       if (!success) { $('retry').textContent = 'Tentar novamente'; $('retry').hidden = false; }
       controls(); categoryHint();
+      // O botão some durante o percurso: devolve o foco a quem usa o teclado.
+      if (!document.activeElement || document.activeElement === document.body) (trigger?.offsetParent ? trigger : $('next')).focus({ preventScroll: true });
     }
   }
 
@@ -223,17 +264,19 @@
   $('closeHelp').onclick = () => { $('help').hidden = true; $('info').setAttribute('aria-expanded', 'false'); $('info').focus(); };
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') { $('help').hidden = true; $('info').setAttribute('aria-expanded', 'false'); }
-    if (busy || !['ArrowLeft', 'ArrowRight'].includes(event.key) || /^(SELECT|INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) return;
+    if (busy || document.activeElement === view || !['ArrowLeft', 'ArrowRight'].includes(event.key) || /^(SELECT|INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) return;
     event.preventDefault();
     if (event.key === 'ArrowRight' && !$('next').disabled) $('next').onclick();
     if (event.key === 'ArrowLeft' && !$('back').disabled) $('back').onclick();
   });
+  $('full').hidden = !document.fullscreenEnabled;
   $('full').onclick = async () => {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
-      else $('status').textContent = 'Gire o celular na horizontal para ampliar a cabine.';
-    } catch { $('status').textContent = 'Gire o celular na horizontal para ampliar a cabine.'; }
+    try { await (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()); }
+    catch { $('status').textContent = 'Este navegador não abriu a tela cheia.'; }
+  };
+  // Quem veio de uma página do site volta para o mesmo ponto dela.
+  $('leave').onclick = event => {
+    if (history.length > 1 && document.referrer.startsWith(location.origin + '/')) { event.preventDefault(); history.back(); }
   };
   function suspendPlayback() {
     if (busy && !film.paused && resumeAction) {
@@ -248,5 +291,17 @@
     if (event.data?.type === 'ameno:explore') switchMode('ambientes');
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) suspendPlayback(); });
+  const dragged = () => { gliding++; $('drag').classList.toggle('done', true); };
+  view.onpointerdown = () => { gliding++; };
+  view.ontouchmove = dragged;
+  view.onpointermove = event => {
+    if (event.pointerType === 'mouse' && event.buttons === 1) { view.scrollLeft -= event.movementX; dragged(); }
+  };
+  // Em pé, a cena corre para os lados e, com o foco nela, as setas do teclado também a movem.
+  const upright = window.matchMedia('(max-aspect-ratio: 4/5)');
+  const turn = () => { if (upright.matches) view.tabIndex = 0; else view.removeAttribute('tabindex'); };
+  upright.onchange = () => { turn(); look(focus); };
+  turn();
+  look(38); look(overviewFocus, 2600);
   controls(); categoryHint();
 })();

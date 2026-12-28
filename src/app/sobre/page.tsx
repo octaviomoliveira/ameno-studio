@@ -1,99 +1,61 @@
 import Image from 'next/image'
-import StudioMethod from '@/components/home/StudioMethod'
-import { WHATSAPP_URL } from '@/lib/contact'
+import Link from 'next/link'
+import { FRONTS, frontHref } from '@/lib/fronts'
+import { pageMetadata } from '@/lib/seo'
 import styles from './page.module.css'
 
-export const metadata = {
-  title: 'Sobre — ameno.studio',
-  description: 'Octávio Oliveira, arquiteto em Recife. Projetos comerciais, automotivos, casas e interiores, com visualização 3D antes da obra.',
-}
+const ROOM = '/projects/autorais/rafael-dayane'
+
+export const metadata = pageMetadata({
+  title: 'Octávio Oliveira, arquiteto em Recife · ameno.studio',
+  description: 'Octávio Oliveira, arquiteto em Recife. Projetos comerciais, casas e interiores, com imagens 3D antes da obra.',
+  path: '/sobre',
+  cover: 'sobre',
+})
 
 export default function SobrePage() {
   return (
     <div className={styles.page}>
-      <section className={styles.intro} aria-labelledby="about-title">
-        <div className={`page-topline ${styles.topline}`}>
-          <p>SOBRE / AMENO.STUDIO</p>
-          <p>RECIFE, BRASIL</p>
+      <header className={styles.opening}>
+        <div className={styles.copy}>
+          <h1>Octávio Oliveira <em className="font-editorial">arquiteto em Recife.</em></h1>
+          <p>Eu projeto lojas, casas e interiores, e faço as imagens 3D de cada um deles.</p>
+          <p>Você escolhe a planta, os materiais e a luz olhando o espaço pronto, antes de gastar com a obra.</p>
         </div>
-        <div className={styles.hero}>
-          <div className={styles.heading}>
-            <p className={styles.label}>Estúdio independente · Recife, Brasil</p>
-            <h1 id="about-title" className={styles.title}>
-              <span>Arquitetura e interiores</span>
-              <span><em className="font-editorial">sob medida.</em></span>
-            </h1>
-          </div>
-          <figure className={styles.portrait}>
-            <div className={styles.portraitFrame}>
-              <Image
-                src="/about/octavio-oliveira.webp"
-                alt="Retrato de Octávio Oliveira"
-                fill
-                sizes="(max-width: 760px) calc(100vw - 2.5rem), (max-width: 1440px) 36vw, 480px"
-                loading="eager"
-                className={styles.portraitImage}
-              />
-            </div>
-            <figcaption>
-              <span>Octávio Oliveira</span>
-              <span>Recife / Brasil</span>
-            </figcaption>
-          </figure>
-          <div className={styles.introduction}>
-            <p>Eu sou Octávio Oliveira, arquiteto em Recife. No ameno.studio, projeto espaços comerciais, estúdios automotivos, casas e interiores.</p>
-            <p>Você vê o projeto em 3D antes da obra e decide layout, materiais e iluminação com clareza. O estúdio também faz vídeos automotivos, imagens para empreendimentos e modelos 3D.</p>
-          </div>
+        <div className={styles.portrait}>
+          <Image src="/about/octavio-oliveira.webp" alt="Retrato de Octávio Oliveira" fill preload sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
+      </header>
+
+      <section className={styles.same} aria-labelledby="mesma-pessoa">
+        <div>
+          <h2 id="mesma-pessoa">Quem desenha o projeto é quem faz as imagens.</h2>
+          <p>Quando você pede para mudar uma parede ou uma cor, eu mudo no projeto e na imagem. O que você aprova no 3D é o que vai para o desenho da obra.</p>
+        </div>
+        <figure>
+          <div className={styles.photo}><Image src={`${ROOM}/antes-02.webp`} alt="Sala vazia, com parede branca e piso claro" fill sizes="(max-width: 900px) 50vw, 27vw" /></div>
+          <figcaption>Como estava</figcaption>
+        </figure>
+        <figure>
+          <div className={styles.photo}><Image src={`${ROOM}/painel-nogueira.webp`} alt="A mesma sala projetada, com painel em nogueira e rack verde" fill sizes="(max-width: 900px) 50vw, 27vw" /></div>
+          <figcaption>Como fica, em 3D</figcaption>
+        </figure>
       </section>
-      <section className={styles.story} aria-labelledby="about-approach">
-        <div className={styles.storyRail}>
-          <p className={styles.label}>Arquitetura · Interiores · Visualização 3D</p>
-          <div className={styles.disciplines} role="group" aria-label="Áreas de atuação">
-            <span>Arquitetura</span><span>Interiores</span><span>Visualização 3D</span><span>BIM</span><span>Plugins</span>
-          </div>
-        </div>
-        <div className={styles.storyContent}>
-          <h2 id="about-approach" className={styles.statement}>Visualizar é uma forma de pensar.</h2>
-          <p className={styles.statementCopy}>Para mim, visualizar não é apenas apresentar um projeto pronto. É uma forma de pensar: testar atmosferas, perceber relações, antecipar decisões e comunicar com precisão aquilo que ainda não existe.</p>
-          <div className={styles.bodyCopy}>
-            <p>A mesma inquietação que conduz os projetos também dá origem aos plugins. Quando uma tarefa consome tempo demais ou interrompe o raciocínio, procuro convertê-la em uma ferramenta simples, direta e útil para quem trabalha criando.</p>
-            <p>A partir de Recife, colaboro com pessoas, escritórios e empresas que procuram unir intenção, técnica e uma imagem capaz de contar a história certa.</p>
-          </div>
-          <div className={styles.storyGallery} aria-label="Registros de projetos e processos do estúdio">
-            <figure className={styles.storyFigure}>
-              <div className={styles.storyFigureMedia}>
-                <Image
-                  src="/projects/autorais/rafael-dayane/abertura-mobile.webp"
-                  alt="Sala integrada com painel de nogueira e marcenaria verde sálvia"
-                  fill
-                  sizes="(max-width: 760px) 100vw, 32vw"
-                  className={styles.portraitImage}
-                />
-              </div>
-              <figcaption>Sala integrada · Interiores residenciais</figcaption>
-            </figure>
-            <figure className={styles.storyFigure}>
-              <div className={styles.storyFigureMedia}>
-                <Image
-                  src="/projects/autorais/delicias-da-ana/atendimento-01.webp"
-                  alt="Salão de atendimento — Delícias da Ana"
-                  fill
-                  sizes="(max-width: 760px) 100vw, 32vw"
-                  className={styles.portraitImage}
-                />
-              </div>
-              <figcaption>Delícias da Ana · Reforma comercial</figcaption>
-            </figure>
-          </div>
-          <div className={styles.contact}>
-            <p className={styles.label}>Vamos conversar sobre o seu projeto</p>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Solicitar projeto no WhatsApp <span aria-hidden="true">↗</span></a>
-            <a href="mailto:contato@ameno.studio">contato@ameno.studio <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
+
+      <section className={styles.work} aria-labelledby="o-que-faco">
+        <h2 id="o-que-faco">O que eu faço</h2>
+        <ul>
+          {FRONTS.map(({ id, name, text }) => (
+            <li key={id}>
+              <Link href={frontHref(id)}>
+                <strong>{name}</strong>
+                <span>{text}</span>
+                <i aria-hidden="true">→</i>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
-      <div className={styles.method}><StudioMethod /></div>
     </div>
   )
 }
