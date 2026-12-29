@@ -7,10 +7,16 @@ const nextConfig: NextConfig = {
     cpus: 4,
     inlineCss: true,
   },
+  // A cabine tem uma página só (/cabine): a navegação em cima e o projeto embaixo. Os endereços antigos levam a ela.
+  async redirects() {
+    return [
+      { source: '/voo', destination: '/cabine', permanent: false },
+      { source: '/portfolio/bom-jesus-blindados', destination: '/cabine', permanent: false },
+    ];
+  },
   // Páginas avulsas, fora do Next, com endereço curto.
   async rewrites() {
     return [
-      { source: '/cabine', destination: '/experiences/bom-jesus/index.html' },
       { source: '/sala-360', destination: '/experiences/sala-360/index.html' },
     ];
   },

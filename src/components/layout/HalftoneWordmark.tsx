@@ -7,7 +7,6 @@ import { useEffect, useRef } from 'react'
  * No rodapé o canvas ocupa só a faixa do nome. Na abertura (`opening`) ele cobre a seção
  * inteira, para os pontos chegarem de toda a tela e montarem o nome dentro da faixa.
  */
-const INK = [232, 232, 224]
 const WARM = [230, 59, 46]
 const FIELDS = 8
 const AWAY = -1e5
@@ -35,18 +34,22 @@ void main() {
   gl_FragColor = vec4(mix(ink, warm, heat), 1.0) * cover;
 }`
 
-type Brush = (dots: Float32Array<ArrayBuffer>, width: number, height: number, dpr: number) => void
+/** `ink` é a cor dos pontos parados: a cor do texto do lugar onde o nome está. */
+type Brush = (dots: Float32Array<ArrayBuffer>, width: number, height: number, dpr: number, ink: number[]) => void
+
+/* Preto no papel, claro na página escura: a cor vem do CSS e muda com a página. */
+const readInk = (element: Element) => (getComputedStyle(element).color.match(/[\d.]+/g) ?? [10, 10, 10]).slice(0, 3).map(Number)
 
 /** Navegador sem WebGL: o nome aparece do mesmo jeito, desenhado pelo processador. */
 function createPen(canvas: HTMLCanvasElement): Brush | null {
   const pen = canvas.getContext('2d')
   if (!pen) return null
-  return (dots, width, height, dpr) => {
+  return (dots, width, height, dpr, tone) => {
     pen.setTransform(dpr, 0, 0, dpr, 0, 0)
     pen.clearRect(0, 0, width, height)
     for (let i = 0; i < dots.length; i += INKED) {
       const heat = dots[i + 3]
-      pen.fillStyle = `rgb(${INK.map((ink, c) => Math.round(ink + (WARM[c] - ink) * heat)).join()})`
+      pen.fillStyle = `rgb(${tone.map((ink, c) => Math.round(ink + (WARM[c] - ink) * heat)).join()})`
       pen.beginPath()
       pen.arc(dots[i], dots[i + 1], dots[i + 2], 0, Math.PI * 2)
       pen.fill()
@@ -75,14 +78,15 @@ function createBrush(canvas: HTMLCanvasElement): Brush | null {
   gl.enableVertexAttribArray(dot)
   gl.vertexAttribPointer(dot, INKED, gl.FLOAT, false, 0, 0)
   const stage = gl.getUniformLocation(program, 'stage')
-  gl.uniform3f(gl.getUniformLocation(program, 'ink'), INK[0] / 255, INK[1] / 255, INK[2] / 255)
+  const ink = gl.getUniformLocation(program, 'ink')
   gl.uniform3f(gl.getUniformLocation(program, 'warm'), WARM[0] / 255, WARM[1] / 255, WARM[2] / 255)
   gl.enable(gl.BLEND)
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-  return (dots, width, height, dpr) => {
+  return (dots, width, height, dpr, tone) => {
     gl.viewport(0, 0, canvas.width, canvas.height)
     gl.clear(gl.COLOR_BUFFER_BIT)
     gl.uniform3f(stage, width, height, dpr)
+    gl.uniform3f(ink, tone[0] / 255, tone[1] / 255, tone[2] / 255)
     gl.bufferData(gl.ARRAY_BUFFER, dots, gl.DYNAMIC_DRAW)
     gl.drawArrays(gl.POINTS, 0, dots.length / INKED)
   }
@@ -120,6 +124,7 @@ export default function HalftoneWordmark({ word = 'ameno', className = 'site-foo
     let arriving = opening && !reduced
     let startedAt = 0
     let ring = { x: 0, y: 0, t: -1 }
+    let tone = readInk(root)
     let dots = new Float32Array(0) // x, y, vx, vy, casa x, casa y, raio, espera
     let inked = new Float32Array(0)
 
@@ -255,7 +260,7 @@ export default function HalftoneWordmark({ word = 'ameno', className = 'site-foo
         inked[at + 2] = dots[j + 6] * (arriving ? 1 - heat * 0.45 : 1)
         inked[at + 3] = heat
       }
-      brush?.(inked, stageWidth, stageHeight, dpr)
+      brush?.(inked, stageWidth, stageHeight, dpr, tone)
       if (arriving && elapsed > 3200) arriving = false
       return moving || age < 900
     }
@@ -311,6 +316,8 @@ export default function HalftoneWordmark({ word = 'ameno', className = 'site-foo
     })
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
+      // O rodapé é o mesmo em todas as páginas: a cor é lida de novo cada vez que o nome entra na tela.
+      if (visible) tone = readInk(root)
       if (ready && visible && !dots.length) layout()
       wake()
     }, { rootMargin: '200px' })

@@ -6,14 +6,25 @@ import { sceneSizes } from '@/lib/cover-sizes'
 import type { Front } from '@/lib/fronts'
 import styles from './Fronts.module.css'
 
-type Props = { front: Front; heading: 'h1' | 'h2'; href: string; arrow: '↓' | '→'; children: ReactNode }
+type Props = {
+  front: Front
+  heading: 'h1' | 'h2'
+  href: string
+  arrow: '↓' | '→'
+  /** Etiqueta acima do nome, como "A seguir". */
+  kicker?: string
+  /** Mostra o botão de pedir projeto. */
+  contact?: boolean
+  children: ReactNode
+}
 
-/* Texto à esquerda, cena à direita. O fim de uma frente e a abertura da próxima usam esta mesma
-   composição, para a troca de página não aparecer. */
-export function Chapter({ front, heading: Heading, href, arrow, children }: Props) {
+/* Texto à esquerda, cena à direita. A abertura de uma frente e o convite para ela, no fim da frente
+   anterior, usam esta mesma composição. */
+export function Chapter({ front, heading: Heading, href, arrow, kicker, contact = true, children }: Props) {
   return (
     <>
       <div className={styles.copy}>
+        {kicker && <p className={`kicker ${styles.kicker}`}>{kicker}</p>}
         <Heading>{front.name}</Heading>
         <p className={`font-editorial ${styles.line}`}>{front.line}</p>
         <p>{front.text}</p>
@@ -21,9 +32,11 @@ export function Chapter({ front, heading: Heading, href, arrow, children }: Prop
           <Link href={href} className="ameno-button ameno-button--primary">
             {front.action} <span aria-hidden="true">{arrow}</span>
           </Link>
-          <a href={projectWhatsappUrl({ type: front.brief })} target="_blank" rel="noopener noreferrer" className="ameno-button ameno-button--secondary" data-whatsapp-area>
-            Solicitar projeto <span aria-hidden="true">↗</span>
-          </a>
+          {contact && (
+            <a href={projectWhatsappUrl({ type: front.brief })} target="_blank" rel="noopener noreferrer" className="ameno-button ameno-button--secondary" data-contact>
+              Solicitar projeto <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       </div>
       <div className={styles.scene}>{children}</div>

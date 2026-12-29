@@ -5,26 +5,25 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { usePageBrief } from '@/components/shared/PageBriefs'
 import { projectWhatsappUrl } from '@/lib/contact'
-import { FRONTS, frontHref } from '@/lib/fronts'
+import { ALSO, DOORS, frontHref } from '@/lib/fronts'
 
-// Em janelas estreitas as frentes dão lugar a um link só, "Projetos" (ver .nav-link em globals.css).
-const NAV_ITEMS = [
-  ...FRONTS.map((front) => ({ href: frontHref(front.id), label: front.name, kind: 'front' })),
-  { href: '/portfolio', label: 'Projetos', kind: 'all' },
-  { href: '/sobre', label: 'Sobre', kind: 'page' },
-]
+const toItem = ({ id, name }: (typeof DOORS)[number]) => ({ href: frontHref(id), label: name })
+const PAGES = [{ href: '/portfolio', label: 'Projetos' }, { href: '/sobre', label: 'Sobre' }]
+/* Na barra, as três frentes principais. No menu do celular há espaço para todas. */
+const MENU_ITEMS = [...DOORS.map(toItem), ...ALSO.map(toItem), ...PAGES]
+const BAR_ITEMS = MENU_ITEMS
 
 const MOBILE_MENU_QUERY = '(max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px)'
 const FOCUSABLE_ELEMENTS = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
+const isCurrent = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`)
+
+/* O menu não some ao rolar: quem chega sempre vê onde está, para onde pode ir e como chamar no WhatsApp. */
 export default function Navbar() {
-  const [hidden, setHidden] = useState(false)
-  const [atTop, setAtTop] = useState(true)
   const [openPathname, setOpenPathname] = useState<string | null>(null)
   const navigationRef = useRef<HTMLDivElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
-  const lastY = useRef(0)
   const pathname = usePathname()
   const whatsapp = projectWhatsappUrl(usePageBrief())
   const menuOpen = openPathname === pathname
@@ -33,35 +32,6 @@ export default function Navbar() {
   if (openPathname !== null && openPathname !== pathname) {
     setOpenPathname(null)
   }
-
-  useEffect(() => {
-    const onScroll = () => {
-      const currentY = window.scrollY
-      const diff = currentY - lastY.current
-      setAtTop(currentY <= 80)
-
-      if (currentY <= 80) {
-        setHidden(false)
-        lastY.current = currentY
-      } else if (diff > 8) {
-        setHidden(true)
-        lastY.current = currentY
-      } else if (diff < -8) {
-        setHidden(false)
-        lastY.current = currentY
-      }
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    document.documentElement.dataset.navHidden = hidden && !menuOpen ? 'true' : 'false'
-    return () => {
-      delete document.documentElement.dataset.navHidden
-    }
-  }, [hidden, menuOpen])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -125,73 +95,55 @@ export default function Navbar() {
   return (
     <div
       ref={navigationRef}
+      className="site-header"
       role={menuOpen ? 'dialog' : undefined}
       aria-modal={menuOpen ? true : undefined}
       aria-label={menuOpen ? 'Menu de navegação' : undefined}
       data-lenis-prevent={menuOpen ? '' : undefined}
     >
-      <nav
-        aria-label="Navegação principal"
-        onFocusCapture={() => setHidden(false)}
-        data-clear={pathname === '/' && atTop && !menuOpen}
-        className={`site-navbar will-change-transform ${
-          hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'
-        }`}
-      >
-        <Link href="/" className="block" aria-label="ameno.studio" onClick={() => setOpenPathname(null)}>
-          <Image
-            src="/brand/logo.svg"
-            alt="ameno"
-            width={112}
-            height={36}
-            className="invert h-auto w-28"
-            priority
-          />
+      <nav aria-label="Navegação principal" className="site-navbar">
+        <Link href="/" className="site-logo" aria-label="ameno.studio, página inicial" onClick={() => setOpenPathname(null)}>
+          <Image src="/brand/logo.svg" alt="ameno" width={112} height={36} loading="eager" />
         </Link>
 
         <div className="site-nav-links">
-          {NAV_ITEMS.map(({ href, label, kind }) => {
-            const active = pathname === href || pathname.startsWith(`${href}/`)
+          {BAR_ITEMS.map(({ href, label }) => {
+            const active = isCurrent(pathname, href)
             return (
-              <Link
-                key={href}
-                href={href}
-                data-kind={kind}
-                aria-current={active ? 'page' : undefined}
-                className={`nav-link${active ? ' is-active' : ''}`}
-              >
+              <Link key={href} href={href} aria-current={active ? 'page' : undefined} className={`nav-link${active ? ' is-active' : ''}`}>
                 {label}
               </Link>
             )
           })}
-          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="nav-cta">
-            Solicitar projeto
-          </a>
         </div>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          className="site-menu-toggle"
-          aria-expanded={menuOpen}
-          aria-controls="site-mobile-menu"
-          onClick={() => setOpenPathname((open) => open === pathname ? null : pathname)}
-        >
-          <span>{menuOpen ? 'Fechar' : 'Menu'}</span>
-          <i aria-hidden="true" />
-        </button>
+        <div className="site-nav-side">
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="nav-cta" aria-label="Chamar no WhatsApp (abre em nova aba)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 20l1.3-4A8.2 8.2 0 1 1 8.3 19z" />
+              <path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1-1.6-2-1.1-.9.8a5 5 0 0 1-2-2l.8-.9-1.1-2z" />
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="site-menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="site-mobile-menu"
+            onClick={() => setOpenPathname((open) => open === pathname ? null : pathname)}
+          >
+            <span>{menuOpen ? 'Fechar' : 'Menu'}</span>
+            <i aria-hidden="true" />
+          </button>
+        </div>
       </nav>
 
       {menuOpen ? (
         <div ref={menuRef} id="site-mobile-menu" className="site-mobile-menu">
           <div className="site-mobile-menu-links">
-            {NAV_ITEMS.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined}
-                onClick={() => setOpenPathname(null)}
-              >
+            {MENU_ITEMS.map(({ href, label }) => (
+              <Link key={href} href={href} aria-current={isCurrent(pathname, href) ? 'page' : undefined} onClick={() => setOpenPathname(null)}>
                 <strong>{label}</strong>
                 <em aria-hidden="true">→</em>
               </Link>

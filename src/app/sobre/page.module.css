@@ -1,29 +1,28 @@
-.page { background: var(--black); color: var(--off-white); }
-
 /* A mesma divisão das frentes: texto à esquerda, imagem de alto a baixo à direita. */
-.opening { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.copy { display: flex; flex-direction: column; justify-content: center; padding: 6rem clamp(1.5rem, 3vw, 3rem) 3rem var(--gutter); }
-.copy h1 { margin: 0 0 1.5rem; color: var(--white); font-size: clamp(2.75rem, 5.2vw, 6.25rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.96; }
+.opening { display: grid; min-height: calc(100svh - var(--nav)); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.copy { display: flex; flex-direction: column; justify-content: center; padding: 2.5rem clamp(1.5rem, 3vw, 3rem) 3rem var(--gutter); }
+.copy h1 { margin: 0 0 1.5rem; color: var(--strong); font-size: clamp(2.75rem, 5.2vw, 6.25rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.96; }
 .copy h1 em { display: block; margin-top: 0.2em; color: var(--red); font-size: 0.72em; font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; }
 .copy p { max-width: 28rem; margin: 1rem 0 0; font-size: clamp(1.125rem, 1.4vw, 1.375rem); line-height: 1.5; }
-.portrait { position: relative; background: #000; }
+/* O retrato tem fundo preto: fica como uma foto escura sobre o papel. */
+.portrait { position: relative; background: var(--black); }
 .portrait img { object-fit: cover; object-position: 50% 22%; }
-.portrait::after { position: absolute; inset: 0; background: linear-gradient(to right, var(--black), transparent 22%); content: ''; }
 
-.page h2 { margin: 0; color: var(--white); font-size: clamp(2.25rem, 4vw, 4.25rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+.page h2 { margin: 0; color: var(--strong); font-size: clamp(2.25rem, 4vw, 4.25rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
 .same { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 2.4vw, 2.5rem); align-items: end; padding: clamp(4.5rem, 8vw, 8.5rem) var(--gutter); }
 .same > div { align-self: center; padding-right: clamp(0rem, 2vw, 2rem); }
 .same p { max-width: 28rem; margin: 1.75rem 0 0; font-size: 1.125rem; line-height: 1.6; }
 .same figure { margin: 0; }
-.photo { position: relative; aspect-ratio: 9 / 16; max-height: 82svh; width: 100%; overflow: hidden; background: #141414; }
+.photo { position: relative; aspect-ratio: 9 / 16; max-height: 82svh; width: 100%; overflow: hidden; background: var(--well); }
 .photo img { object-fit: cover; }
-.same figcaption { margin-top: 0.9rem; font-size: 1.0625rem; line-height: 1.4; }
+.same figcaption { margin-top: 0.9rem; color: var(--soft); font-size: 1.0625rem; line-height: 1.4; }
 
 .work { padding: 0 var(--gutter) clamp(4.5rem, 8vw, 8.5rem); }
 .work ul { margin: clamp(2rem, 4vw, 4rem) 0 0; padding: 0; list-style: none; }
-.work li { border-top: 1px solid rgba(232, 232, 224, 0.28); }
+.work li { border-top: 1px solid var(--line); }
+.work li:last-child { border-bottom: 1px solid var(--line); }
 .work a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 0.5rem 2rem; align-items: baseline; padding: clamp(1.25rem, 2.2vw, 2rem) 0; }
-.work strong { color: var(--white); font-size: clamp(1.75rem, 3.2vw, 3.25rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1); }
+.work strong { color: var(--strong); font-size: clamp(1.75rem, 3.2vw, 3.25rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1); }
 .work span { max-width: 32rem; font-size: 1.125rem; line-height: 1.5; }
 .work i { color: var(--red); font-size: 1.5rem; font-style: normal; }
 
@@ -33,8 +32,7 @@
 @media (max-width: 900px) {
   .opening { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .portrait { order: -1; min-height: 20rem; }
-  .portrait::after { background: linear-gradient(to top, var(--black), transparent 30%); }
-  .copy { padding: 1.5rem var(--gutter) 5.5rem; }
+  .copy { padding: 1.5rem var(--gutter) 3rem; }
   .copy h1 { margin-bottom: 0.75rem; font-size: clamp(2.5rem, 11.5vw, 4.5rem); }
   .same { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .same > div { grid-column: 1 / -1; padding: 0 0 1.5rem; }

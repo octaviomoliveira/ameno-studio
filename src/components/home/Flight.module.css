@@ -1,8 +1,12 @@
-/* Sem movimento (ou com economia de dados) a abertura é uma tela parada e a chegada vem logo abaixo.
-   Com movimento, a tela fica presa enquanto a rolagem pilota o drone. */
-.flight { position: relative; background: var(--black); color: var(--off-white); }
+/* O voo é sempre escuro, como cinema. Sem movimento (ou com economia de dados) a página é uma tela parada
+   e a chegada vem logo abaixo. Com movimento, a tela fica presa enquanto a rolagem pilota o drone. */
+/* --foot: o que fica livre embaixo, para o botão de voltar não cobrir texto.
+   --screen: até onde a tela do voo desce na janela. --top: onde ela começa. */
+.flight { --foot: 5.5rem; --screen: 100svh; --top: 0px; position: relative; background: var(--black); color: var(--off-white); }
+/* Na home não há botão de voltar: o texto desce mais. */
+.flight[data-home] { --foot: clamp(1.5rem, 4.5svh, 2.75rem); }
 .stage { position: relative; min-height: 100svh; overflow: hidden; }
-.still, .film { position: absolute; inset: 0 0 auto; width: 100%; height: 100svh; }
+.still, .film { position: absolute; inset: 0 0 auto; width: 100%; height: calc(var(--screen) - var(--top)); }
 .still { object-fit: cover; }
 /* O filme só aparece com o primeiro quadro pronto; até lá, vale a imagem parada. */
 .film { visibility: hidden; pointer-events: none; }
@@ -16,48 +20,61 @@
   content: '';
   pointer-events: none;
 }
-/* Só uma faixa embaixo: o que faço à esquerda, o convite à direita. O resto da tela é da cabine. */
-.copy { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem 4rem; padding: 6rem var(--gutter) clamp(1.5rem, 4.5svh, 3rem); pointer-events: none; }
-.copy h1 { margin: 0; color: var(--white); font-size: clamp(2.25rem, min(3.9vw, 7svh), 4.5rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
-.copy h1 em { display: block; font-weight: 400; letter-spacing: -0.025em; }
-.copy p { margin: 1rem 0 0; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; }
-.actions { display: flex; flex: none; align-items: center; gap: 1.75rem; pointer-events: auto; white-space: nowrap; }
-.quiet { padding: 0.85rem 0; border-bottom: 1px solid rgba(232, 232, 224, 0.5); padding-bottom: 0.25rem; color: var(--off-white); font-size: 1.0625rem; font-weight: 600; line-height: 1.2; transition: border-color 200ms ease, color 200ms ease; }
-/* A faixa do nome fica sem position: o canvas dos pontos se apoia na abertura inteira. */
-.word { flex: none; aspect-ratio: 6; margin: 0 var(--gutter) clamp(1.25rem, 4svh, 2.5rem); }
-.word canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+/* Só uma faixa embaixo: o nome do voo e como pilotar. O resto da tela é da cabine. */
+.copy { position: relative; z-index: 2; padding: 6rem var(--gutter) var(--foot); pointer-events: none; }
+.copy :global(.kicker) { margin: 0 0 1rem; color: var(--off-white); }
+.copy a { pointer-events: auto; }
+.copy h1 { margin: 0; color: var(--white); font-size: clamp(2.5rem, min(5vw, 9svh), 5rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+.copy h1 em { display: block; font-size: 1.1em; font-weight: 400; letter-spacing: -0.025em; }
+.copy h1 + p { margin: 1.1rem 0 0; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; }
 .cue { display: none; }
 
 .sights { display: none; }
-.skip { position: absolute; top: 5.5rem; right: var(--gutter); z-index: 3; visibility: hidden; min-height: 2.75rem; padding: 0 1.25rem; border: 1px solid rgba(232, 232, 224, 0.5); border-radius: 999px; background: rgba(10, 10, 10, 0.6); color: var(--white); font-size: 1rem; font-weight: 600; opacity: 0; cursor: pointer; transition: opacity 300ms ease, visibility 300ms; }
+.skip { position: absolute; top: calc(var(--nav) - var(--top) + 1rem); right: var(--gutter); z-index: 3; visibility: hidden; min-height: 2.75rem; padding: 0 1.25rem; border: 1px solid rgba(232, 232, 224, 0.5); border-radius: 999px; background: rgba(10, 10, 10, 0.6); color: var(--white); font-size: 1rem; font-weight: 600; opacity: 0; cursor: pointer; transition: opacity 300ms ease, visibility 300ms; }
 .flight[data-crew] .skip { visibility: visible; opacity: 1; }
 
-.landing { padding: 4rem var(--gutter); }
+.landing { padding: 4rem var(--gutter) var(--foot); }
 .landing h2 { margin: 0 0 1.75rem; color: var(--white); font-size: clamp(2.5rem, min(5vw, 9svh), 5rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
-.landing h2 em { font-weight: 400; letter-spacing: -0.025em; white-space: nowrap; }
-.onward { display: block; width: fit-content; margin-top: 1.25rem; padding: 0.5rem 0; font-size: 1.0625rem; }
-.onward span { display: inline-block; color: var(--red); }
+.landing h2 em { font-size: 1.1em; font-weight: 400; letter-spacing: -0.025em; white-space: nowrap; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.copy .actions { margin-top: clamp(1.1rem, 3svh, 1.75rem); }
+/* Recados do projeto, no alto à esquerda, logo abaixo da linha do piloto automático: a assinatura e um texto curto,
+   num cartão escuro para se ler por cima de qualquer quadro. Sem voo, fica só o primeiro recado. */
+.brief { position: absolute; top: calc(var(--nav) - var(--top) + 4rem); left: var(--gutter); z-index: 3; width: min(23rem, calc(100% - 2 * var(--gutter))); padding: 0.85rem 1.1rem 0.95rem; border-left: 2px solid var(--red); background: rgba(10, 10, 10, 0.74); backdrop-filter: blur(10px); pointer-events: none; }
+.brief :global(.kicker) { margin: 0 0 0.45rem; color: #b9b9b1; }
+.brief ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.brief li { grid-area: 1 / 1; color: var(--white); font-size: clamp(1.0625rem, 1.35vw, 1.25rem); font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.brief li:not(:first-child) { display: none; }
+/* Aviso do piloto automático: só aparece enquanto o drone anda sozinho. */
+.auto { position: absolute; top: calc(var(--nav) - var(--top) + 1rem); left: var(--gutter); z-index: 3; display: flex; visibility: hidden; align-items: center; gap: 0.6rem; margin: 0; min-height: 2.25rem; padding: 0 1rem; border-radius: 999px; background: rgba(10, 10, 10, 0.62); color: var(--white); font-size: 0.9375rem; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 400ms ease, visibility 400ms; }
+.auto i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--red); animation: blink 1.6s ease-in-out infinite; }
+.flight[data-auto] .auto { visibility: visible; opacity: 1; }
+@keyframes blink { 50% { opacity: 0.25; } }
 
 @media (prefers-reduced-motion: no-preference) {
   /* 78,5 pontos do voo por tela rolada, com os técnicos no meio. Se o voo mudar de tamanho, a altura muda junto. */
-  .flight:not([data-still]) { height: calc(100svh + 695svh); }
-  .flight:not([data-still]) .stage { position: sticky; top: 0; height: 100svh; }
-  .flight:not([data-still]) .opening { position: absolute; inset: 0; }
+  .flight:not([data-still]) { height: calc(var(--screen) + 695svh); }
+  .flight:not([data-still]) .stage { position: sticky; top: var(--top); height: calc(var(--screen) - var(--top)); min-height: 0; }
+  .flight:not([data-still]) .opening { position: absolute; inset: 0; min-height: 0; }
+  /* No voo, os recados ficam um sobre o outro e o GSAP mostra um por vez. */
+  .flight:not([data-still]) .brief, .flight:not([data-still]) .brief li { visibility: hidden; }
+  .flight:not([data-still]) .brief li:not(:first-child) { display: block; }
   /* Do mesmo tamanho dos quadros do voo (OVERSCAN), para a imagem não pular quando ele começa. */
   .flight:not([data-still]) .still { transform: scale(1.012); }
   .flight:not([data-still]) .landing {
     position: absolute;
     inset: auto 0 0;
     visibility: hidden;
-    padding: 9rem var(--gutter) clamp(2.5rem, 8svh, 5rem);
+    padding-top: 9rem;
     background: linear-gradient(to top, rgba(10, 10, 10, 0.94), rgba(10, 10, 10, 0.72) 52%, transparent);
   }
-  .flight:not([data-still]) .sights { position: absolute; right: var(--gutter); bottom: clamp(2.5rem, 8svh, 5rem); left: var(--gutter); display: block; margin: 0; padding: 0; list-style: none; }
+  .flight:not([data-still]) .sights { position: absolute; right: var(--gutter); bottom: var(--foot); left: var(--gutter); display: block; margin: 0; padding: 0; list-style: none; }
   /* Legenda do voo: traço vermelho e nome grande, direto sobre a imagem. */
   .sights li { position: absolute; bottom: 0; left: 0; visibility: hidden; color: var(--white); font-size: clamp(1.75rem, 3.2vw, 3.25rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; text-shadow: 0 0 1.5rem rgba(10, 10, 10, 0.85), 0 0 0.4rem rgba(10, 10, 10, 0.6); }
   .sights li::before { display: block; width: 4.5rem; height: 2px; margin-bottom: 1rem; background: var(--red); content: ''; }
   .sights li::after { position: absolute; z-index: -1; inset: -8rem -14rem -9rem -14rem; background: radial-gradient(closest-side, rgba(10, 10, 10, 0.88), rgba(10, 10, 10, 0.7) 50%, transparent); content: ''; }
-  .flight:not([data-still]) .cue { position: absolute; top: 5.5rem; right: var(--gutter); z-index: 2; display: grid; justify-items: end; gap: 0.75rem; margin: 0; color: var(--white); font-size: 1.0625rem; font-weight: 600; text-shadow: 0 0 1.25rem rgba(10, 10, 10, 0.9), 0 0 0.35rem rgba(10, 10, 10, 0.7); }
+  /* O convite para rolar: no canto de baixo, com a linha vermelha caindo. */
+  .flight:not([data-still]) .cue { position: absolute; right: var(--gutter); bottom: var(--foot); z-index: 2; display: grid; justify-items: end; gap: 0.75rem; margin: 0; color: var(--white); font-size: 1.0625rem; font-weight: 600; text-shadow: 0 0 1.25rem rgba(10, 10, 10, 0.9), 0 0 0.35rem rgba(10, 10, 10, 0.7); }
   .cue::after { width: 2px; height: clamp(3rem, 9svh, 5.5rem); background: var(--red); animation: fall 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; content: ''; }
 }
 @keyframes fall {
@@ -67,38 +84,32 @@
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
 
-/* Celular deitado: sem altura para o nome gigante. */
+/* Celular deitado: pouca altura, letra menor. */
 @media (max-height: 30rem) {
-  .word { display: none; }
   .copy { padding-top: 4.5rem; }
   .copy h1 { font-size: clamp(1.75rem, 10svh, 2.5rem); }
-  .copy p { margin-top: 0.75rem; }
+  .copy h1 + p { margin-top: 0.75rem; }
 }
 
-@media (hover: hover) {
-  .quiet:hover { border-color: var(--red); color: var(--white); }
-  .onward:hover { color: var(--white); }
-  .onward:hover span { transform: translateY(0.2rem); }
+/* No celular, o voltar é uma barra no pé da tela: tudo sobe o tamanho dela. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
+  .flight { --foot: calc(var(--bar, 3.5rem) + 1.25rem); }
 }
-
 @media (max-aspect-ratio: 7/10) {
   .opening::before { background: linear-gradient(to top, var(--black) 8%, rgba(10, 10, 10, 0.88) 34%, rgba(10, 10, 10, 0.35) 54%, transparent 68%); }
-  .copy { flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 5rem var(--gutter) 1.75rem; }
-  .copy h1 { font-size: clamp(1.875rem, min(9vw, 6svh), 4.5rem); }
-  .copy h1 em { font-size: 1.12em; }
-  .copy p { margin-top: 0.9rem; }
-  .word { margin-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
-  .landing :global(.ameno-button) { width: min(100%, 26rem); text-wrap: balance; }
-}
-@media (max-width: 24rem) {
-  .actions { gap: 1.1rem; }
-  .actions :global(.ameno-button) { gap: 0.5rem; padding-inline: 1.1rem; font-size: 1rem; }
-  .quiet { font-size: 1rem; }
+  .copy { padding-top: 5rem; }
+  .copy h1 { font-size: clamp(2.125rem, min(10vw, 6.5svh), 4.5rem); }
+  .copy h1 + p { margin-top: 0.9rem; }
+  .landing :global(.ameno-button) { width: min(100%, 26rem); }
+  /* Em pé, o texto ocupa a largura toda: o convite para rolar sobe para o alto. */
+  .flight:not([data-still]) .cue { top: calc(var(--nav) + 1rem); bottom: auto; }
 }
 @media (max-aspect-ratio: 7/10) and (prefers-reduced-motion: no-preference) {
-  .flight:not([data-still]) { height: calc(100svh + 547svh); }
+  .flight:not([data-still]) { height: calc(var(--screen) + 547svh); }
 }
-/* No computador, o convite para voar fica entre o título e os botões, logo acima do "ameno". */
-@media (min-width: 1200px) and (min-aspect-ratio: 11/10) and (prefers-reduced-motion: no-preference) {
-  .flight:not([data-still]) .cue { top: auto; right: auto; bottom: calc((100vw - 2 * var(--gutter)) / 6 + 4.75rem); left: 57.5%; justify-items: center; transform: translateX(-50%); }
+
+/* Home no computador: a tela do voo começa abaixo do menu, vai de lado a lado e é mais baixa que a janela.
+   Na sobra de baixo já aparece o começo de "O que eu faço?" (Story.module.css usa a mesma medida, --peek). */
+@media (prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 34rem) {
+  .flight[data-home]:not([data-still]) { --top: var(--nav); --screen: calc(100svh - var(--peek)); }
 }

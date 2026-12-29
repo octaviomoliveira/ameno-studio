@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 
 export default function PortfolioPage() {
   return (
-    <div className={styles.page}>
+    <div>
       <OldAddresses />
       <div className={styles.all}>
         <h1>Projetos</h1>

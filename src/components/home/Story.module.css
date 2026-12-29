@@ -1,6 +1,5 @@
 /* Em telas muito baixas os capítulos viram uma lista comum, sem a imagem ao lado. */
 .story { position: relative; --travel: 0svh; background: var(--black); color: var(--off-white); }
-.stop { position: absolute; top: calc(var(--travel) * var(--at)); width: 1px; height: 1px; pointer-events: none; }
 .stage { padding: 4rem var(--gutter); }
 .copy h2 { margin: 0; color: var(--white); font-size: clamp(2.5rem, min(4.6vw, 8.4svh), 4.75rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
 .media { display: none; }
@@ -23,9 +22,9 @@
 .enter span { transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
 
 @media (min-height: 30.01rem) {
-  .story { --travel: 640svh; height: calc(100svh + var(--travel)); }
-  .stage { position: sticky; top: 0; display: grid; height: 100svh; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); overflow: hidden; padding: 0; }
-  .copy { display: flex; flex-direction: column; justify-content: center; padding: 4.5rem clamp(1.5rem, 3vw, 3rem) 1.5rem var(--gutter); }
+  .story { --travel: 640svh; height: calc(100svh - var(--nav) + var(--travel)); }
+  .stage { position: sticky; top: var(--nav); display: grid; height: calc(100svh - var(--nav)); grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); overflow: hidden; padding: 0; }
+  .copy { display: flex; flex-direction: column; justify-content: center; padding: 1.5rem clamp(1.5rem, 3vw, 3rem) 1.5rem var(--gutter); }
   .fold { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease, visibility 0s 620ms; }
   .fold > div { min-height: 0; overflow: hidden; }
   li[data-active='true'] .fold { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition-delay: 0s, 160ms, 0s; }
@@ -37,6 +36,13 @@
   .shot[data-whole='true'] { background: var(--off-white); }
   .shot[data-whole='true'] img { object-fit: contain; padding: clamp(1rem, 5svh, 3.5rem); mix-blend-mode: multiply; }
   .wipe { position: absolute; inset: -1px 0 0; border-top: 2px solid var(--red); visibility: hidden; }
+}
+
+/* Home no computador: enquanto o voo segura a tela, o começo desta seção fica à vista embaixo dele, colado no pé
+   da janela. Quando o voo acaba, ela sobe junto com a página. O título fica no alto para caber na sobra (--peek). */
+@media (prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 34rem) {
+  :global([data-home]:not([data-still])) ~ .story { position: sticky; bottom: calc(var(--peek) - (100svh - var(--nav) + var(--travel))); z-index: 1; }
+  :global([data-home]:not([data-still])) ~ .story .copy { justify-content: flex-start; padding-top: clamp(1.75rem, 4.2svh, 3rem); }
 }
 
 @media (min-height: 30.01rem) and (max-width: 900px) {

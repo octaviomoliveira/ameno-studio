@@ -10,7 +10,7 @@ export default function Invite({ front }: { front: Front }) {
       <div>
         <h2 id="convite-title">{front.invite}</h2>
         <p>Atendimento em Recife e online.</p>
-        <a href={projectWhatsappUrl({ type: front.brief })} target="_blank" rel="noopener noreferrer" className="ameno-button ameno-button--primary" data-whatsapp-area>
+        <a href={projectWhatsappUrl({ type: front.brief })} target="_blank" rel="noopener noreferrer" className="ameno-button ameno-button--primary">
           Conversar no WhatsApp <span aria-hidden="true">↗</span>
         </a>
       </div>

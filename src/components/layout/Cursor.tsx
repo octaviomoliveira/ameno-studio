@@ -1,6 +1,11 @@
 'use client'
 import { useEffect, useRef } from 'react'
 
+/** O que se clica: em cima disto a mira ganha um anel. */
+const CLICKABLE = 'a, button, label, input, select, textarea, summary, [role="button"]'
+
+/* Mira de desenho técnico no lugar da seta. Ela inverte a cor do que está embaixo, então aparece
+   tanto no papel quanto no preto. Só existe com mouse; no celular e com movimento reduzido não aparece. */
 export default function Cursor() {
   const cursorRef = useRef<HTMLDivElement>(null)
   const coordsRef = useRef<HTMLSpanElement>(null)
@@ -48,32 +53,31 @@ export default function Cursor() {
         rafId = requestAnimationFrame(render)
       }
     }
+    const onOver = (e: MouseEvent) => {
+      cursor.dataset.over = String(e.target instanceof Element && e.target.closest(CLICKABLE) !== null)
+    }
+    // Fora da janela a mira some, para não ficar parada na borda.
+    const onLeave = () => {
+      isVisible = false
+      cursor.classList.remove('is-visible')
+    }
 
     window.addEventListener('mousemove', onMove, { passive: true })
+    document.addEventListener('mouseover', onOver, { passive: true })
+    document.documentElement.addEventListener('mouseleave', onLeave)
     return () => {
       window.removeEventListener('mousemove', onMove)
+      document.removeEventListener('mouseover', onOver)
+      document.documentElement.removeEventListener('mouseleave', onLeave)
       if (rafId) cancelAnimationFrame(rafId)
     }
   }, [])
 
   return (
-    <div ref={cursorRef} aria-hidden="true" className="cursor fixed top-0 left-0 pointer-events-none z-[9999]"
-      style={{ mixBlendMode: 'difference' }}>
-      {/* Crosshair */}
-      <div className="absolute -translate-x-1/2 -translate-y-1/2">
-        <div className="relative w-0 h-0">
-          <div className="absolute w-px h-4 bg-white left-0 -top-2" />
-          <div className="absolute h-px w-4 bg-white -left-2 top-0" />
-        </div>
-      </div>
-      {/* Coordenadas */}
-      <span
-        ref={coordsRef}
-        className="absolute top-4 left-3 text-[9px] tracking-widest off-white font-mono whitespace-nowrap"
-        style={{ color: '#e8e8e0', mixBlendMode: 'normal' }}
-      >
-        0000 · 0000
-      </span>
+    <div ref={cursorRef} aria-hidden="true" className="cursor">
+      <i className="cursor-mark" />
+      <i className="cursor-ring" />
+      <span ref={coordsRef} className="cursor-coords">0000 · 0000</span>
     </div>
   )
 }

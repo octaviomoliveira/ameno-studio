@@ -18,7 +18,7 @@ test('a planta tem as 8 imagens, o PDF e a capa do link', () => {
   }
 })
 
-test('a planta chama o WhatsApp por link direto, com a mesma mensagem no botão flutuante', () => {
+test('a planta chama o WhatsApp por link direto, com a mesma mensagem no botão do menu', () => {
   const url = new URL(projectWhatsappUrl(PLANTA_BRIEF))
   assert.equal(url.host, 'wa.me')
   assert.equal(

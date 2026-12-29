@@ -1,38 +1,52 @@
 .photo { object-fit: cover; user-select: none; }
 
-/* Seções */
-.section { padding: clamp(4.5rem, 8vw, 8.5rem) var(--gutter); background: var(--black); color: var(--off-white); }
-.section > * { max-width: 1440px; margin-inline: auto; }
-.heading { margin-top: 0; margin-bottom: 0; color: var(--white); font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
-.heading em { display: block; color: var(--red); font-weight: 400; letter-spacing: -0.025em; }
+/* Seções da home: um fio no alto, o título à esquerda e uma etiqueta à direita. */
+.section { padding: clamp(4.5rem, 8vw, 7.5rem) var(--gutter) 0; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; border-top: 1px solid var(--line); padding-top: 1.4rem; }
+.heading { margin: 0; color: var(--strong); font-size: clamp(2.25rem, 3.6vw, 3.25rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
 
 /* Antes e projeto */
-.compare { position: relative; aspect-ratio: 4 / 5; max-height: 84svh; overflow: hidden; background: #141414; }
+.compare { position: relative; aspect-ratio: 4 / 5; max-height: 84svh; overflow: hidden; background: var(--well); }
 .before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-.tag { position: absolute; top: 1rem; padding: 0.4rem 0.65rem; background: rgba(10, 10, 10, 0.82); font-size: 0.875rem; line-height: 1.2; pointer-events: none; }
+.tag { position: absolute; top: 1rem; padding: 0.4rem 0.65rem; background: rgba(10, 10, 10, 0.82); color: var(--off-white); font-size: 0.875rem; line-height: 1.2; pointer-events: none; }
 .tagBefore { left: 1rem; }
 .tagAfter { right: 1rem; }
 .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: var(--off-white); transform: translateX(-1px); pointer-events: none; }
 .handle span { position: absolute; top: 50%; left: 50%; display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: 50%; background: var(--red); color: var(--black); font-size: 1.25rem; transform: translate(-50%, -50%); }
 .range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; touch-action: pan-y; }
-.compare:has(.range:focus-visible) { outline: 2px solid var(--off-white); outline-offset: 4px; }
+.compare:has(.range:focus-visible) { outline: 2px solid var(--red); outline-offset: 4px; }
 
 /* Como funciona */
-.steps { --gap: clamp(1rem, 2vw, 2rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(2rem, 4vw, 4rem); padding: 0; list-style: none; }
-.stepMedia { position: relative; overflow: hidden; aspect-ratio: 4 / 5; max-height: 68svh; width: 100%; background: #141414; }
-.stepMedia::after { position: absolute; inset: 0; background: var(--black); opacity: calc((1 - var(--fill, 1)) * 0.7); content: ''; }
-.stepCopy { position: relative; margin-top: 1.5rem; padding-top: 1.25rem; }
-.stepCopy::before, .stepCopy::after { position: absolute; top: 0; right: calc(var(--gap) * -1); left: 0; height: 1px; background: rgba(232, 232, 224, 0.28); content: ''; }
-.stepCopy::after { background: var(--red); transform: scaleX(var(--fill, 1)); transform-origin: left; }
+.steps { --gap: clamp(0.75rem, 1.4vw, 1.25rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; padding: 0; list-style: none; }
+.stepMedia { position: relative; overflow: hidden; aspect-ratio: 4 / 5; max-height: 68svh; width: 100%; background: var(--well); }
+/* A foto chega clara como o papel e ganha cor quando a linha vermelha passa por ela. */
+.stepMedia::after { position: absolute; inset: 0; background: var(--paper); opacity: calc((1 - var(--fill, 1)) * 0.5); content: ''; }
+.stepCopy { position: relative; margin-top: 1.25rem; padding-top: 1.1rem; }
+.stepCopy::before, .stepCopy::after { position: absolute; top: 0; right: calc(var(--gap) * -1); left: 0; height: 1px; background: var(--line); content: ''; }
+.stepCopy::after { height: 2px; background: var(--red); transform: scaleX(var(--fill, 1)); transform-origin: left; }
 .steps li:last-child .stepCopy::before, .steps li:last-child .stepCopy::after { right: 0; }
-.steps h3 { margin: 0 0 0.5rem; color: var(--white); font-size: clamp(1.375rem, 2vw, 1.875rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+.steps h3 { margin: 0 0 0.45rem; color: var(--strong); font-size: clamp(1.375rem, 1.9vw, 1.75rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
 .steps h3 span { margin-right: 0.35em; color: var(--red); }
-.steps p { max-width: 24rem; margin: 0; font-size: 1.0625rem; line-height: 1.5; }
+.steps p { max-width: 24rem; margin: 0; color: var(--soft); font-size: 1.0625rem; line-height: 1.5; }
 
+/* Quem faz: o retrato escuro sobre o papel e duas frases. */
+.about { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); align-items: end; gap: 2rem clamp(2rem, 5vw, 5rem); padding: clamp(4.5rem, 8vw, 7.5rem) var(--gutter); }
+.portrait { position: relative; aspect-ratio: 4 / 5; max-height: 76svh; width: 100%; max-width: 30rem; overflow: hidden; background: var(--black); }
+.portrait img { object-fit: cover; object-position: 50% 22%; }
+.about h2 { margin: 0; color: var(--strong); font-size: clamp(2.5rem, 4.3vw, 4.25rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+.about h2 em { display: block; margin-top: 0.1em; color: var(--red); font-size: 1.1em; letter-spacing: -0.025em; }
+.about p { max-width: 30rem; margin: 1.1rem 0 0; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); line-height: 1.5; }
+.about h2 + p { margin-top: 1.75rem; }
+.about :global(.ameno-button) { margin-top: 1.75rem; }
+
+@media (max-width: 767px) {
+  .about { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .portrait { max-width: none; max-height: 60svh; }
+}
 @media (max-width: 640px) {
-  .steps { grid-template-columns: minmax(0, 1fr); }
-  .steps { gap: 1.75rem; }
-  .steps li { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 1.25rem; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .steps li { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 1.1rem; }
   .stepCopy { margin-top: 0; }
   .stepCopy::before, .stepCopy::after, .steps li:last-child .stepCopy::before, .steps li:last-child .stepCopy::after { right: 0; }
+  .head :global(.kicker) { display: none; }
 }

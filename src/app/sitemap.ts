@@ -16,7 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/portfolio'),
     ...FRONTS.map(({ id, shots }) => page(frontHref(id), [shots[1].src])),
     ...PROJECTS.map((project) => page(projectHref(project), [...new Set([project.cover, ...project.images.map(({ src }) => src)])])),
-    page('/cabine'),
     page('/sala-360'),
     page('/sobre', ['/about/octavio-oliveira.webp']),
     page('/privacidade'),

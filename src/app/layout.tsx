@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Space_Grotesk, IBM_Plex_Mono, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/layout/Navbar'
@@ -6,7 +6,6 @@ import Footer from '@/components/layout/Footer'
 import Cursor from '@/components/layout/Cursor'
 import LenisProvider from '@/components/layout/LenisProvider'
 import { PageBriefs } from '@/components/shared/PageBriefs'
-import WhatsAppFloat from '@/components/shared/WhatsAppFloat'
 import SiteIntro from '@/components/intro/SiteIntro'
 import SiteAnalytics from '@/components/analytics/SiteAnalytics'
 import { PLANTA_BRIEF } from '@/lib/contact'
@@ -51,6 +50,9 @@ export const metadata: Metadata = {
   },
 }
 
+/* A barra do navegador no celular acompanha o papel do site. */
+export const viewport: Viewport = { themeColor: '#e8e8e0' }
+
 const PROFILES = ['https://www.instagram.com/arq.octaviooliveira/', 'https://www.linkedin.com/in/octavio-m-oliveira/']
 
 /* Ficha do estúdio para o Google. Os serviços vêm das frentes do site. */
@@ -81,9 +83,10 @@ const structuredData = {
 }
 
 // O assunto da conversa no WhatsApp em cada página: a frente ou o projeto que a pessoa está vendo.
+const briefOf = (project: (typeof PROJECTS)[number]) => ({ type: frontById(project.fronts[0]).brief, seen: project.title })
 const pageBriefs = Object.fromEntries([
   ...FRONTS.map(({ id, brief }) => [frontHref(id), { type: brief }]),
-  ...PROJECTS.map((project) => [projectHref(project), { type: frontById(project.fronts[0]).brief, seen: project.title }]),
+  ...PROJECTS.map((project) => [projectHref(project), briefOf(project)]),
   ['/planta', PLANTA_BRIEF],
 ])
 
@@ -109,9 +112,8 @@ export default function RootLayout({
             <PageBriefs briefs={pageBriefs}>
               <Cursor />
               <Navbar />
-              <main id="main-content" tabIndex={-1}>{children}</main>
+              <main id="main-content" tabIndex={-1} data-page="dark">{children}</main>
               <Footer />
-              <WhatsAppFloat />
             </PageBriefs>
           </LenisProvider>
         </div>

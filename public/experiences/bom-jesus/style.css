@@ -202,3 +202,7 @@ nav button[aria-pressed=true] { background: var(--red); color: var(--black) }
   * { transition: none !important }
   .target-dot { animation: none }
 }
+
+/* Dentro da página do site, ficam só a ajuda e a tela cheia. */
+html.inside :is(#leave, #brand, #talk) { display: none !important }
+html.inside #info { margin-left: auto }

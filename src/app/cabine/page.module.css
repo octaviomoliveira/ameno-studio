@@ -1,0 +1,12 @@
+/* A cabine navegável ocupa a tela abaixo do menu, menos uma faixa: nela a pessoa vê que o projeto continua embaixo. */
+.walk { display: flex; height: calc(100svh - var(--nav)); flex-direction: column; background: var(--black); }
+.walk iframe { display: block; width: 100%; min-height: 0; flex: 1; border: 0; background: #111; }
+.down { display: flex; min-height: 4rem; flex: none; align-items: center; justify-content: flex-end; gap: 1.75rem; border-top: 1px solid var(--line); padding: 0.5rem var(--gutter); color: var(--soft); font-size: 1rem; }
+.down strong { color: var(--strong); font-weight: 600; white-space: nowrap; }
+.down i { display: inline-block; margin-left: 0.35rem; color: var(--red); font-style: normal; }
+@media (hover: hover) { .down:hover i { transform: translateY(0.2rem); } }
+@media (max-width: 700px) { .down span { display: none; } .down { justify-content: center; } }
+/* No celular, o voltar é uma barra no pé da tela: a faixa do convite fica acima dela. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
+  .walk { padding-bottom: var(--bar, 3.5rem); }
+}

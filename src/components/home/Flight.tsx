@@ -1,14 +1,12 @@
 'use client'
 
-import Link from 'next/link'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import HalftoneWordmark from '@/components/layout/HalftoneWordmark'
-import { WHATSAPP_URL } from '@/lib/contact'
 import { createCoast, FEEL } from './coast'
 import type { Format } from './filmFile'
 import { BLURS, createFilm, CREW, FIRST_STOP, LAST_FRAME } from './flightFilm'
+import { CREDIT, NOTES, SIGHTS } from './sights'
 import styles from './Flight.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -18,29 +16,42 @@ const UPRIGHT = '(max-aspect-ratio: 7/10)'
 /* O convite final começa a aparecer quando falta isto para a última câmera. */
 const INVITE = 30
 
-/* O que o drone está mostrando, em quadros do voo. */
-const SIGHTS = [
-  { label: 'Espelho bronze inclinado', from: 62, to: 88 },
-  { label: 'Quadros de capacetes', from: 100, to: 126 },
-  { label: 'Bancada em mármore', from: 134, to: 154 },
-  { label: 'Painel multimídia', from: 160, to: 184 },
-]
+/* No computador, a tela do voo da home é mais baixa e o começo de "O que eu faço?" aparece embaixo (Flight.module.css). */
+const LOW = '(min-width: 901px) and (min-height: 34rem)'
+
+/* Piloto automático: depois da chegada, sem ninguém rolar por WAIT segundos, o drone segue sozinho a CRUISE pontos do voo por segundo (o render anda a 12). */
+const WAIT = 2.5
+/* Depois que a pessoa mexeu, ele espera mais para voltar. */
+const RESUME = 6
+const CRUISE = 13
+
+type Props = {
+  /** O título e o texto por cima da primeira tela do voo. */
+  children: ReactNode
+  /** O id do título, para quem lê a página por voz. */
+  labelledBy: string
+  /** Para onde vai o botão do fim do voo: a página do projeto, com a cabine navegável. */
+  project: string
+  /** Abertura da home: tela mais baixa no computador, sem a folga do botão de voltar. */
+  home?: boolean
+}
 
 /*
  * Voo de drone pela cabine: chega sozinho até a primeira parada e depois segue a rolagem até a última câmera.
- * Os técnicos aplicando o PPF fazem parte do mesmo filme, quando a Porsche estaciona.
+ * Os técnicos aplicando o PPF fazem parte do mesmo filme, quando a Porsche estaciona. Abre a home. Se ninguém rola, o piloto automático leva o drone; qualquer toque devolve o comando.
  */
-export default function HomeHero() {
+export default function Flight({ children, labelledBy, project, home = false }: Props) {
   const flightRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const flight = flightRef.current
     const canvas = canvasRef.current
-    if (!flight || !canvas) return
+    const stage = canvas?.parentElement
+    if (!flight || !canvas || !stage) return
 
     const media = gsap.matchMedia()
-    // Sem voo, a abertura vira uma tela parada, com a cabine interativa logo abaixo.
+    // Sem voo, a página vira uma tela parada, com a cabine interativa logo abaixo.
     const stayStill = () => {
       media.revert()
       flight.dataset.still = 'true'
@@ -54,8 +65,8 @@ export default function HomeHero() {
 
     /** Onde a rolagem estava. Girar o celular monta tudo de novo, e sem isto a página voltaria ao topo. */
     let left = FIRST_STOP
-    media.add({ moving: '(prefers-reduced-motion: no-preference)', upright: UPRIGHT, mouse: '(pointer: fine)' }, (context) => {
-      const { moving, upright, mouse } = context.conditions as Record<string, boolean>
+    media.add({ moving: '(prefers-reduced-motion: no-preference)', upright: UPRIGHT, mouse: '(pointer: fine)', low: LOW }, (context) => {
+      const { moving, upright, mouse, low } = context.conditions as Record<string, boolean>
       if (!moving) return
 
       const format: Format = upright ? 'm' : 'd'
@@ -88,6 +99,17 @@ export default function HomeHero() {
           .to(sight, { autoAlpha: 0, y: -14, duration: 6, ease: 'sine.in' }, at(to - 6))
       })
 
+      // Os recados do projeto: a assinatura fica o voo inteiro, o texto troca conforme o drone avança.
+      timeline
+        .fromTo(part('[data-brief]'), { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 6, ease: 'sine.out' }, at(NOTES[0].from))
+        .to(part('[data-brief]'), { autoAlpha: 0, duration: 6, ease: 'sine.in' }, at(NOTES[NOTES.length - 1].to - 6))
+      NOTES.forEach(({ from, to }, index) => {
+        const note = part(`[data-note="${index}"]`)
+        timeline
+          .fromTo(note, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 5, ease: 'sine.out' }, at(from))
+          .to(note, { autoAlpha: 0, y: -8, duration: 5, ease: 'sine.in' }, at(to - 5))
+      })
+
       // A rolagem dá o impulso; o embalo leva o drone e tudo o que anda com ele (coast.ts).
       const coast = createCoast(FEEL[mouse ? 'mouse' : 'touch'], BLURS.map(([from, to]) => [at(from), at(to)] as const))
       let placed = false
@@ -98,7 +120,8 @@ export default function HomeHero() {
         timeline.time(shown = to)
       }
       const trigger = ScrollTrigger.create({
-        trigger: flight, start: 'top top', end: 'bottom bottom',
+        // Com a tela mais baixa, o voo acaba quando o pé da seção encosta no pé da tela do voo, não no da janela.
+        trigger: flight, start: 'top top', end: () => (home && low ? `bottom ${(parseFloat(getComputedStyle(stage).top) || 0) + stage.offsetHeight}px` : 'bottom bottom'),
         onUpdate: ({ progress }) => coast.roll(progress * length),
         // Página que já abre no meio: o drone começa onde a rolagem está.
         onRefresh: ({ progress }) => placed ? coast.roll(progress * length) : settle(progress * length),
@@ -118,6 +141,50 @@ export default function HomeHero() {
         ScrollTrigger.update()
         settle(at(to))
       }
+      let flying = false
+      let here = true
+      /** A chegada terminou: o drone está na primeira parada. */
+      let landed = false
+      // Piloto automático: rola a página no ritmo do render. Roda, dedo, tecla ou barra de rolagem devolvem o comando.
+      let idle = 0
+      let auto = false
+      let done = false
+      let taken = false
+      let last = window.scrollY
+      let page = last
+      const rest = () => {
+        idle = 0
+        if (!auto) return
+        auto = false
+        flight.removeAttribute('data-auto')
+      }
+      const take = () => {
+        taken = true
+        rest()
+      }
+      const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
+      inputs.forEach((name) => window.addEventListener(name, take, { passive: true }))
+      const cruise = (_: number, delta: number) => {
+        const y = window.scrollY
+        // A página andou sem o piloto: alguém pegou a barra de rolagem.
+        if (Math.abs(y - last) > 2) take()
+        last = y
+        // Quem chegou ao fim do voo já viu tudo: o piloto não volta.
+        if (y >= trigger.end - 2) done = true
+        if (!landed || done || fingers > 0 || y < trigger.start) return rest()
+        idle += Math.min(delta, 100) / 1000
+        if (!auto && idle > (taken ? RESUME : WAIT)) {
+          auto = true
+          page = y
+          flight.setAttribute('data-auto', '')
+        }
+        if (!auto) return
+        page = Math.min(trigger.end, page + (CRUISE * Math.min(delta, 100) / 1000 * (trigger.end - trigger.start)) / length)
+        window.scrollTo({ top: page, behavior: 'instant' })
+        last = window.scrollY
+      }
+      gsap.ticker.add(cruise)
+
       const pass = () => jump(CREW.to)
       const skip = flight.querySelector('[data-skip]')
       skip?.addEventListener('click', pass)
@@ -128,15 +195,13 @@ export default function HomeHero() {
       }
       if (back > FIRST_STOP) ScrollTrigger.addEventListener('refresh', resume)
 
-      let flying = false
-      let here = true
       const start = async () => {
         if (!(await film.canFly())) throw new Error('sem placa de vídeo ou sem vídeo quadro a quadro')
         // A chegada começa quando o que falta baixar já não alcança o drone.
         const enough = new Promise<void>((resolve, reject) => { film.load(0, resolve).then(resolve, reject) })
         await Promise.all([enough, film.loadDrifts(0).catch(() => {})])
         await film.warm()
-        gsap.to(pilot, { arrival: FIRST_STOP, duration: 5, ease: 'sine.inOut', onUpdate: fly })
+        gsap.to(pilot, { arrival: FIRST_STOP, duration: 5, ease: 'sine.inOut', onUpdate: fly, onComplete: () => { landed = true } })
         flying = true
         await Promise.all([film.load(1), film.loadDrifts(1).catch(() => {})])
         await film.load(2)
@@ -157,6 +222,9 @@ export default function HomeHero() {
         ScrollTrigger.removeEventListener('refresh', resume)
         skip?.removeEventListener('click', pass)
         gsap.ticker.remove(drift)
+        gsap.ticker.remove(cruise)
+        inputs.forEach((name) => window.removeEventListener(name, take))
+        flight.removeAttribute('data-auto')
         touchEvents.forEach((name) => window.removeEventListener(name, onTouch))
         flight.removeAttribute('data-crew')
         resize.disconnect()
@@ -165,10 +233,10 @@ export default function HomeHero() {
       }
     })
     return () => media.revert()
-  }, [])
+  }, [home])
 
   return (
-    <section ref={flightRef} className={styles.flight} aria-labelledby="home-title">
+    <section ref={flightRef} className={styles.flight} aria-labelledby={labelledBy} data-nav="over" data-home={home || undefined}>
       <div className={styles.stage}>
         <picture>
           {/* Sem movimento não há voo: a primeira tela já é a cabine inteira. */}
@@ -180,21 +248,7 @@ export default function HomeHero() {
         <canvas ref={canvasRef} className={styles.film} aria-hidden="true" />
 
         <div className={styles.opening} data-opening>
-          <div className={styles.copy}>
-            <div>
-              <h1 id="home-title">
-                Arquitetura comercial, <em className="font-editorial">casas e interiores.</em>
-              </h1>
-              <p>Você vê o projeto pronto em 3D antes de começar a obra.</p>
-            </div>
-            <div className={styles.actions} data-whatsapp-area>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ameno-button ameno-button--primary">
-                Solicitar projeto <span aria-hidden="true">↗</span>
-              </a>
-              <Link href="/portfolio" className={styles.quiet}>Ver projetos</Link>
-            </div>
-          </div>
-          <HalftoneWordmark opening className={styles.word} />
+          <div className={styles.copy}>{children}</div>
           <p className={styles.cue} aria-hidden="true">Role para voar</p>
         </div>
 
@@ -202,14 +256,23 @@ export default function HomeHero() {
           {SIGHTS.map(({ label }, index) => <li key={label} data-sight={index}>{label}</li>)}
         </ul>
 
+        <div className={styles.brief} data-brief>
+          <p className="kicker">{CREDIT}</p>
+          <ul>
+            {NOTES.map(({ text }, index) => <li key={text} data-note={index}>{text}</li>)}
+          </ul>
+        </div>
+
         <button type="button" className={styles.skip} data-skip>Pular</button>
+        <p className={styles.auto} aria-hidden="true"><i />Piloto automático · role para assumir</p>
 
         <div className={styles.landing} data-landing>
-          <h2>Agora quem pilota <em className="font-editorial">é você.</em></h2>
-          <a href="/cabine" className="ameno-button ameno-button--primary">
-            Clique aqui para acessar a cabine interativa <span aria-hidden="true">→</span>
-          </a>
-          <a href="#o-que-eu-faco" className={styles.onward}>ou role para ver o que eu faço <span aria-hidden="true">↓</span></a>
+          <h2>Agora entre <em className="font-editorial">na cabine.</em></h2>
+          <div className={styles.actions}>
+            <a href={project} className="ameno-button ameno-button--primary">
+              Entrar na cabine e ver o projeto <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

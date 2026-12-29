@@ -1,0 +1,62 @@
+.index { padding-top: clamp(4.5rem, 8vw, 7.5rem); }
+
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 2rem; margin: 0 var(--gutter); border-top: 1px solid var(--line); padding: 1.4rem 0 1.9rem; }
+.head h2 { margin: 0; color: var(--strong); font-size: clamp(2.25rem, 3.6vw, 3.25rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filters :is(button, a) { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.4rem; border: 1px solid var(--line); border-radius: 999px; padding: 0 1.05rem; background: none; color: var(--ink); cursor: pointer; font-size: 1rem; font-weight: 500; white-space: nowrap; transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
+.filters button[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.filters a span { color: var(--red); }
+
+.list { position: relative; }
+.rows { margin: 0; border-top: 1px solid var(--line); padding: 0; list-style: none; }
+.rows a { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 4rem 2.5rem; align-items: center; gap: 1.25rem; border-bottom: 1px solid var(--line); padding: 1.1rem var(--gutter); transition: background-color 160ms ease, color 160ms ease; }
+.rows strong { color: var(--strong); font-size: clamp(1.5rem, 2.6vw, 2.375rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; }
+.work { color: var(--soft); font-size: 1.0625rem; line-height: 1.35; }
+.year { color: var(--ink); }
+.rows i { display: grid; width: 2.5rem; height: 2.5rem; border: 1px solid var(--ink); border-radius: 50%; font-size: 1.125rem; font-style: normal; place-items: center; }
+.thumb { display: none; }
+
+/* A foto do projeto, em pé e girada, ao lado do cursor. Ela é posicionada dentro da lista. */
+.peek { position: absolute; top: 0; left: 0; z-index: 2; display: none; width: 12.75rem; aspect-ratio: 4 / 5; overflow: hidden; background: var(--well); box-shadow: 0 1.6rem 3.75rem rgba(10, 10, 10, 0.36); opacity: 0; pointer-events: none; translate: var(--x, 0px) calc(var(--y, 0px) - 50%); rotate: var(--tilt, 0deg); scale: 0.7; transition: opacity 220ms ease, scale 260ms cubic-bezier(0.22, 1, 0.36, 1), rotate 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+.peek img { object-fit: cover; opacity: 0; transition: opacity 200ms ease; }
+.peek img[data-current='true'] { opacity: 1; }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.75rem var(--gutter) 0; }
+.foot p { margin: 0; color: var(--soft); font-size: 1rem; }
+
+/* A linha em foco pelo teclado fica vermelha como a do mouse, com o contorno por dentro. */
+.rows a:focus-visible { background: var(--red); color: var(--black); outline-color: var(--black); outline-offset: -5px; }
+.rows a:focus-visible :is(strong, .work, .year) { color: var(--black); }
+.rows a:focus-visible i { border-color: var(--black); }
+
+@media (hover: hover) and (pointer: fine) {
+  .rows a:hover { background: var(--red); color: var(--black); }
+  .rows a:hover :is(strong, .work, .year) { color: var(--black); }
+  .rows a:hover i { border-color: var(--black); }
+  .filters :is(button, a):hover { border-color: var(--ink); }
+  .peek { display: block; }
+  .peek[data-on='true'] { opacity: 1; scale: 1; }
+}
+
+/* Sem espaço para as quatro colunas: nome e serviço de um lado, miniatura do outro. */
+@media (max-width: 767px), (hover: none) {
+  .head { padding-bottom: 1.4rem; }
+  .rows a { grid-template-columns: minmax(0, 1fr) 4.5rem; grid-template-areas: 'name thumb' 'work thumb' 'year thumb'; gap: 0.15rem 1rem; padding: 0.95rem var(--gutter); }
+  .rows strong { grid-area: name; font-size: clamp(1.375rem, 5.6vw, 1.75rem); }
+  .work { grid-area: work; font-size: 1rem; }
+  .year { grid-area: year; color: var(--soft); }
+  .rows i { display: none; }
+  .thumb { position: relative; display: block; grid-area: thumb; width: 4.5rem; height: 4.5rem; overflow: hidden; background: var(--well); }
+  .thumb img { object-fit: cover; }
+  .foot { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 767px) {
+  /* Os filtros rolam para o lado numa linha só, sem empurrar a lista para baixo. */
+  .filters { flex-wrap: nowrap; margin: 0 calc(-1 * var(--gutter)); overflow-x: auto; padding: 0 var(--gutter); scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  /* Em coluna e sem quebra: com quebra, a linha dos filtros alargaria o título e a página. */
+  .head { align-items: stretch; flex-flow: column nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peek, .peek img { transition: none; }
+}

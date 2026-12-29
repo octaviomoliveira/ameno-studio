@@ -59,7 +59,7 @@ export default function PlantaPage() {
   const whatsapp = projectWhatsappUrl(PLANTA_BRIEF)
 
   return (
-    <article className={styles.page}>
+    <article className={styles.page} data-page="dark">
       <h1 className="sr-only">Planta humanizada da casa de 65 m²</h1>
 
       {PAGES.map(({ src, alt }, index) => (
@@ -73,11 +73,11 @@ export default function PlantaPage() {
         />
       ))}
       {/* A última imagem tem um botão desenhado: ela inteira abre a conversa. */}
-      <a href={whatsapp} className={styles.contact} data-whatsapp-area>
+      <a href={whatsapp} className={styles.contact}>
         <Image {...image} src={page8} alt="Octávio Oliveira, arquiteto, CAU A184282-0. Chamar no WhatsApp." />
       </a>
 
-      <div className={styles.actions} data-whatsapp-area>
+      <div className={styles.actions}>
         <a href={whatsapp} className="ameno-button ameno-button--primary">Chamar no WhatsApp</a>
         <a href="/planta/Casa_de_65m2_ameno_studio.pdf" download className="ameno-button ameno-button--secondary">
           Baixar em PDF

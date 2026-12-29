@@ -7,7 +7,7 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
-import { FRONTS } from '../src/lib/fronts.ts'
+import { DOORS, FRONTS } from '../src/lib/fronts.ts'
 import { PROJECTS } from '../src/lib/projects.ts'
 
 const WIDTH = 1200
@@ -32,7 +32,8 @@ function projectShots({ cover, images }) {
 }
 
 const covers = {
-  home: [{ src: '/home/cabine-ppf.webp' }],
+  // A home abre em três portas: a capa mostra uma casa, um interior e o comercial.
+  home: [...DOORS.slice(0, 2).map(({ door }) => ({ src: door.src })), { src: '/home/cabine-ppf.webp' }],
   projetos: ['casa-gustavo/fundos', 'rafael-dayane/contraluz-cortina', 'delicias-da-ana/atendimento-01'].map((file) => ({ src: `/projects/autorais/${file}.webp` })),
   sobre: [{ src: '/about/octavio-oliveira.webp' }, { src: '/projects/autorais/rafael-dayane/painel-nogueira.webp' }],
   cabine: [{ src: '/experiences/bom-jesus/media/r035/General_1920w.webp' }],

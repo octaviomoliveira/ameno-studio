@@ -15,15 +15,15 @@ export function frontMetadata(id: FrontId): Metadata {
   return pageMetadata({ title: `${title} · ameno.studio`, description, path: frontHref(id), cover: id })
 }
 
-/* Página de uma frente: a cena da história em tela cheia, os projetos ao rolar e, depois do último,
-   o próximo tópico. A última frente termina no rodapé, com o convite para conversar. */
+/* Página de uma frente: o que ela é e uma cena em tela cheia, os projetos ao rolar e, depois do último,
+   o convite para conversar e o próximo tópico. A última frente termina no rodapé, que já é o convite. */
 export default function FrontPage({ id, children }: { id: FrontId; children?: ReactNode }) {
   const front = frontById(id)
   const next = FRONTS[FRONTS.indexOf(front) + 1]
   const projects = projectsOf(id)
 
   return (
-    <article className={styles.page}>
+    <article>
       <header className={styles.opening}>
         <Chapter front={front} heading="h1" href="#projetos" arrow="↓">
           <Shot shot={front.shots[1]} preload />

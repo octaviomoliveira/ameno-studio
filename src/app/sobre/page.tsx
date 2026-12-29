@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import BackButton from '@/components/fronts/BackButton'
 import { FRONTS, frontHref } from '@/lib/fronts'
 import { pageMetadata } from '@/lib/seo'
 import styles from './page.module.css'
@@ -56,6 +57,7 @@ export default function SobrePage() {
           ))}
         </ul>
       </section>
+      <BackButton home="" />
     </div>
   )
 }

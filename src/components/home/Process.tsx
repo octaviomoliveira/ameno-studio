@@ -36,7 +36,7 @@ export default function Process() {
       {STEPS.map((step, index) => (
         <li key={step.title}>
           <div className={styles.stepMedia}>
-            <Image src={PHOTOS[index].src} alt={PHOTOS[index].alt} fill sizes="(max-width: 900px) 40vw, 30vw" className={styles.photo} />
+            <Image src={PHOTOS[index].src} alt={PHOTOS[index].alt} fill sizes="(max-width: 640px) 38vw, 30vw" className={styles.photo} />
           </div>
           <div className={styles.stepCopy}>
             <h3><span aria-hidden="true">{index + 1}</span> {step.title}</h3>

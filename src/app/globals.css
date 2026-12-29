@@ -3,13 +3,6 @@
 @theme {
   --font-sans: var(--font-space-grotesk), 'Space Grotesk', 'Helvetica Neue', sans-serif;
   --font-mono: var(--font-ibm-plex-mono), 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
-  --color-ameno-black: #0a0a0a;
-  --color-ameno-white: #ffffff;
-  --color-ameno-off-white: #e8e8e0;
-  --color-ameno-gray: #666666;
-  --color-ameno-dark: #2a2a2a;
-  --color-ameno-border: #222222;
-  --color-ameno-red: #E63B2E;
 }
 
 .font-editorial {
@@ -18,20 +11,58 @@
 }
 
 :root {
+  /* A marca: preto, papel e vermelho. Estas três não mudam de valor em lugar nenhum. */
   --black: #0a0a0a;
   --white: #ffffff;
   --off-white: #e8e8e0;
-  --gray: #666666;
-  --gray-dark: #2a2a2a;
-  --border: #222222;
-  --red: #E63B2E;
+  --red: #e63b2e;
+
+  /* O site é papel claro com tinta preta. Quem lê as cores por estes nomes troca de tom junto com a página. */
+  --paper: #e8e8e0;
+  --ink: #0a0a0a;
+  /* Título: no claro é a própria tinta, no escuro é branco puro. */
+  --strong: #0a0a0a;
+  /* Texto de apoio. No papel, o cinza precisa ser escuro para se ler. */
+  --soft: #55554f;
+  --line: rgba(10, 10, 10, 0.2);
+  /* Fundo do quadro enquanto a foto não chega. */
+  --well: #d5d5cc;
+  --veil: rgba(232, 232, 224, 0.9);
+
   /* A mesma margem lateral em todo o site. */
   --gutter: 1.25rem;
+  /* Altura do menu, que fica sempre na tela. */
+  --nav: 3.75rem;
+  /* Home no computador: quanto de "O que eu faço?" aparece embaixo da tela do voo. */
+  --peek: clamp(7.5rem, 19svh, 14rem);
+}
+
+/* O preto fica para o cinema: o voo da cabine e a faixa que convida para ele. */
+[data-theme='dark'],
+body:has([data-page='dark']) {
+  --paper: #0a0a0a;
+  --ink: #e8e8e0;
+  --strong: #ffffff;
+  --soft: #a8a8a0;
+  --line: rgba(232, 232, 224, 0.28);
+  --well: #141414;
+  --veil: rgba(10, 10, 10, 0.9);
+}
+
+[data-theme='dark'] {
+  background: var(--paper);
+  color: var(--ink);
 }
 
 @media (min-width: 600px) {
   :root {
     --gutter: clamp(1.25rem, 6vw, 6rem);
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav: 4.5rem;
   }
 }
 
@@ -41,11 +72,13 @@
 
 html {
   scroll-behavior: auto; /* Lenis cuida do scroll */
+  /* Um link para o meio da página para abaixo do menu. */
+  scroll-padding-top: var(--nav);
 }
 
 body {
-  background: var(--black);
-  color: var(--white);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-space-grotesk), 'Space Grotesk', 'Helvetica Neue', sans-serif;
   font-weight: 400;
   overflow-x: clip;
@@ -69,15 +102,6 @@ summary:focus-visible {
   outline-offset: 4px;
 }
 
-.nav-link {
-  position: relative;
-  color: var(--off-white);
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  transition: color 180ms ease;
-}
-
 /* Títulos sem palavra sozinha na última linha. */
 h1,
 h2,
@@ -89,58 +113,107 @@ p {
   text-wrap: pretty;
 }
 
-.site-navbar {
+/* Etiqueta pequena, em letra de máquina. */
+.kicker {
+  color: var(--soft);
+  font-family: var(--font-ibm-plex-mono), 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--black);
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--line); }
+
+.skip-link {
   position: fixed;
+  top: 0.75rem;
+  left: 1.25rem;
+  z-index: 10000;
+  padding: 0.8rem 1rem;
+  color: var(--paper);
+  background: var(--ink);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+/* ── Menu: sempre na tela, com o WhatsApp à vista ── */
+.site-header {
+  position: sticky;
   top: 0;
-  right: 0;
-  left: 0;
   z-index: 50;
+}
+
+.site-navbar {
+  position: relative;
+  z-index: 2;
   display: flex;
+  height: var(--nav);
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(232, 232, 224, 0.12);
-  padding: 1.1rem var(--gutter);
-  background: rgba(10, 10, 10, 0.97);
-  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), background-color 300ms ease, border-color 300ms ease;
+  gap: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0 var(--gutter);
+  color: var(--ink);
+  background: var(--veil);
+  backdrop-filter: blur(14px);
 }
 
-/* No topo da home a imagem ocupa a tela toda, também atrás do menu. */
-.site-navbar[data-clear='true'] {
-  border-color: transparent;
-  background: transparent;
+.site-logo {
+  display: block;
+  flex: none;
 }
 
-.site-navbar::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 -3.5rem;
-  background: linear-gradient(to bottom, rgba(10, 10, 10, 0.94), rgba(10, 10, 10, 0.74) 45%, transparent);
-  content: '';
-  opacity: 0;
-  pointer-events: none;
+.site-logo img {
+  width: 7rem;
+  height: auto;
 }
 
-.site-navbar[data-clear='true']::before {
-  opacity: 1;
+/* No voo, o menu fica por cima do filme, que ocupa a tela inteira. */
+body:has([data-nav='over']) .site-header {
+  position: fixed;
+  right: 0;
+  left: 0;
+}
+
+/* O logo é preto: no escuro, vira claro. */
+body:has([data-page='dark']) .site-logo img {
+  filter: invert(1);
+}
+
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 1.9vw, 2.25rem);
+}
+
+.nav-link {
+  position: relative;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .nav-link::after {
-  content: '';
   position: absolute;
   right: 0;
-  bottom: -0.45rem;
+  bottom: -0.4rem;
   left: 0;
-  height: 1px;
+  height: 2px;
   background: var(--red);
+  content: '';
   transform: scaleX(0);
   transform-origin: right center;
   transition: transform 220ms ease;
-}
-
-.nav-link:hover,
-.nav-link:focus-visible,
-.nav-link.is-active {
-  color: var(--off-white);
 }
 
 .nav-link:hover::after,
@@ -150,13 +223,617 @@ p {
   transform-origin: left center;
 }
 
-/* Cursor customizado */
+.site-nav-side {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-cta {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  padding: 0 1.2rem;
+  color: var(--paper);
+  background: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.nav-cta svg {
+  flex: none;
+}
+
+.nav-cta:hover,
+.nav-cta:focus-visible {
+  color: var(--black);
+  background: var(--red);
+}
+
+.site-menu-toggle,
+.site-mobile-menu {
+  display: none;
+}
+
+@keyframes mobileMenuReveal {
+  from { opacity: 0; transform: translateY(-0.75rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
+  .site-logo img {
+    width: 6.25rem;
+  }
+
+  .site-nav-links {
+    display: none;
+  }
+
+  .nav-cta {
+    padding: 0 1rem;
+  }
+
+  .site-menu-toggle {
+    display: inline-flex;
+    min-width: 4.25rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    border: 0;
+    padding: 0;
+    color: var(--ink);
+    background: transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .site-menu-toggle i {
+    position: relative;
+    display: block;
+    width: 1.15rem;
+    height: 1px;
+    background: var(--red);
+    box-shadow: 0 -0.3rem 0 var(--ink), 0 0.3rem 0 var(--ink);
+  }
+
+  .site-mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    min-height: 100svh;
+    grid-template-rows: 1fr auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: calc(var(--nav) + 0.5rem) var(--gutter) max(1.75rem, env(safe-area-inset-bottom));
+    color: var(--ink);
+    background: var(--paper);
+    animation: mobileMenuReveal 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .site-mobile-menu-links {
+    display: grid;
+    align-content: center;
+    padding: 1.25rem 0;
+  }
+
+  .site-mobile-menu-links a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.65rem;
+    border-bottom: 1px solid var(--line);
+    padding: 0.8rem 0;
+  }
+
+  .site-mobile-menu-links a:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .site-mobile-menu-links strong {
+    font-size: clamp(1.5rem, min(7.4vw, 4.2svh), 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+
+  .site-mobile-menu-links em {
+    color: var(--red);
+    font-size: 1.25rem;
+    font-style: normal;
+  }
+
+  .site-mobile-menu-links a[aria-current='page'] strong {
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+
+  .site-mobile-menu-footer {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .site-mobile-menu-contact {
+    width: fit-content;
+    border-bottom: 1px solid var(--red);
+    padding-bottom: 0.3rem;
+    font-size: 1rem;
+  }
+}
+
+/* Celular estreito: o botão do WhatsApp fica só com o ícone, para o nome e o menu caberem. */
+@media (max-width: 22rem) {
+  .nav-cta {
+    min-width: 2.75rem;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .nav-cta span {
+    display: none;
+  }
+}
+
+/* ── Botões ── */
+.ameno-button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.9rem 1.35rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms ease;
+}
+
+.ameno-button > span[aria-hidden='true'] {
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* O vermelho leva sempre letra preta: é o par que se lê bem. */
+.ameno-button--primary {
+  border-color: var(--red);
+  color: var(--black);
+  background: var(--red);
+}
+
+.ameno-button--secondary {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: transparent;
+}
+
+.ameno-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ameno-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .ameno-button:hover > span[aria-hidden='true'] {
+    transform: translateX(0.28rem);
+  }
+
+  .ameno-button--primary:hover,
+  .ameno-button--secondary:hover {
+    border-color: var(--ink);
+    color: var(--paper);
+    background: var(--ink);
+  }
+}
+
+/* ── Rodapé ── */
+.site-footer {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.site-footer-wordmark {
+  position: relative;
+  height: 19vw;
+  overflow: hidden;
+  /* A cor dos pontos do nome. */
+  color: var(--ink);
+  touch-action: pan-y;
+}
+
+.site-footer-wordmark canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.site-footer-contact {
+  padding: clamp(5rem, 9vw, 9rem) var(--gutter) clamp(4rem, 7vw, 7rem);
+  border-top: 1px solid var(--line);
+}
+
+.site-footer-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 2.5rem;
+  align-items: end;
+  border-top: 1px solid var(--line);
+  padding: 2rem var(--gutter) 2.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.site-footer-bottom > div:first-child {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.site-footer-bottom small {
+  color: var(--soft);
+  font-size: inherit;
+}
+
+.site-footer-bottom :is(a, button) {
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 180ms ease;
+}
+
+.site-footer-bottom :is(a, button):hover {
+  text-decoration-color: var(--red);
+}
+
+.site-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.35rem;
+}
+
+.site-footer-social {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.site-footer-cnpj {
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) and (max-width: 1440px) {
+  .site-footer-bottom {
+    grid-template-columns: 1fr auto;
+    gap: 1.75rem 3rem;
+  }
+}
+
+@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
+  .site-footer-bottom {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 1.75rem var(--gutter) max(1.75rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 599px) {
+  .site-footer-bottom {
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .site-footer-legal,
+  .site-footer-social {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 1.25rem;
+    justify-items: start;
+  }
+  /* No celular, cada link do rodapé tem altura de dedo. */
+  .site-footer-bottom :is(a, button) {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+}
+
+/* ── Páginas legais (/privacidade e /termos) ── */
+.legal-page {
+  min-height: 100svh;
+  padding: 4.5rem var(--gutter) 7rem;
+}
+
+.legal-container {
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.legal-header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.legal-title {
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  color: var(--strong);
+}
+
+.legal-lead {
+  margin-top: 1.35rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  max-width: 46rem;
+}
+
+.legal-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.legal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.legal-section {
+  scroll-margin-top: 6rem;
+}
+
+.legal-section + .legal-section {
+  border-top: 1px solid var(--line);
+  padding-top: 2.5rem;
+}
+
+.legal-section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--strong);
+  margin-bottom: 0.9rem;
+}
+
+.legal-section p {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.legal-section p + p {
+  margin-top: 0.85rem;
+}
+
+.legal-section :is(a, button) {
+  border-bottom: 1px solid var(--red);
+  padding: 0 0 1px;
+  cursor: pointer;
+  transition: border-color 180ms ease;
+}
+
+.legal-section :is(a, button):hover {
+  border-bottom-color: var(--ink);
+}
+
+.legal-list {
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.legal-list strong {
+  color: var(--strong);
+}
+
+.legal-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ── Aviso de cookies: aceitar e recusar têm o mesmo peso. Fica em preto, para se destacar do papel. ── */
+.cookie-consent-banner {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 80;
+  display: grid;
+  width: min(25rem, calc(100vw - 2.5rem));
+  gap: 1rem;
+  border: 1px solid rgba(232, 232, 224, 0.28);
+  padding: 1.1rem 1.25rem 1.25rem;
+  color: var(--off-white);
+  background: var(--black);
+  font-size: 1rem;
+  line-height: 1.45;
+  outline: none;
+  animation: cookieIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cookie-consent-banner a {
+  border-bottom: 1px solid var(--red);
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.cookie-consent-banner > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.cookie-consent-banner button {
+  min-height: 2.75rem;
+  border: 1px solid rgba(232, 232, 224, 0.58);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.cookie-consent-banner button:hover {
+  border-color: var(--red);
+  color: var(--black);
+  background: var(--red);
+}
+
+@keyframes cookieIn {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
+  .cookie-consent-banner {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    border-width: 1px 0 0;
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* ── Voltar, sempre na tela nas páginas de dentro ── */
+.back-float {
+  position: fixed;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 1.25rem;
+  z-index: 40;
+  display: inline-flex;
+  min-width: 3rem;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 0 0.95rem;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.back-float i {
+  color: var(--red);
+  font-style: normal;
+}
+
+.float-label {
+  display: grid;
+  grid-template-columns: 1fr;
+  transition: grid-template-columns 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+}
+
+.float-label > span {
+  overflow: hidden;
+  min-width: 0;
+  padding-left: 0.65rem;
+  white-space: nowrap;
+}
+
+/* No computador, descendo a página, o botão vira um círculo e não cobre nada; subindo, o texto volta. */
+@media (min-width: 768px) and (hover: hover) {
+  .back-float[data-folded='true']:not(:hover, :focus-visible) .float-label {
+    grid-template-columns: 0fr;
+    opacity: 0;
+  }
+
+  .back-float[data-folded='true']:not(:hover, :focus-visible) .float-label > span {
+    padding-left: 0;
+  }
+}
+
+.back-float:hover,
+.back-float:focus-visible {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+/* No fim da página, o botão fica abaixo do nome, sem cobrir nada. */
+body:has(.back-float) .site-footer {
+  padding-bottom: 5.25rem;
+}
+
+/* No celular, o voltar é uma barra opaca no pé da tela: nada fica atrás de um botão solto. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
+  body {
+    --bar: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+
+  .back-float {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    min-height: var(--bar);
+    justify-content: flex-start;
+    border-width: 1px 0 0;
+    border-color: var(--line);
+    border-radius: 0;
+    padding: 0 var(--gutter) env(safe-area-inset-bottom);
+  }
+
+  body:has(.back-float) .site-footer {
+    padding-bottom: var(--bar);
+  }
+
+  body:has(.back-float) .cookie-consent-banner {
+    bottom: var(--bar);
+    padding-bottom: 1.25rem;
+  }
+}
+
+/* ── Cursor: mira de desenho técnico. Em cima do que se clica, ela ganha um anel. ── */
 .cursor {
   position: fixed;
-  pointer-events: none;
+  top: 0;
+  left: 0;
   z-index: 9999;
   mix-blend-mode: difference;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 180ms ease;
 }
 
@@ -164,19 +841,55 @@ p {
   opacity: 1;
 }
 
-/* Seleção */
-::selection {
-  background: var(--red);
-  color: var(--white);
+.cursor-mark {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  margin: -0.5rem 0 0 -0.5rem;
 }
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 2px; }
-::-webkit-scrollbar-track { background: var(--black); }
-::-webkit-scrollbar-thumb { background: var(--border); }
+.cursor-ring {
+  position: absolute;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -1.25rem 0 0 -1.25rem;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
 
-/* Utilitários */
-.off-white { color: var(--off-white); }
+.cursor-mark::before,
+.cursor-mark::after {
+  position: absolute;
+  background: #ffffff;
+  content: '';
+}
+
+.cursor-mark::before { top: 0; bottom: 0; left: calc(50% - 0.5px); width: 1px; }
+.cursor-mark::after { top: calc(50% - 0.5px); right: 0; left: 0; height: 1px; }
+
+.cursor-coords {
+  position: absolute;
+  top: 1rem;
+  left: 0.75rem;
+  color: #ffffff;
+  font-family: var(--font-ibm-plex-mono), 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  transition: opacity 160ms ease;
+}
+
+.cursor[data-over='true'] .cursor-ring {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cursor[data-over='true'] .cursor-coords {
+  opacity: 0;
+}
 
 @media (pointer: coarse) {
   body {
@@ -208,766 +921,8 @@ p {
     display: none;
   }
 
-}
-
-/* Direção narrativa v3 — espetáculo na entrada, clareza no conteúdo. */
-
-.site-footer {
-  color: var(--off-white);
-  background: var(--black);
-}
-
-.site-footer-wordmark {
-  position: relative;
-  height: 19vw;
-  overflow: hidden;
-  touch-action: pan-y;
-}
-
-.site-footer-wordmark canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.site-footer-contact {
-  padding: clamp(5rem, 9vw, 9rem) var(--gutter) clamp(4rem, 7vw, 7rem);
-  border-top: 1px solid var(--border);
-}
-
-.site-footer-bottom {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 3rem;
-  align-items: end;
-  border-top: 1px solid var(--border);
-  padding: 2rem var(--gutter) 2.5rem;
-  color: var(--off-white);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.site-footer-bottom > div:first-child {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.site-footer-bottom small {
-  font-size: inherit;
-}
-
-.site-footer-bottom a:hover {
-  color: var(--red);
-}
-
-.site-footer-social {
-  display: flex;
-  gap: 1.25rem;
-}
-
-@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
-
-  .site-navbar > div {
-    gap: 1rem;
-  }
-
-  .nav-link {
-    display: inline-flex;
-    min-height: 2.5rem;
-    align-items: center;
-    font-size: 0.6875rem;
-    letter-spacing: 0.11em;
-    white-space: nowrap;
-  }
-
-  .site-footer-bottom {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-}
-
-/* Sistema de ações e responsividade v4. */
-.ameno-button {
-  display: inline-flex;
-  min-height: 3.25rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.85rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  padding: 0.9rem 1.35rem;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  line-height: 1.2;
-  text-align: center;
-  transition:
-    color 180ms ease,
-    border-color 180ms ease,
-    background-color 180ms ease,
-    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 180ms ease;
-}
-
-.ameno-button > span[aria-hidden='true'] {
-  display: inline-block;
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ameno-button--primary {
-  border-color: var(--red);
-  color: var(--black);
-  background: var(--red);
-}
-
-.ameno-button--secondary {
-  border-color: rgba(232, 232, 224, 0.58);
-  color: var(--off-white);
-  background: rgba(7, 7, 7, 0.18);
-}
-
-.ameno-button:disabled {
-  cursor: wait;
-  opacity: 0.6;
-}
-
-.site-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-
-.site-menu-toggle,
-.site-mobile-menu {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .ameno-button:hover {
-    transform: translateY(-2px);
-  }
-
-  .ameno-button:hover > span[aria-hidden='true'] {
-    transform: translateX(0.28rem);
-  }
-
-  .ameno-button--primary:hover {
-    color: var(--red);
-    background: transparent;
-  }
-
-  .ameno-button--secondary:hover {
-    border-color: var(--red);
-    color: var(--white);
-    background: var(--red);
-  }
-}
-
-@keyframes mobileMenuReveal {
-  from { opacity: 0; transform: translateY(-0.75rem); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
-  .site-navbar {
-    min-height: 3.75rem;
-    padding: 0.5rem var(--gutter);
-  }
-
-  .site-navbar img {
-    width: 6.25rem;
-  }
-
-  .site-nav-links {
-    display: none;
-  }
-
-  .site-menu-toggle {
-    display: inline-flex;
-    min-width: 4.75rem;
-    min-height: 2.75rem;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.7rem;
-    border: 0;
-    padding: 0;
-    color: var(--off-white);
-    background: transparent;
-    font-size: 1rem;
-  }
-
-  .site-menu-toggle i {
-    position: relative;
-    display: block;
-    width: 1.15rem;
-    height: 1px;
-    background: var(--red);
-    box-shadow: 0 -0.3rem 0 rgba(232, 232, 224, 0.7), 0 0.3rem 0 rgba(232, 232, 224, 0.7);
-  }
-
-  .site-mobile-menu {
-    position: fixed;
-    inset: 0;
-    z-index: 45;
-    display: grid;
-    min-height: 100svh;
-    grid-template-rows: 1fr auto;
-    overflow-y: auto;
-    padding: 6.25rem var(--gutter) max(1.75rem, env(safe-area-inset-bottom));
-    color: var(--off-white);
-    background: var(--black);
-    animation: mobileMenuReveal 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .site-mobile-menu-links {
-    display: grid;
-    align-content: center;
-    padding: 2rem 0;
-  }
-
-  .site-mobile-menu-links a {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 0.65rem;
-    border-bottom: 1px solid var(--border);
-    padding: 1rem 0;
-    text-transform: uppercase;
-  }
-
-  .site-mobile-menu-links a:first-child {
-    border-top: 1px solid var(--border);
-  }
-
-  .site-mobile-menu-links strong {
-    font-size: clamp(2.25rem, 11vw, 3.75rem);
-    font-weight: 600;
-    letter-spacing: -0.06em;
-    line-height: 0.9;
-  }
-
-  .site-mobile-menu-links em {
-    color: var(--red);
-    font-size: 1.25rem;
-    font-style: normal;
-  }
-
-  .site-mobile-menu-contact {
-    width: fit-content;
-    border-bottom: 1px solid var(--red);
-    padding-bottom: 0.3rem;
-    color: var(--off-white);
-    font-size: 1rem;
-  }
-
-  .site-footer-bottom {
-    padding: 1.75rem var(--gutter) max(1.75rem, env(safe-area-inset-bottom));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-mobile-menu {
-    animation: none;
-  }
-}
-
-
-.skip-link {
-  position: fixed;
-  top: 0.75rem;
-  left: 1.25rem;
-  z-index: 10000;
-  padding: 0.8rem 1rem;
-  color: var(--black);
-  background: var(--off-white);
-  transform: translateY(-200%);
-}
-
-.skip-link:focus { transform: translateY(0); }
-.site-mobile-menu { overscroll-behavior: contain; }
-.site-mobile-menu-links a[aria-current='page'] strong { color: var(--red); }
-
-:root {
-  --gray: #9a9a92;
-  --color-ameno-gray: #9a9a92;
-}
-
-/* ── Rodapé Legal e Identificação (Decreto 7.962/2013 & LGPD) ── */
-.site-footer-bottom {
-  grid-template-columns: 1fr auto auto auto;
-  gap: 2.5rem;
-}
-
-.site-footer-legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.35rem;
-}
-
-.site-footer-legal :is(a, button) {
-  padding: 0;
-  color: rgba(232, 232, 224, 0.84);
-  cursor: pointer;
-  transition: color 180ms ease;
-}
-
-.site-footer-legal :is(a, button):hover {
-  color: var(--red);
-}
-
-/* ── Páginas Legais (/privacidade e /termos) ── */
-.legal-page {
-  min-height: 100svh;
-  padding: 8rem var(--gutter) 7rem;
-  background: var(--black);
-}
-
-.legal-container {
-  max-width: 56rem;
-  margin: 0 auto;
-}
-
-.legal-header {
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 2.5rem;
-  margin-bottom: 3rem;
-}
-
-.legal-title {
-  font-size: clamp(2.4rem, 5vw, 4.25rem);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 0.96;
-  color: var(--white);
-}
-
-.legal-lead {
-  margin-top: 1.35rem;
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: rgba(232, 232, 224, 0.88);
-  max-width: 46rem;
-}
-
-.legal-meta-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-  color: var(--off-white);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-.legal-content {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-}
-
-.legal-section + .legal-section {
-  border-top: 1px solid var(--border);
-  padding-top: 2.5rem;
-}
-
-.legal-section h2 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  color: var(--white);
-  margin-bottom: 0.9rem;
-}
-
-.legal-section p {
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  color: rgba(232, 232, 224, 0.86);
-}
-
-.legal-section p + p {
-  margin-top: 0.85rem;
-}
-
-.legal-section {
-  scroll-margin-top: 6rem;
-}
-
-.legal-section :is(a, button) {
-  color: var(--white);
-  border-bottom: 1px solid var(--red);
-  padding: 0 0 1px;
-  cursor: pointer;
-  transition: color 180ms ease;
-}
-
-.legal-section :is(a, button):hover {
-  color: var(--red);
-}
-
-.legal-list {
-  margin-top: 1rem;
-  padding-left: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  color: rgba(232, 232, 224, 0.86);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-}
-
-.legal-list strong {
-  color: var(--white);
-}
-
-.legal-footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 3.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border);
-}
-
-@media (max-width: 599px) {
-  .site-footer-bottom {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    align-items: start;
-  }
-
-  .site-footer-legal,
-  .site-footer-social {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.9rem 1.25rem;
-    justify-items: start;
-  }
-}
-
-/* ── Aviso de cookies: aceitar e recusar têm o mesmo peso ── */
-.cookie-consent-banner {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 80;
-  display: grid;
-  width: min(25rem, calc(100vw - 2.5rem));
-  gap: 1rem;
-  border: 1px solid rgba(232, 232, 224, 0.28);
-  padding: 1.1rem 1.25rem 1.25rem;
-  color: var(--off-white);
-  background: #0a0a0a;
-  font-size: 1rem;
-  line-height: 1.45;
-  outline: none;
-  animation: cookieIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.cookie-consent-banner a {
-  border-bottom: 1px solid var(--red);
-  color: var(--white);
-  white-space: nowrap;
-}
-
-.cookie-consent-banner > div {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-}
-
-.cookie-consent-banner button {
-  min-height: 2.75rem;
-  border: 1px solid rgba(232, 232, 224, 0.58);
-  border-radius: 999px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
-}
-
-.cookie-consent-banner button:hover {
-  border-color: var(--red);
-  color: var(--black);
-  background: var(--red);
-}
-
-@keyframes cookieIn {
-  from { opacity: 0; transform: translateY(1rem); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
-  .cookie-consent-banner {
-    right: 0;
-    bottom: 0;
-    left: 0;
-    width: auto;
-    border-width: 1px 0 0;
-    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+  .site-mobile-menu,
   .cookie-consent-banner {
     animation: none;
   }
 }
-
-/* ── Contato pelo WhatsApp ── */
-.nav-cta {
-  display: inline-flex;
-  min-height: 2.5rem;
-  align-items: center;
-  border: 1px solid var(--red);
-  border-radius: 999px;
-  padding: 0 1.2rem;
-  color: var(--off-white);
-  font-size: 0.9375rem;
-  white-space: nowrap;
-  transition: background-color 180ms ease, color 180ms ease;
-}
-
-.nav-cta:hover,
-.nav-cta:focus-visible {
-  color: var(--black);
-  background: var(--red);
-}
-
-.site-mobile-menu-footer {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.whatsapp-float {
-  position: fixed;
-  right: 1.25rem;
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  z-index: 40;
-  display: inline-flex;
-  min-width: 3rem;
-  min-height: 3rem;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--red);
-  border-radius: 999px;
-  padding: 0 0.85rem;
-  color: #e8e8e0;
-  background: #0a0a0a;
-  font-size: 1rem;
-  transition: background-color 180ms ease, color 180ms ease, opacity 240ms ease, transform 240ms ease, visibility 240ms;
-}
-
-.whatsapp-float svg {
-  flex: none;
-}
-
-.whatsapp-float[data-hidden='true'] {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(0.5rem);
-}
-
-@media (max-width: 767px) {
-  .whatsapp-float {
-    right: 1rem;
-    padding: 0;
-  }
-
-  .whatsapp-float .float-label {
-    display: none;
-  }
-}
-
-.whatsapp-float:hover,
-.whatsapp-float:focus-visible {
-  color: #0a0a0a;
-  background: var(--red);
-}
-
-/* Voltar, sempre na tela nas páginas de projetos. */
-.back-float {
-  position: fixed;
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  left: 1.25rem;
-  z-index: 40;
-  display: inline-flex;
-  min-width: 3rem;
-  min-height: 3rem;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(232, 232, 224, 0.58);
-  border-radius: 999px;
-  padding: 0 0.95rem;
-  color: #e8e8e0;
-  background: #0a0a0a;
-  font-size: 1rem;
-  transition: background-color 180ms ease, color 180ms ease;
-}
-
-.back-float i {
-  color: var(--red);
-  font-style: normal;
-}
-
-.float-label {
-  display: grid;
-  grid-template-columns: 1fr;
-  transition: grid-template-columns 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
-}
-
-.float-label > span {
-  overflow: hidden;
-  min-width: 0;
-  padding-left: 0.65rem;
-  white-space: nowrap;
-}
-
-/* No computador, descendo a página, os dois botões viram um círculo e não cobrem nada; subindo, o texto volta. */
-@media (min-width: 768px) and (hover: hover) {
-  html[data-nav-hidden='true'] :is(.back-float, .whatsapp-float):not(:hover, :focus-visible) .float-label {
-    grid-template-columns: 0fr;
-    opacity: 0;
-  }
-
-  html[data-nav-hidden='true'] :is(.back-float, .whatsapp-float):not(:hover, :focus-visible) .float-label > span {
-    padding-left: 0;
-  }
-}
-
-.back-float:hover,
-.back-float:focus-visible {
-  color: #0a0a0a;
-  background: #e8e8e0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .float-label {
-    transition: none;
-  }
-}
-
-/* No fim da página, o botão fica abaixo do nome, sem cobrir nada. */
-body:has(.back-float) .site-footer {
-  padding-bottom: 5.25rem;
-}
-
-/* O aviso de cookies ocupa o canto do WhatsApp até a pessoa escolher. */
-body:has(.cookie-consent-banner) .whatsapp-float {
-  visibility: hidden;
-}
-
-/* No celular, voltar e WhatsApp formam uma barra opaca no pé da tela: nada fica atrás de um botão solto. */
-@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
-  body {
-    --bar: calc(3.5rem + env(safe-area-inset-bottom));
-  }
-
-  .back-float,
-  body:has(.back-float) .whatsapp-float {
-    right: 0;
-    bottom: 0;
-    min-height: var(--bar);
-    border-width: 1px 0 0;
-    border-color: rgba(232, 232, 224, 0.28);
-    border-radius: 0;
-    padding: 0 var(--gutter) env(safe-area-inset-bottom);
-  }
-
-  .back-float {
-    left: 0;
-    justify-content: flex-start;
-    padding-right: 10rem;
-  }
-
-  /* Uma linha só: quando o destino não cabe ao lado do WhatsApp, fica "Voltar". */
-  .back-float .float-label > span {
-    display: flex;
-    height: 1.5em;
-    flex-wrap: wrap;
-    column-gap: 0.3em;
-    line-height: 1.5;
-  }
-
-  body:has(.back-float) .whatsapp-float {
-    border-left-width: 1px;
-  }
-
-  body:has(.back-float) .whatsapp-float .float-label {
-    display: grid;
-  }
-
-  body:has(.back-float) .whatsapp-float svg {
-    color: var(--red);
-  }
-
-  body:has(.back-float) .whatsapp-float:not([data-hidden='true']) {
-    visibility: visible;
-  }
-
-  body:has(.back-float) .site-footer {
-    padding-bottom: var(--bar);
-  }
-
-  body:has(.back-float) .cookie-consent-banner {
-    bottom: var(--bar);
-    padding-bottom: 1.25rem;
-  }
-}
-
-.site-footer-cnpj {
-  white-space: nowrap;
-}
-
-@media (min-width: 768px) and (max-width: 1440px) {
-  .site-footer-bottom {
-    grid-template-columns: 1fr auto;
-    gap: 1.75rem 3rem;
-  }
-}
-
-/* ── Menu com as frentes ── */
-.site-nav-links {
-  gap: clamp(1rem, 1.9vw, 1.9rem);
-}
-
-.nav-link {
-  font-size: 0.9375rem;
-  letter-spacing: 0;
-  text-transform: none;
-  white-space: nowrap;
-}
-
-.nav-link[data-kind='all'] {
-  display: none;
-}
-
-@media (max-width: 1060px) {
-  .nav-link[data-kind='front'] {
-    display: none;
-  }
-
-  .nav-link[data-kind='all'] {
-    display: inline;
-  }
-}
-
-.site-mobile-menu-links {
-  padding: 1.25rem 0;
-}
-
-.site-mobile-menu-links a {
-  padding: 0.85rem 0;
-  text-transform: none;
-}
-
-.site-mobile-menu-links strong {
-  font-size: clamp(1.5rem, min(7.4vw, 4.2svh), 2.5rem);
-  letter-spacing: -0.045em;
-  line-height: 1.05;
-}
-

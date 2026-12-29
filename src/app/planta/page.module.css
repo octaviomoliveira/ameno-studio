@@ -1,8 +1,8 @@
-/* O menu é fixo: a primeira imagem começa logo abaixo dele. */
+/* A primeira imagem começa logo abaixo do menu. A página fica escura, como as capas do documento. */
 .page {
   max-width: 640px;
   margin-inline: auto;
-  padding: 4.75rem 0 4rem;
+  padding: 0 0 4rem;
 }
 
 .contact { display: block; }
@@ -12,11 +12,6 @@
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
   padding-top: 1.75rem;
-}
-
-/* As mesmas telas em que o menu fica mais baixo. */
-@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
-  .page { padding-top: 3.75rem; }
 }
 
 @media (max-width: 767px) {

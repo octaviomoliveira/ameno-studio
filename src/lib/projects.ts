@@ -35,8 +35,12 @@ export type Project = {
   /** Capa diferente quando aparece em outra frente. */
   covers?: Partial<Record<FrontId, string>>
   images: ProjectImage[]
+  /** Página própria, no lugar da página padrão de projeto: os links do site passam a apontar para ela. */
+  page?: string
   /** Botão extra, como um passeio em 3D. */
   visit?: { label: string; href: string }
+  /** Segundo botão, para outra página do site sobre o mesmo projeto, como o voo de drone. */
+  also?: { label: string; href: string }
   /** Vídeo em pé, no fim da página. `size` é a largura e a altura dele. */
   video?: { src: string; poster: string; label: string; size: [number, number] }
 }
@@ -148,7 +152,7 @@ export const PROJECTS: Project[] = [
       ['ig05', 'Divisória em vidro'],
       ['ig06', 'A cabine vista de cima'],
     ]),
-    visit: { label: 'Entrar na cabine em 3D', href: '/cabine' },
+    page: '/cabine',
   },
   {
     slug: 'casa-gustavo',
@@ -352,6 +356,6 @@ export const PROJECTS: Project[] = [
   },
 ]
 
-export const projectHref = (project: Project) => `/portfolio/${project.slug}`
+export const projectHref = (project: Project) => project.page ?? `/portfolio/${project.slug}`
 
 export const projectsOf = (front: FrontId) => PROJECTS.filter((project) => project.fronts.includes(front))

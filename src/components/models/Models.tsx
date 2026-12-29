@@ -65,6 +65,7 @@ function ModelDialog({ model, position, onStep, onClose }: { model: Model; posit
     <dialog
       ref={dialogRef}
       className={styles.dialog}
+      data-theme="dark"
       aria-label={model.name}
       data-lenis-prevent=""
       onClose={onClose}
@@ -114,7 +115,8 @@ export default function Models() {
           trigger: stage,
           pin: true,
           scrub: 1,
-          start: 'top top',
+          // O menu fica sempre na tela: a faixa prende logo abaixo dele.
+          start: () => `top ${document.querySelector('.site-header')?.clientHeight ?? 0}px`,
           end: () => `+=${travel()}`,
           invalidateOnRefresh: true,
           onUpdate: ({ progress }) => setCurrent(Math.round(progress * (SPIN.length - 1))),
@@ -142,7 +144,7 @@ export default function Models() {
 
   return (
     <div className={styles.models}>
-      <section id="modelos-girando" ref={stageRef} className={styles.stage} aria-labelledby="girando-title">
+      <section id="modelos-girando" ref={stageRef} className={styles.stage} data-theme="dark" aria-labelledby="girando-title">
         <header className={styles.head}>
           <div>
             <h2 id="girando-title">Gire e veja de perto</h2>

@@ -1,5 +1,5 @@
-.page { display: flex; min-height: 88svh; flex-direction: column; justify-content: center; padding: 8rem var(--gutter) 5rem; background: var(--black); color: var(--off-white); }
-.page h1 { margin: 0; color: var(--white); font-size: clamp(2.75rem, 8vw, 8.5rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.96; }
+.page { display: flex; min-height: calc(88svh - var(--nav)); flex-direction: column; justify-content: center; padding: 4rem var(--gutter) 5rem; }
+.page h1 { margin: 0; color: var(--strong); font-size: clamp(2.75rem, 8vw, 8.5rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.96; }
 .page h1 em { display: block; color: var(--red); font-weight: 400; letter-spacing: -0.03em; }
 .page p { max-width: 30rem; margin: 2rem 0 0; font-size: clamp(1.125rem, 1.4vw, 1.375rem); line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
