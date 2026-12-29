@@ -93,51 +93,41 @@ test('as cenas da história e os pacotes do voo existem', () => {
   }
 })
 
-test('a cena dos técnicos está inteira e a rolagem passa por ela sem tranco', () => {
-  const { INVITE, LEAVING, PARKED, placeAt, RUNWAY, sameSpot, WATCH } = require('../src/components/home/flightRoute.ts')
-  const { marca, video } = require('../src/components/home/equipe.json')
-  const { total, pausa } = require('../src/components/home/voo.json')
+test('os técnicos fazem parte do voo e a altura da página acompanha', () => {
+  const { total, pausa, passo, cena: [from, to] } = require('../src/components/home/voo.json')
+  assert.ok(from > pausa * passo && to < (total - 1) * passo - 60, 'a cena começa depois da chegada e o convite só vem depois dela')
   const css = fs.readFileSync('src/components/home/Flight.module.css', 'utf8')
   const heights = [...css.matchAll(/height: calc\(100svh \+ (\d+)svh\)/g)].map(([, height]) => Number(height))
-  const last = total - 1
-  assert.ok(RUNWAY >= INVITE, 'o drone não chega sozinho com o convite já na tela')
+  assert.equal(heights.length, 2)
+  // O voo pede sempre o mesmo tanto de dedo.
+  heights.forEach((height, i) => assert.ok(Math.abs(height / (total - 1 - pausa) - [1.27, 1][i]) < 0.01, `${height}`))
+})
 
-  for (const [format, height, density] of [['d', heights[0], 1.27], ['m', heights[1], 1]]) {
-    const { peso, total: frames, recuo } = video[format]
-    const seen = new Set()
-    for (const [frame, kind] of unpack(`equipe/${marca}-${format}.bin`, peso)) {
-      assert.equal(kind === 0, frame % 96 === 0, `${format} ${frame}`)
-      seen.add(frame)
-    }
-    assert.equal(seen.size, frames)
-    assert.equal(Math.max(...seen), frames - 1)
-    // O drone recua por baixo da cena no ritmo do render: dois quadros dela para cada um do voo.
-    assert.ok(LEAVING + (frames - recuo) / 2 < last - RUNWAY, format)
+test('o embalo do voo responde na hora, para devagar e nunca descansa num borrão', () => {
+  const { createCoast, FEEL } = require('../src/components/home/coast.ts')
+  const { cena, borroes } = require('../src/components/home/voo.json')
+  borroes.forEach(([from, to]) => assert.ok(from > cena[0] && from < to && to < cena[1]))
+  const run = (coast, seconds, held) => { let now; for (let t = 0; t < seconds; t += 1 / 60) now = coast.step(1 / 60, held); return now }
+  for (const feel of Object.values(FEEL)) {
+    const coast = createCoast(feel, [[100, 120]])
+    coast.roll(50)
+    assert.ok(run(coast, 0.25) > 20, 'demora a responder')
+    const late = run(coast, 0.5)
+    assert.ok(late > 40 && late < 49.9, `embalo: ${late}`)
+    assert.equal(run(coast, 8), 50)
 
-    // A altura da seção acompanha a rolagem a mais da cena: o voo continua pedindo o mesmo tanto de dedo.
-    const watch = WATCH[format]
-    const length = last - pausa + watch
-    assert.ok(Math.abs(height / length - density) < 0.01, `${format}: ${height / length} de altura por quadro`)
-
-    for (const [held, ahead] of [[false, false], [true, false], [true, true]]) {
-      const route = { last, watch, held, ahead }
-      let before = placeAt(pausa, route)
-      assert.equal(before, pausa)
-      for (let at = pausa; at <= last + watch; at += 0.25) {
-        const now = placeAt(at, route)
-        assert.ok(now >= before && now - before < 0.4, `${format} ${at}: de ${before} para ${now}`)
-        before = now
-      }
-      // Sozinho na frente, o drone chega antes e espera a rolagem.
-      assert.equal(before, ahead ? last + RUNWAY : last)
-      if (ahead) assert.equal(placeAt(last + watch - RUNWAY, route), last)
-    }
-
-    // Girar o celular mostra o mesmo lugar do voo.
-    const other = format === 'd' ? 'm' : 'd'
-    const seenIn = (at, side) => placeAt(at, { last, watch: WATCH[side], held: true, ahead: false })
-    for (const at of [pausa, 180, PARKED, LEAVING + watch, last + watch]) assert.equal(seenIn(sameSpot(at, format, other), other), seenIn(at, format))
-    assert.ok(sameSpot(PARKED + watch / 2, format, other) < LEAVING)
+    // Parou no borrão: segue no mesmo sentido, sem voltar atrás quando a rolagem continua.
+    coast.roll(110)
+    assert.equal(run(coast, 8, true), 110, 'com o dedo na tela o drone não anda sozinho')
+    assert.equal(run(coast, 8), 120)
+    coast.roll(115)
+    assert.equal(run(coast, 1), 120)
+    coast.roll(125)
+    assert.equal(run(coast, 8), 125)
+    coast.roll(105)
+    assert.equal(run(coast, 8), 100)
+    coast.roll(60)
+    assert.equal(run(coast, 8), 60)
   }
 })
 

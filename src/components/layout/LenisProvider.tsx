@@ -40,13 +40,6 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
       const observer = new MutationObserver(syncLock)
       observer.observe(document.body, { attributes: true, attributeFilter: ['style'] })
       syncLock()
-      // A cena da home segura a página: o embalo que ainda faltava rolar é descartado.
-      const drop = () => {
-        if (lenis.isStopped) return
-        lenis.stop()
-        lenis.start()
-      }
-      window.addEventListener('ameno:parar', drop)
 
       // Conecta Lenis ao ScrollTrigger do GSAP
       lenis.on('scroll', ScrollTrigger.update)
@@ -60,7 +53,6 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
 
       return () => {
         observer.disconnect()
-        window.removeEventListener('ameno:parar', drop)
         lenisRef.current = null
         lenis.destroy()
         gsap.ticker.remove(onFrame)

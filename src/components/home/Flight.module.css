@@ -39,8 +39,8 @@
 .onward span { display: inline-block; color: var(--red); }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* 78,5 quadros do voo por tela rolada; a cena dos técnicos conta como quadros a mais (WATCH, em flightRoute.ts). */
-  .flight:not([data-still]) { height: calc(100svh + 620svh); }
+  /* 78,5 pontos do voo por tela rolada, com os técnicos no meio. Se o voo mudar de tamanho, a altura muda junto. */
+  .flight:not([data-still]) { height: calc(100svh + 695svh); }
   .flight:not([data-still]) .stage { position: sticky; top: 0; height: 100svh; }
   .flight:not([data-still]) .opening { position: absolute; inset: 0; }
   /* Do mesmo tamanho dos quadros do voo (OVERSCAN), para a imagem não pular quando ele começa. */
@@ -96,7 +96,7 @@
   .quiet { font-size: 1rem; }
 }
 @media (max-aspect-ratio: 7/10) and (prefers-reduced-motion: no-preference) {
-  .flight:not([data-still]) { height: calc(100svh + 570svh); }
+  .flight:not([data-still]) { height: calc(100svh + 547svh); }
 }
 /* No computador, o convite para voar fica entre o título e os botões, logo acima do "ameno". */
 @media (min-width: 1200px) and (min-aspect-ratio: 11/10) and (prefers-reduced-motion: no-preference) {

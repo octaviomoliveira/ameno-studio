@@ -4,6 +4,10 @@ import voo from './voo.json'
 
 export const FIRST_STOP = voo.pausa
 export const LAST_FRAME = voo.total - 1
+/** Entre estes pontos do voo, os técnicos trabalham na Porsche. */
+export const CREW = { from: voo.cena[0] / voo.passo, to: voo.cena[1] / voo.passo }
+/** Trechos em que a câmera corre e a imagem é um borrão. As pontas são nítidas. */
+export const BLURS = voo.borroes.map(([from, to]) => [from / voo.passo, to / voo.passo] as const)
 
 /* Quadros abertos guardados na placa de vídeo: três grupos e uma folga para a troca. */
 const SLOTS = voo.grupo * 3 + 4

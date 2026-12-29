@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
   // Filmes e imagens da home, da cabine e do tour não mudam depois de publicados: uma revisão nova ganha outro nome.
   async headers() {
     const media = ['r035', 'r036-topaz', 'leve', 'scroll-v9'].map((folder) => `/experiences/bom-jesus/media/${folder}/:path*`);
-    const cached = [...media, '/experiences/sala-360/:image(.*\\.webp)', '/home/:film(voo|equipe)/:pack(.*\\.bin)'].map((source) => ({
+    const cached = [...media, '/experiences/sala-360/:image(.*\\.webp)', '/home/voo/:pack(.*\\.bin)'].map((source) => ({
       source,
       headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
     }));

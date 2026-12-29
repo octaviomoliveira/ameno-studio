@@ -1,9 +1,10 @@
 """Prepara o voo da cabine para a abertura do site.
 
-Uso:  python scripts/empacotar-voo.py PASTA_DA_ENTRADA PASTA_DA_VOLTA [--crf 22] [--malhas ARQUIVO.npy]
+Uso:  python scripts/empacotar-voo.py PASTA_DA_ENTRADA PASTA_DA_VOLTA --equipe PASTA [--crf 22] [--malhas ARQUIVO.npy]
 
-Cada pasta tem os quadros em ordem (png, jpg ou webp). Entre a entrada e a volta o drone fica
-parado por um instante, e o ultimo quadro de uma se dissolve no primeiro da outra.
+Cada pasta tem os quadros em ordem (png, jpg ou webp). A cena dos tecnicos (--equipe) entra no meio e faz
+parte do mesmo filme: comeca no quadro em que o drone para e termina com ele ja voltando. A rolagem
+passa por ela como pelo resto do voo.
 Gera em public/home/voo o filme do computador (d) e o do celular (m, recortado em pe seguindo o
 assunto da cena) e atualiza src/components/home/voo.json.
 
@@ -13,7 +14,8 @@ Pacotes: 0, a chegada; 1, um quadro a cada 16 do resto, para quem rola rapido an
 2, o comeco da rolagem; 3, o que falta.
 Cada um tem 4 bytes com o tamanho do indice, o indice em JSON ([quadro, tipo, bytes]) e os quadros.
 Os -malha0.bin (chegada) e -malha1.bin (resto) dizem como cada regiao da imagem anda de um quadro para
-o outro. Calcular isso e o que mais demora: com --malhas, o resultado fica guardado para a proxima vez.
+o outro. Calcular isso e o que mais demora: com --malhas, o resultado fica guardado para a proxima vez
+(so da entrada e da volta: na cena a camera nao anda, e quem se mexe sao as pessoas).
 Precisa do ffmpeg.
 """
 import argparse, base64, hashlib, json, struct, subprocess, tempfile
@@ -29,7 +31,9 @@ RAIZ = Path(__file__).resolve().parents[1]
 SAIDA = RAIZ / 'public/home/voo'
 VOO = RAIZ / 'src/components/home/voo.json'
 PASSO = 2          # quadros do render por posicao do voo, que e a medida usada na pagina
-PARADO = 30        # quadros parados entre a entrada e a volta
+PARADO = 30        # quadros entre a entrada e a volta nas medidas de FOCO e das malhas guardadas
+RECUO = 387        # quadro da cena em que a volta comeca a correr por baixo, no mesmo ritmo
+JUNTO = 48         # quadros depois do RECUO em que a imagem ja e so a da volta
 PAUSA = 48         # posicao onde a chegada automatica para e a rolagem assume
 GRUPO = 8          # quadros por grupo do filme
 CHEGADA = 104      # quadros do pacote da chegada: ate a pausa, com folga
@@ -39,6 +43,12 @@ PROPORCAO = 0.6    # largura / altura do recorte do celular
 # Onde esta o assunto da cena: quadro do render -> posicao horizontal (0 a 1).
 FOCO = {0: .66, 60: .70, 96: .76, 130: .80, 150: .80, 180: .78, 224: .50, 280: .48, 336: .48,
         392: .46, 448: .70, 504: .58, 560: .57, 600: .58, 700: .71, 835: .69}
+
+# O mesmo na cena dos tecnicos, em quadros dela: os dois tecnicos, a mao com a espatula, a mao com a lamina.
+MAOS = {62: .50, 150: .50, 192: .42, 230: .42, 311: .50, 342: .42, RECUO: .41}
+# Trechos da cena borrados pela camera, entre dois quadros nitidos: na pagina ninguem para neles.
+BORROES = [[151, 190], [312, 344], [387, 434]]
+ENTRADA = 22       # ate aqui os tecnicos ainda estao fora do recorte do celular
 
 
 def abrir(arquivo):
@@ -92,6 +102,30 @@ def seguir_assunto(total):
     return np.interp(np.arange((total - 1) * PASSO + 1) / PASSO, np.arange(total), eixo)
 
 
+def seguir_maos(do_voo, parado, volta):
+    """Centro do recorte em cada quadro da cena. Comeca e termina no mesmo lugar do recorte do voo."""
+    pontos = {0: do_voo[parado], ENTRADA: do_voo[parado], **MAOS, RECUO + JUNTO: do_voo[volta + JUNTO]}
+    marcas = np.array(list(pontos))
+    eixo = []
+    for quadro in range(RECUO + JUNTO):
+        i = np.searchsorted(marcas, quadro, 'right') - 1
+        caminho = (quadro - marcas[i]) / (marcas[i + 1] - marcas[i])
+        antes, depois = pontos[marcas[i]], pontos[marcas[i + 1]]
+        eixo.append(antes + (depois - antes) * (1 - np.cos(np.pi * caminho)) / 2)
+    return np.array(eixo)
+
+
+def em_ordem(pasta):
+    nomes = sorted(f for f in pasta.iterdir() if f.suffix.lower() in ('.png', '.jpg', '.jpeg', '.webp'))
+    assert len(nomes) > 100, f'poucos quadros em {pasta}'
+    return nomes
+
+
+def iguais(a, b):
+    """Os dois quadros sao a mesma imagem? E o que deixa as emendas invisiveis."""
+    return np.abs(np.asarray(abrir(a), int) - np.asarray(abrir(b), int)).mean() < 1
+
+
 def recorte(eixo, corte):
     """Onde o recorte comeca em cada quadro, sem sair da imagem."""
     return [round(min(max(x * 1920 - corte / 2, 0), 1920 - corte)) for x in eixo]
@@ -99,45 +133,44 @@ def recorte(eixo, corte):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('pastas', type=Path, nargs='+')
+    p.add_argument('entrada', type=Path)
+    p.add_argument('volta', type=Path)
+    p.add_argument('--equipe', type=Path, required=True)
     p.add_argument('--crf', type=float, default=22)
     p.add_argument('--malhas', type=Path)
     a = p.parse_args()
 
-    # Cada quadro e (arquivo, arquivo seguinte, quanto do seguinte aparece).
-    filme, tomadas = [], []
-    for pasta in a.pastas:
-        nomes = sorted(f for f in pasta.iterdir() if f.suffix.lower() in ('.png', '.jpg', '.jpeg', '.webp'))
-        assert len(nomes) > 100, f'poucos quadros em {pasta}'
-        if filme:
-            filme += [(filme[-1][0], nomes[0], (n + 1) / (PARADO + 1)) for n in range(PARADO)]
-        filme += [(nome, None, 0) for nome in nomes]
-        tomadas.append(nomes)
+    entrada, volta, equipe = em_ordem(a.entrada), em_ordem(a.volta), em_ordem(a.equipe)
+    adiante = len(equipe) - RECUO        # primeiro quadro da volta depois da cena
+    assert iguais(entrada[-1], equipe[0]) and iguais(equipe[-1], volta[adiante - 1]), 'a cena nao emenda no voo'
+    # O primeiro quadro da cena repete o ultimo da entrada: sai.
+    filme = entrada + equipe[1:] + volta[adiante:]
     total = (len(filme) + 1) // PASSO
     filme = filme[:(total - 1) * PASSO + 1]
+    cena = [len(entrada) - 1, len(entrada) + len(equipe) - 2]
 
     if a.malhas and a.malhas.exists():
         andar = np.load(a.malhas)
     else:
-        andar = []
         with ProcessPoolExecutor(12) as fila:
-            for nomes in tomadas:
-                parte = malhas(nomes, fila)
-                andar += [np.zeros_like(parte[0])] * (PARADO + 1 if andar else 0) + list(parte)
-        andar = np.array(andar, np.float32)
+            ida, retorno = malhas(entrada, fila), malhas(volta, fila)
+        andar = np.array([*ida, *[np.zeros_like(ida[0])] * (PARADO + 1), *retorno], np.float32)
         if a.malhas:
             np.save(a.malhas, andar)
-    andar = andar[:len(filme) - 1]
-    assert len(andar) == len(filme) - 1, 'as malhas nao sao deste filme'
+    comeco_da_volta = len(entrada) + PARADO
+    assert len(andar) == comeco_da_volta + len(volta) - 1, 'as malhas nao sao deste filme'
+    # Na cena cada quadro aparece como e. Quando a imagem ja e so a da volta, valem as malhas dela.
+    andar = np.concatenate([andar[:len(entrada) - 1], np.zeros_like(andar[:RECUO + JUNTO]), andar[comeco_da_volta + JUNTO:]])[:len(filme) - 1]
+    assert len(andar) == len(filme) - 1
 
     corte = round(1080 * PROPORCAO)
-    esquerda = recorte(seguir_assunto(total), corte)
+    do_voo = seguir_assunto((len(entrada) + PARADO + len(volta) + 1) // PASSO)
+    maos = seguir_maos(do_voo, len(entrada) - 1, comeco_da_volta)
+    esquerda = recorte(np.concatenate([do_voo[:len(entrada)], maos[1:], do_voo[comeco_da_volta + JUNTO:]]), corte)
+    assert len(esquerda) == len(filme)
 
     def preparar(i):
-        arquivo, seguinte, quanto = filme[i]
-        imagem = abrir(arquivo)
-        if seguinte:
-            imagem = Image.blend(imagem, abrir(seguinte), quanto)
+        imagem = abrir(filme[i])
         return imagem.tobytes(), imagem.crop((esquerda[i], 0, esquerda[i] + corte, 1080)).tobytes()
 
     SAIDA.mkdir(parents=True, exist_ok=True)
@@ -180,15 +213,16 @@ def main():
                     'tamanho': [larguras[f], 1080], 'pesos': pesos, 'malha': malha}
         print(f, f'{sum(pesos) / 1e6:.1f} MB', [round(x / 1e6, 1) for x in pesos], 'malhas', [t.stat().st_size // 1000 for t in trechos], 'KB')
 
-    inicio = abrir(filme[0][0])
+    inicio = abrir(filme[0])
     inicio.save(SAIDA / 'inicio-d.webp', quality=80, method=6)
     inicio.crop((esquerda[0], 0, esquerda[0] + corte, 1080)).save(SAIDA / 'inicio-m.webp', quality=80, method=6)
-    VOO.write_text(json.dumps({'marca': marca, 'total': total, 'pausa': PAUSA, 'passo': PASSO, 'grupo': GRUPO,
+    VOO.write_text(json.dumps({'marca': marca, 'total': total, 'pausa': PAUSA, 'passo': PASSO, 'grupo': GRUPO, 'cena': cena,
+                               'borroes': [[cena[0] + de, cena[0] + ate] for de, ate in BORROES],
                                'trechos': [[0, CHEGADA], [CHEGADA, len(andar)]], 'video': video}) + '\n', encoding='utf8')
     for velho in [*SAIDA.glob('*.bin'), *SAIDA.glob('*.json')]:
         if not velho.name.startswith(marca):
             velho.unlink()
-    print('ok', marca, total)
+    print('ok', marca, total, 'cena', cena)
 
 
 if __name__ == '__main__':

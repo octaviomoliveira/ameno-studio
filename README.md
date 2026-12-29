@@ -32,11 +32,10 @@ O modelo aparece sozinho em Produtos 3D. Para deixar leve um `.glb` trocado à m
 
 ## Abertura da home
 
-O voo de drone e a cena dos técnicos são filmes abertos quadro a quadro, em `public/home/voo` e `public/home/equipe`. A rolagem leva o drone; com a Porsche estacionada, a cena entra e toca sozinha.
+O voo de drone é um filme aberto quadro a quadro, em `public/home/voo`, e a rolagem leva o drone. Os técnicos fazem parte do mesmo filme, quando a Porsche estaciona.
 
-- Voo novo: `python scripts/empacotar-voo.py`, com a pasta dos quadros do render.
-- Cena nova: `python scripts/empacotar-equipe.py`, com a pasta dos quadros da montagem.
-- O ponto em que a cena entra e quanto de rolagem ela ocupa ficam em `src/components/home/flightRoute.ts`.
+- Filme novo: `python scripts/empacotar-voo.py`, com as pastas dos quadros da entrada, da volta e dos técnicos.
+- Se o filme mudar de duração, a altura da seção muda junto, em `src/components/home/Flight.module.css`. O `npm test` avisa.
 
 Cada versão ganha outro nome de arquivo. Depois de trocar, apague os `.bin` antigos e rode `npm test`.
 

@@ -6,15 +6,17 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import HalftoneWordmark from '@/components/layout/HalftoneWordmark'
 import { WHATSAPP_URL } from '@/lib/contact'
-import { createCrewScene } from './crewScene'
+import { createCoast, FEEL } from './coast'
 import type { Format } from './filmFile'
-import { createFilm, FIRST_STOP, LAST_FRAME } from './flightFilm'
-import { sameSpot, WATCH } from './flightRoute'
+import { BLURS, createFilm, CREW, FIRST_STOP, LAST_FRAME } from './flightFilm'
 import styles from './Flight.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const UPRIGHT = '(max-aspect-ratio: 7/10)'
+
+/* O convite final começa a aparecer quando falta isto para a última câmera. */
+const INVITE = 30
 
 /* O que o drone está mostrando, em quadros do voo. */
 const SIGHTS = [
@@ -25,19 +27,17 @@ const SIGHTS = [
 ]
 
 /*
- * Voo de drone pela cabine: chega sozinho até a primeira parada e depois segue a rolagem. Com a Porsche
- * estacionada, entra a cena dos técnicos (crewScene.ts).
+ * Voo de drone pela cabine: chega sozinho até a primeira parada e depois segue a rolagem até a última câmera.
+ * Os técnicos aplicando o PPF fazem parte do mesmo filme, quando a Porsche estaciona.
  */
 export default function HomeHero() {
   const flightRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const crewRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const flight = flightRef.current
     const canvas = canvasRef.current
-    const crewCanvas = crewRef.current
-    if (!flight || !canvas || !crewCanvas) return
+    if (!flight || !canvas) return
 
     const media = gsap.matchMedia()
     // Sem voo, a abertura vira uma tela parada, com a cabine interativa logo abaixo.
@@ -53,49 +53,31 @@ export default function HomeHero() {
     }
 
     /** Onde a rolagem estava. Girar o celular monta tudo de novo, e sem isto a página voltaria ao topo. */
-    let left: { at: number; format: Format } | null = null
+    let left = FIRST_STOP
     media.add({ moving: '(prefers-reduced-motion: no-preference)', upright: UPRIGHT, mouse: '(pointer: fine)' }, (context) => {
       const { moving, upright, mouse } = context.conditions as Record<string, boolean>
       if (!moving) return
 
-      const format = upright ? 'm' : 'd'
+      const format: Format = upright ? 'm' : 'd'
       const film = createFilm(canvas, format)
-      let touching = false
-      const crew = createCrewScene(crewCanvas, format, {
-        fly: () => fly(),
-        resting: () => rushing || (!touching && !ScrollTrigger.isScrolling() && !document.documentElement.classList.contains('lenis-scrolling')),
-        jump: (to) => jump(to),
-      })
-      /** A última rolagem, com o mouse ou o dedo, foi para baixo: só ela é segurada pela cena. */
-      let rushing = false
-      let finger = 0
-      const onTouch = ({ touches }: TouchEvent) => {
-        touching = touches.length > 0
-        if (touching) finger = touches[0].clientY
-      }
-      const touchEvents = ['touchstart', 'touchend', 'touchcancel'] as const
-      touchEvents.forEach((name) => window.addEventListener(name, onTouch, { passive: true }))
-      const resize = new ResizeObserver(() => [film, crew].forEach((each) => each.resize(canvas.clientWidth, canvas.clientHeight)))
+      const resize = new ResizeObserver(() => film.resize(canvas.clientWidth, canvas.clientHeight))
       resize.observe(canvas)
 
       // A chegada e a rolagem se somam: rolar no meio da chegada não dá tranco.
-      const back = left ? sameSpot(left.at, left.format, format) : FIRST_STOP
+      const back = left
       const pilot = { arrival: back > FIRST_STOP || window.scrollY > 40 ? FIRST_STOP : 0, scroll: 0 }
-      const length = LAST_FRAME - FIRST_STOP + WATCH[format]
+      const length = LAST_FRAME - FIRST_STOP
       const at = (frame: number) => frame - FIRST_STOP
       const part = gsap.utils.selector(flight)
       const landing = gsap.fromTo(part('[data-landing]'), { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 22, ease: 'sine.out', paused: true })
       const fly = () => {
-        const now = crew.at(FIRST_STOP + pilot.scroll)
-        film.show(pilot.arrival - FIRST_STOP + now.view)
-        flight.toggleAttribute('data-crew', crew.showing())
-        landing.time(gsap.utils.clamp(0, 22, now.landing))
+        const now = FIRST_STOP + pilot.scroll
+        film.show(pilot.arrival + pilot.scroll)
+        flight.toggleAttribute('data-crew', now > CREW.from && now < CREW.to)
+        landing.time(gsap.utils.clamp(0, 22, now - (LAST_FRAME - INVITE)))
       }
 
-      const timeline = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: { trigger: flight, start: 'top top', end: 'bottom bottom', scrub: mouse ? 1.2 : 0.9 },
-      })
+      const timeline = gsap.timeline({ paused: true, defaults: { ease: 'none' } })
       timeline
         .fromTo(pilot, { scroll: 0 }, { scroll: length, duration: length, onUpdate: fly }, 0)
         .fromTo(part('[data-opening]'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 12 }, 2)
@@ -106,48 +88,39 @@ export default function HomeHero() {
           .to(sight, { autoAlpha: 0, y: -14, duration: 6, ease: 'sine.in' }, at(to - 6))
       })
 
-      const trigger = timeline.scrollTrigger!
+      // A rolagem dá o impulso; o embalo leva o drone e tudo o que anda com ele (coast.ts).
+      const coast = createCoast(FEEL[mouse ? 'mouse' : 'touch'], BLURS.map(([from, to]) => [at(from), at(to)] as const))
+      let placed = false
+      let shown = 0
+      const settle = (to: number) => {
+        placed = true
+        coast.place(to)
+        timeline.time(shown = to)
+      }
+      const trigger = ScrollTrigger.create({
+        trigger: flight, start: 'top top', end: 'bottom bottom',
+        onUpdate: ({ progress }) => coast.roll(progress * length),
+        // Página que já abre no meio: o drone começa onde a rolagem está.
+        onRefresh: ({ progress }) => placed ? coast.roll(progress * length) : settle(progress * length),
+      })
+      let fingers = 0
+      const onTouch = ({ touches }: TouchEvent) => { fingers = touches.length }
+      const touchEvents = ['touchstart', 'touchend', 'touchcancel'] as const
+      touchEvents.forEach((name) => window.addEventListener(name, onTouch, { passive: true }))
+      const drift = (_: number, delta: number) => {
+        const now = coast.step(Math.min(delta, 100) / 1000, fingers > 0)
+        if (now !== shown) timeline.time(shown = now)
+      }
+      gsap.ticker.add(drift)
+
       const jump = (to: number) => {
         window.scrollTo({ top: trigger.start + ((trigger.end - trigger.start) * at(to)) / length, behavior: 'instant' })
-        // Sem isto, a rolagem suave ainda levaria um segundo até lá.
         ScrollTrigger.update()
-        trigger.getTween()?.progress(1)
+        settle(at(to))
       }
-      // Com a cena na tela, rolar para baixo apressa a cena e a página espera.
-      const place = () => FIRST_STOP + ((window.scrollY - trigger.start) / (trigger.end - trigger.start)) * length
-      const roll = (event: Event, down: number, reach: number) => {
-        if (!down) return
-        rushing = down > 0
-        const limit = rushing && crew.limit()
-        if (!limit || place() < limit.from || place() > FIRST_STOP + length) return
-        crew.hurry(down / reach)
-        if (!event.cancelable) return
-        event.preventDefault()
-        event.stopImmediatePropagation()
-      }
-      const onWheel = (event: WheelEvent) => { if (!event.ctrlKey) roll(event, event.deltaY * (event.deltaMode ? 30 : 1), 300) }
-      const onDrag = (event: TouchEvent) => {
-        if (event.touches.length > 1) return
-        const { clientY } = event.touches[0]
-        roll(event, finger - clientY, 160)
-        finger = clientY
-      }
-      // O embalo que já vinha passa do ponto: a página volta, sem ninguém ver.
-      const onScroll = () => {
-        const limit = rushing && crew.limit()
-        if (!limit || place() <= Math.max(limit.from, limit.to) + 5 || place() > FIRST_STOP + length) return
-        window.dispatchEvent(new Event('ameno:parar'))
-        window.scrollTo({ top: trigger.start + ((trigger.end - trigger.start) * at(limit.to)) / length, behavior: 'instant' })
-      }
-      // Teclado e links passam direto.
-      const letGo = () => { rushing = false }
+      const pass = () => jump(CREW.to)
       const skip = flight.querySelector('[data-skip]')
-      window.addEventListener('wheel', onWheel, { passive: false, capture: true })
-      flight.addEventListener('touchmove', onDrag, { passive: false })
-      window.addEventListener('scroll', onScroll, { passive: true })
-      window.addEventListener('keydown', letGo)
-      window.addEventListener('click', letGo, true)
-      skip?.addEventListener('click', crew.skip)
+      skip?.addEventListener('click', pass)
 
       const resume = () => {
         ScrollTrigger.removeEventListener('refresh', resume)
@@ -170,7 +143,6 @@ export default function HomeHero() {
         // O resto do filme só baixa para quem começa a rolar.
         if (window.scrollY < 8) await new Promise((resolve) => window.addEventListener('scroll', resolve, { once: true, passive: true }))
         await film.load(3)
-        crew.load()
       }
       // Só vira tela parada antes de o drone sair: depois disso a página já está rolando.
       const begin = () => { start().catch(() => { if (here && !flying && window.scrollY < 40) stayStill() }) }
@@ -180,20 +152,15 @@ export default function HomeHero() {
       return () => {
         here = false
         const rolled = gsap.utils.clamp(0, 1, (window.scrollY - trigger.start) / (trigger.end - trigger.start))
-        left = { at: FIRST_STOP + rolled * length, format }
+        left = FIRST_STOP + rolled * length
         window.removeEventListener('load', begin)
         ScrollTrigger.removeEventListener('refresh', resume)
+        skip?.removeEventListener('click', pass)
+        gsap.ticker.remove(drift)
         touchEvents.forEach((name) => window.removeEventListener(name, onTouch))
-        window.removeEventListener('wheel', onWheel, { capture: true })
-        flight.removeEventListener('touchmove', onDrag)
-        window.removeEventListener('scroll', onScroll)
-        window.removeEventListener('keydown', letGo)
-        window.removeEventListener('click', letGo, true)
-        skip?.removeEventListener('click', crew.skip)
         flight.removeAttribute('data-crew')
         resize.disconnect()
         gsap.killTweensOf(pilot)
-        crew.destroy()
         film.destroy()
       }
     })
@@ -211,7 +178,6 @@ export default function HomeHero() {
           <img src="/home/voo/inicio-d.webp" alt="Cabine de PPF projetada pelo ameno.studio, com teto iluminado e quadros de capacetes" className={styles.still} fetchPriority="high" />
         </picture>
         <canvas ref={canvasRef} className={styles.film} aria-hidden="true" />
-        <canvas ref={crewRef} className={styles.film} aria-hidden="true" />
 
         <div className={styles.opening} data-opening>
           <div className={styles.copy}>
